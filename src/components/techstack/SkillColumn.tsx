@@ -31,13 +31,35 @@ export default function SkillColumn({ group }: SkillColumnProps) {
       </h3>
 
       {discipline ? (
-        <ul aria-labelledby={titleId} className="mt-8 flex flex-col gap-3">
-          {group.skills.map((skill) => (
-            <li key={skill} className="text-ink">
-              {skill}
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul aria-labelledby={titleId} className="mt-8 flex flex-col gap-3">
+            {group.skills.map((skill) => (
+              <li key={skill} className="text-ink">
+                {skill}
+              </li>
+            ))}
+          </ul>
+          {group.subgroup ? (
+            <>
+              <h4
+                id={`${titleId}-${group.subgroup.title.toLowerCase()}`}
+                className="mt-10 font-mono text-xs tracking-widest text-ink-muted uppercase"
+              >
+                {group.subgroup.title}
+              </h4>
+              <ul
+                aria-labelledby={`${titleId}-${group.subgroup.title.toLowerCase()}`}
+                className="mt-6 flex flex-col gap-3"
+              >
+                {group.subgroup.skills.map((skill) => (
+                  <li key={skill} className="text-ink">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </>
       ) : (
         <ul aria-labelledby={titleId} className="mt-8 flex flex-wrap gap-2">
           {group.skills.map((skill) => (

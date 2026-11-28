@@ -1,4 +1,3 @@
-import type { SkillName } from "./cv";
 import type { AccentColor } from "./projects";
 
 export interface CvPageContent {
@@ -6,6 +5,8 @@ export interface CvPageContent {
   readonly profileSummary: string;
   readonly experienceTitle: string;
   readonly skillsTitle: string;
+  readonly backEndTitle: string;
+  readonly toolingTitle: string;
   readonly languagesTitle: string;
   readonly educationTitle: string;
   readonly freelanceTitle: string;
@@ -23,6 +24,8 @@ export const cvPageContent = {
     "Senior Visual Creator turned Creative UI Engineer with 10+ years of experience bridging high-end UI/UX design, interactive motion, and modern frontend architecture.",
   experienceTitle: "Experience",
   skillsTitle: "Skills",
+  backEndTitle: "Back-end (working knowledge)",
+  toolingTitle: "CMS & Tooling",
   languagesTitle: "Languages",
   educationTitle: "Education",
   freelanceTitle: "Freelance",
@@ -35,8 +38,9 @@ export const cvPageContent = {
 } as const satisfies CvPageContent;
 
 export const cvHighlightIndexes: Readonly<Record<string, readonly number[]>> = {
-  "spiced-academy": [0, 1, 2],
-  "meliore-foundation": [0, 1, 3],
+  orryana: [0, 1],
+  "spiced-academy": [0],
+  "meliore-foundation": [0, 1],
   "european-climate-foundation": [0, 2, 3],
   skyscanner: [0, 2, 3],
   bigpoint: [0, 1, 3],
@@ -60,7 +64,25 @@ export const cvWorkedWith = [
   "Gas Outlook",
 ] as const satisfies readonly string[];
 
-export const cvOmittedSkills: readonly SkillName[] = ["GoDaddy", "Slack"];
+export const cvBackEndSkills = [
+  "Node.js",
+  "Express",
+  "REST APIs",
+  "PHP (WordPress)",
+  "MongoDB",
+  "SQL",
+] as const satisfies readonly string[];
+
+export const cvToolingSkills = [
+  "Sanity",
+  "Contentful",
+  "WordPress",
+  "Git/GitHub",
+  "Vercel",
+  "Netlify",
+  "Cloudflare",
+  "Jira",
+] as const satisfies readonly string[];
 
 export const cvSectionAccents = {
   experience: "yellow",
