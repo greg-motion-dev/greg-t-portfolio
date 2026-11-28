@@ -24,7 +24,11 @@ export const timelineDe = {
     subtitle: "Sanity",
   },
   orryana: {
-    subtitle: "Finanzplattform",
+    highlights: [
+      "Headless-React-Plattform für Orryana, einen Finanz-Creator mit über 30.000 Followern, als Nachfolger der WordPress-Website gestaltet und entwickelt.",
+      "Frontend mit Next.js, TypeScript und Tailwind CSS umgesetzt, von Finanzratgebern bis zu Rechnern.",
+      "Motion mit GSAP; der Launch läuft.",
+    ],
   },
   "meliore-foundation": {
     highlights: [

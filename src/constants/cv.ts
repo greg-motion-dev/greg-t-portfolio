@@ -117,11 +117,17 @@ export interface Language {
   readonly cefr: CefrRange;
 }
 
+export interface SkillSubgroup {
+  readonly title: string;
+  readonly skills: readonly string[];
+}
+
 export interface SkillGroup {
   readonly id: string;
   readonly title: string;
   readonly discipline: ProjectDiscipline | null;
   readonly skills: readonly string[];
+  readonly subgroup?: SkillSubgroup;
 }
 
 export const profileLinkLabels = {
@@ -155,17 +161,17 @@ export const profile = {
 
 export const timeline = [
   {
-    id: "spiced-academy",
-    kind: "training",
-    title: "Modern Frontend Development Bootcamp",
-    organisation: "SPICED Academy",
+    id: "orryana",
+    kind: "work",
+    title: "Creative UI Engineer (Freelance)",
+    organisation: "orryana.com",
     location: "Berlin (DE) · Remote",
-    start: "2026-06",
-    end: "2026-09",
+    start: "2026-03",
+    end: "present",
     highlights: [
-      "16-week full-time remote program: 720 hours (960 lessons) of programming practice covering JavaScript, React, Next.js, Node.js, REST APIs and unit testing.",
-      "Built projects in pair programming and agile teams, including AI-assisted development with Claude Code.",
-      "Deepened GSAP and Motion alongside the program through dedicated courses and projects.",
+      "Designing and building a headless React platform for Orryana, a finance creator with 30k+ followers, moving the brand off WordPress.",
+      "Building the frontend in Next.js, TypeScript and Tailwind CSS, from finance guides to calculators.",
+      "Adding motion with GSAP; launch is in progress.",
     ],
   },
   {
@@ -177,18 +183,6 @@ export const timeline = [
     link: {
       href: "https://www.sanity.io/learn/certification/sanity-certified-content-operator/share/g2bqtK6YZ",
       external: true,
-    },
-  },
-  {
-    id: "orryana",
-    kind: "project",
-    title: "Orryana",
-    subtitle: "Financial platform",
-    start: "2026-03",
-    end: "present",
-    link: {
-      href: "#work-orryana",
-      external: false,
     },
   },
   {
@@ -249,6 +243,20 @@ export const timeline = [
       "Designed UX/UI prototypes for in-game interfaces.",
       "Created guidelines, walkthroughs, infographics, and podcasts for the player community.",
       "Coordinated a team of 150 external volunteers across 22 language teams.",
+    ],
+  },
+  {
+    id: "spiced-academy",
+    kind: "training",
+    title: "Modern Frontend Development Bootcamp",
+    organisation: "SPICED Academy",
+    location: "Berlin (DE) · Remote",
+    start: "2026-06",
+    end: "2026-09",
+    highlights: [
+      "16-week full-time remote program: 720 hours (960 lessons) of programming practice covering JavaScript, React, Next.js, Node.js, REST APIs and unit testing.",
+      "Built projects in pair programming and agile teams, including AI-assisted development with Claude Code.",
+      "Deepened GSAP and Motion alongside the program through dedicated courses and projects.",
     ],
   },
 ] as const satisfies readonly TimelineItem[];
@@ -368,6 +376,10 @@ export const skillGroups = [
       "Tailwind CSS v4",
       "Vite",
     ],
+    subgroup: {
+      title: "Back-end",
+      skills: ["Node.js", "Express", "PHP", "MongoDB", "REST APIs"],
+    },
   },
   {
     id: "ux-ui-brand",
@@ -405,6 +417,8 @@ export const skillGroups = [
     skills: [
       "Sanity",
       "WordPress",
+      "Gutenberg",
+      "ACF",
       "Contentful",
       "Git",
       "GitHub",
@@ -422,6 +436,10 @@ export const skillGroups = [
       "Monday.com",
       "Miro",
       "Slack",
+      "MadMapper",
+      "Premiere Pro",
+      "Ableton",
+      "Audacity",
     ],
   },
 ] as const satisfies readonly SkillGroup[];

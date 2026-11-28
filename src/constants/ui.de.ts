@@ -129,6 +129,8 @@ export const uiContentDe = {
       "Vom Senior Visual Creator zum Creative UI Engineer: über 10 Jahre Erfahrung an der Schnittstelle von hochwertigem UI/UX-Design, interaktiver Motion und moderner Frontend-Architektur.",
     experienceTitle: "Berufserfahrung",
     skillsTitle: "Kenntnisse",
+    backEndTitle: "Back-end (Grundkenntnisse)",
+    toolingTitle: "CMS & Tooling",
     languagesTitle: "Sprachen",
     educationTitle: "Ausbildung",
     freelanceTitle: "Freiberuflich",

@@ -13,7 +13,10 @@ export default async function TechStack() {
         <SectionHeading id="techstack-title" title={ui.techStack.title} />
       </div>
 
-      <HairlineGrid className="mt-12 md:mt-16" gridClassName="md:grid-cols-2 xl:grid-cols-4">
+      <HairlineGrid
+        className="mt-12 md:mt-16"
+        gridClassName="md:grid-cols-2 xl:grid-cols-4"
+      >
         {skillGroups.map((group) => (
           <SkillColumn key={group.id} group={group} />
         ))}

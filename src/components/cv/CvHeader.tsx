@@ -18,7 +18,7 @@ export default async function CvHeader() {
   const ui = await getUi();
   const websiteHref = new URL(localizeHref(await getLocale(), "/"), profile.website.href).href;
   return (
-    <header className="relative shrink-0 overflow-hidden bg-canvas px-[14mm] pt-[10mm] pb-[5mm] text-ink">
+    <header className="shrink-0 overflow-hidden bg-canvas px-[14mm] pt-[10mm] pb-[5mm] text-ink">
       <div className="flex items-center gap-[4.8mm]">
         <div className="relative flex h-[31.8mm] w-[57mm] shrink-0 items-center justify-center">
           <CvOrbit />
