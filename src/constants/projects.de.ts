@@ -348,21 +348,23 @@ export const projectsDe = {
       { alt: "Komplette Übersicht der Finanzratgeber mit Themenfiltern und Artikelkarten" },
     ],
   },
-  "apple-3d-showcase": {
+  "nova-book": {
     summary:
-      "Eine MacBook-Pro-Seite im Apple-Stil, auf der ein interaktives 3D-Modell Funktionen und Farben zeigt. Gebaut, um GSAP, Three.js und React Three Fiber zu erkunden.",
+      "Eine eigenständige Produktseite für das Nova Book, einen fiktiven Laptop. Ein interaktives 3D-Modell lässt sich drehen, umfärben und in der Größe ändern, während GSAP Abschnitte pinnt und Videos mit dem Scrollen synchronisiert. Gebaut, um GSAP, Three.js und React Three Fiber zu erkunden.",
     links: [liveSite, github],
     media: [
       {
-        alt: "MacBook-Pro-Hero mit leuchtendem Laptop und der Headline Built for Apple Intelligence",
+        alt: "3D-Viewer mit dem Nova-Book-Laptop unter der Headline Every angle, in your hands, dazu Umschalter für Farbe und Größe",
       },
       {
-        alt: "Komplette MacBook-Pro-Showcase-Seite mit 3D-Modell, Farboptionen und Feature-Abschnitten",
+        alt: "Komplette Nova-Book-Showcase-Seite mit 3D-Hero, Produkt-Viewer, Video-Reveal sowie Chip-, Feature- und Highlight-Abschnitten",
       },
       {
-        alt: "Abschnitt Take a closer look mit 3D-MacBook-Modell und Umschaltern für Farbe und Größe",
+        alt: "Abschnitt Smart tools mit dem 3D-Laptop, auf dessen Bildschirm eine App läuft, neben dem Feature Inbox Assist",
       },
-      { alt: "3D-MacBook-Modell, schräg neben Feature-Texten" },
+      {
+        alt: "Highlight-Abschnitt Small details. Big difference. mit Feature-Karten zu Leistung, Smart Features, Display und Akku",
+      },
     ],
     note: builtIn2026,
   },
