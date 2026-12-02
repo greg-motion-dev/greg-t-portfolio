@@ -39,6 +39,7 @@ export interface ProjectText {
 const liveSite = "Live-Website";
 const archivedSite = "Archivierte Website";
 const watchFilm = "Film ansehen";
+const livePreview = "Live-Vorschau";
 const github = "GitHub";
 const builtIn2026 =
   "Gebaut 2026. Die Live-Website kann sich seit diesen Screenshots verändert haben.";
@@ -340,8 +341,8 @@ export const projectsDe = {
   },
   orryana: {
     summary:
-      "Orryana, ein Finanz-Creator mit über 30.000 Followern, zieht von WordPress auf eine Headless-React-Plattform um. Ich gestalte und entwickle sie, von Finanzratgebern bis zu Rechnern; der Launch läuft.",
-    links: [github],
+      "Orryana, ein Finanz-Creator mit über 30.000 Followern, zieht von WordPress auf eine Headless-React-Plattform um. Ich gestalte und entwickle sie, von Finanzratgebern bis zu Rechnern. Eine Live-Vorschau ist online, der Launch auf orryana.com läuft.",
+    links: [livePreview, github],
     media: [
       { alt: "Hero der Orryana-Startseite mit Porträt und Rechner-Shortcuts" },
       { alt: "Komplette Artikelseite, die eine Spar-Challenge erklärt, mit Tipps und Diagramm" },

@@ -1230,10 +1230,15 @@ export const projects = [
     role: "designed-and-built",
     year: "2026",
     summary:
-      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators; launch is in progress.",
+      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online; the launch on orryana.com is in progress.",
     stack: ["Next.js", "TypeScript", "GSAP", "Tailwind CSS"],
     tags: [],
     links: [
+      {
+        kind: "live",
+        label: "Live preview",
+        href: "https://orry-consulting-frontend.vercel.app/",
+      },
       {
         kind: "repo",
         label: "GitHub",
