@@ -113,7 +113,7 @@ export const uiContentDe = {
     professional: "Forschung & Politik",
     product: "Produkt & Marke",
     installation: "3D & Projektion",
-    engineering: "SPICED & Interaktiv",
+    engineering: "Code & Motion",
   },
   roleLabels: {
     built: "Entwickelt",

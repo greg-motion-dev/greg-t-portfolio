@@ -137,7 +137,7 @@ export const eraLabels = {
   professional: "Research & Policy",
   product: "Product & Brand",
   installation: "3D & Projection",
-  engineering: "SPICED & Interactive",
+  engineering: "Code & Motion",
 } as const satisfies Record<ProjectEra, string>;
 
 export const roleLabels = {
@@ -323,6 +323,57 @@ export const projects = [
       },
     ],
     note: "Designed in 2023. The client has since edited the live site, so it no longer fully reflects the original design.",
+    featured: true,
+  },
+  {
+    id: "orryana",
+    era: "engineering",
+    discipline: "motion",
+    title: "Orryana",
+    role: "designed-and-built",
+    year: "2026",
+    summary:
+      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online; the launch on orryana.com is in progress.",
+    stack: ["Next.js", "TypeScript", "GSAP", "Tailwind CSS"],
+    tags: [],
+    links: [
+      {
+        kind: "live",
+        label: "Live preview",
+        href: "https://orry-consulting-frontend.vercel.app/",
+      },
+      {
+        kind: "repo",
+        label: "GitHub",
+        href: "https://github.com/greg-motion-dev/orry-consulting",
+      },
+    ],
+    media: [
+      {
+        kind: "image",
+        src: "/images/projects/orryana/cover.jpg",
+        alt: "Orryana homepage hero with a portrait and calculator shortcuts",
+        width: 1440,
+        height: 900,
+        frame: "browser",
+      },
+      {
+        kind: "page",
+        src: "/images/projects/orryana/page-01.jpg",
+        preview: "/images/projects/orryana/preview-page-01.jpg",
+        alt: "Full article page explaining a savings challenge, with tips and a chart",
+        width: 1200,
+        height: 6171,
+      },
+      {
+        kind: "page",
+        src: "/images/projects/orryana/page-02.jpg",
+        preview: "/images/projects/orryana/preview-page-02.jpg",
+        alt: "Full finance guides overview with topic filters and article cards",
+        width: 1200,
+        height: 1792,
+      },
+    ],
     featured: true,
   },
   {
@@ -1218,52 +1269,6 @@ export const projects = [
         width: 1400,
         height: 1980,
         frame: "none",
-      },
-    ],
-    featured: true,
-  },
-  {
-    id: "orryana",
-    era: "engineering",
-    discipline: "motion",
-    title: "Orryana",
-    role: "designed-and-built",
-    year: "2026",
-    summary:
-      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators; launch is in progress.",
-    stack: ["Next.js", "TypeScript", "GSAP", "Tailwind CSS"],
-    tags: [],
-    links: [
-      {
-        kind: "repo",
-        label: "GitHub",
-        href: "https://github.com/greg-motion-dev/orry-consulting",
-      },
-    ],
-    media: [
-      {
-        kind: "image",
-        src: "/images/projects/orryana/cover.jpg",
-        alt: "Orryana homepage hero with a portrait and calculator shortcuts",
-        width: 1440,
-        height: 900,
-        frame: "browser",
-      },
-      {
-        kind: "page",
-        src: "/images/projects/orryana/page-01.jpg",
-        preview: "/images/projects/orryana/preview-page-01.jpg",
-        alt: "Full article page explaining a savings challenge, with tips and a chart",
-        width: 1200,
-        height: 6171,
-      },
-      {
-        kind: "page",
-        src: "/images/projects/orryana/page-02.jpg",
-        preview: "/images/projects/orryana/preview-page-02.jpg",
-        alt: "Full finance guides overview with topic filters and article cards",
-        width: 1200,
-        height: 1792,
       },
     ],
     featured: true,
