@@ -22,7 +22,8 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
     <li
       id={`work-${project.id}`}
       data-work={filterTokens}
-      className="group/card relative flex scroll-mt-nav [counter-increment:work] bg-canvas transition-colors duration-300 hover:bg-surface motion-reduce:transition-none"
+      style={{ viewTransitionName: `work-${project.id}` }}
+      className="group/card relative flex scroll-mt-nav [counter-increment:work] [view-transition-class:work-card] bg-canvas transition-colors duration-300 hover:bg-surface motion-reduce:transition-none"
     >
       <span
         aria-hidden="true"

@@ -16,7 +16,9 @@ export interface GitHubCtaCardProps {
 export default async function GitHubCtaCard({ href, spanClassName, extras }: GitHubCtaCardProps) {
   const ui = await getUi();
   return (
-    <li className={`flex flex-col bg-canvas ${spanClassName}`}>
+    <li
+      className={`flex flex-col bg-canvas [view-transition-class:work-card] [view-transition-name:work-github] ${spanClassName}`}
+    >
       <a
         href={href}
         target="_blank"
