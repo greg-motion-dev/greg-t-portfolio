@@ -79,6 +79,7 @@ export interface Project {
   readonly media: readonly ProjectMedia[];
   readonly note?: string;
   readonly featured: boolean;
+  readonly alsoIn?: readonly ProjectDiscipline[];
 }
 
 export const TO_BE_PROVIDED = "TO BE PROVIDED";
@@ -101,6 +102,25 @@ export const disciplineOrder = [
   "motion",
 ] as const satisfies readonly ProjectDiscipline[];
 
+export type WorkFilter = "featured" | "all" | ProjectDiscipline;
+
+export const workFilterOrder = [
+  "featured",
+  "all",
+  "frontend",
+  "design",
+  "motion",
+] as const satisfies readonly WorkFilter[];
+
+export const topProjectIds: readonly string[] = [
+  "zero-carbon-analytics-original",
+  "steelwatch",
+  "orryana",
+  "can-big-tech-stop-flying",
+  "hydrogen-science-coalition",
+  "interactive-calculator",
+];
+
 export const disciplineLabels = {
   frontend: "Front-end",
   design: "UX/UI & Brand",
@@ -118,6 +138,10 @@ export interface LineupContent {
   readonly galleryPreviousLabel: string;
   readonly galleryNextLabel: string;
   readonly galleryScrollHint: string;
+  readonly filterAriaLabel: string;
+  readonly featuredFilterLabel: string;
+  readonly allFilterLabel: string;
+  readonly filterResultsLabel: string;
 }
 
 export const lineupContent = {
@@ -131,6 +155,10 @@ export const lineupContent = {
   galleryPreviousLabel: "Previous image",
   galleryNextLabel: "Next image",
   galleryScrollHint: "Scroll to explore the full page",
+  filterAriaLabel: "Filter work",
+  featuredFilterLabel: "Featured",
+  allFilterLabel: "All",
+  filterResultsLabel: "projects shown",
 } as const satisfies LineupContent;
 
 export const eraLabels = {
@@ -241,6 +269,7 @@ export const projects = [
     ],
     note: "Designed in 2021. The site has since been redesigned; the archived link shows the original.",
     featured: true,
+    alsoIn: ["design"],
   },
   {
     id: "steelwatch",
@@ -375,6 +404,7 @@ export const projects = [
       },
     ],
     featured: true,
+    alsoIn: ["frontend", "design"],
   },
   {
     id: "can-big-tech-stop-flying",
@@ -557,6 +587,7 @@ export const projects = [
     ],
     note: "Built in 2026. The live site may have changed since these screenshots.",
     featured: true,
+    alsoIn: ["design"],
   },
   {
     id: "atmosphere-hellboy",
@@ -703,6 +734,7 @@ export const projects = [
     ],
     note: "Launched in 2025. The live site may have changed since launch.",
     featured: true,
+    alsoIn: ["design"],
   },
   {
     id: "gasoutlook",
@@ -1184,6 +1216,7 @@ export const projects = [
     ],
     note: "Designed in 2024. The live site may have changed since launch.",
     featured: true,
+    alsoIn: ["design", "motion"],
   },
   {
     id: "inspiration-burns",
@@ -1339,6 +1372,7 @@ export const projects = [
     ],
     note: "Built in 2026. The live site may have changed since these screenshots.",
     featured: true,
+    alsoIn: ["frontend"],
   },
   {
     id: "gsap-cocktail-website",
@@ -1391,6 +1425,7 @@ export const projects = [
     ],
     note: "Built in 2026. The live site may have changed since these screenshots.",
     featured: true,
+    alsoIn: ["frontend"],
   },
   {
     id: "plant-pal",

@@ -101,6 +101,10 @@ export const uiContentDe = {
     galleryPreviousLabel: "Vorheriges Bild",
     galleryNextLabel: "Nächstes Bild",
     galleryScrollHint: "Scrollen, um die ganze Seite zu sehen",
+    filterAriaLabel: "Projekte filtern",
+    featuredFilterLabel: "Highlights",
+    allFilterLabel: "Alle",
+    filterResultsLabel: "Projekte angezeigt",
   },
   disciplinesAriaLabel: "Disziplinen",
   eraLabels: {

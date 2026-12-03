@@ -1,17 +1,28 @@
-import { profile, type Project } from "@/constants";
+import {
+  disciplineLabels,
+  profile,
+  topProjectIds,
+  workFilterOrder,
+  type Project,
+  type WorkFilter,
+} from "@/constants";
 import { getProjects } from "@/i18n/content";
 import { getUi } from "@/i18n/getUi";
-import DisciplineLegend from "@/components/projects/DisciplineLegend";
 import GitHubCtaCard from "@/components/projects/GitHubCtaCard";
 import ProjectCard from "@/components/projects/ProjectCard";
+import WorkLineup, { type WorkFilterView } from "@/components/projects/WorkLineup";
 import HairlineGrid from "@/components/ui/HairlineGrid";
-import SectionHeading from "@/components/ui/SectionHeading";
 
-const twoColumnFillSpan = ["md:col-span-2", "md:col-span-1"] as const;
-const threeColumnFillSpan = ["xl:col-span-3", "xl:col-span-2", "xl:col-span-1"] as const;
+const ctaSpanClasses =
+  "md:[grid-column:span_var(--work-cta-md)] xl:[grid-column:span_var(--work-cta-xl)]";
 
-function fillSpanClasses(itemCount: number): string {
-  return `${twoColumnFillSpan[itemCount % 2]} ${threeColumnFillSpan[itemCount % 3]}`;
+function filterTokensOf(project: Project): readonly WorkFilter[] {
+  const disciplines = [project.discipline, ...(project.alsoIn ?? [])];
+  return topProjectIds.includes(project.id) ? ["featured", ...disciplines] : disciplines;
+}
+
+function matchesFilter(project: Project, filter: WorkFilter): boolean {
+  return filter === "all" || filterTokensOf(project).includes(filter);
 }
 
 export default async function ProjectLineup() {
@@ -24,25 +35,46 @@ export default async function ProjectLineup() {
     return !project.featured && repo ? [{ title: project.title, href: repo.href }] : [];
   });
 
+  const filterLabels: Readonly<Record<WorkFilter, string>> = {
+    featured: ui.lineup.featuredFilterLabel,
+    all: ui.lineup.allFilterLabel,
+    ...disciplineLabels,
+  };
+  const views: readonly WorkFilterView[] = workFilterOrder.map((filter) => ({
+    filter,
+    label: filterLabels[filter],
+    count: featured.filter((project) => matchesFilter(project, filter)).length,
+  }));
+
   return (
     <section id="work" aria-labelledby="work-title" className="py-24 md:py-32">
-      <div className="mx-auto flex max-w-frame flex-wrap items-end justify-between gap-6 px-5 md:px-10">
-        <SectionHeading id="work-title" title={ui.lineup.title} count={featured.length} />
-        <DisciplineLegend />
-      </div>
-
-      <HairlineGrid className="mt-7.5 md:mt-16" gridClassName="md:grid-cols-2 xl:grid-cols-3">
-        {featured.map((project, index) => (
-          <ProjectCard key={project.id} project={project} position={index + 1} />
-        ))}
-        {githubLink ? (
-          <GitHubCtaCard
-            href={githubLink.href}
-            spanClassName={fillSpanClasses(featured.length)}
-            extras={githubExtras}
-          />
-        ) : null}
-      </HairlineGrid>
+      <WorkLineup
+        headingId="work-title"
+        title={ui.lineup.title}
+        filterAriaLabel={ui.lineup.filterAriaLabel}
+        resultsLabel={ui.lineup.filterResultsLabel}
+        views={views}
+      >
+        <HairlineGrid
+          className="mt-7.5 md:mt-16"
+          gridClassName="[counter-reset:work] md:grid-cols-2 xl:grid-cols-3"
+        >
+          {featured.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              filterTokens={filterTokensOf(project).join(" ")}
+            />
+          ))}
+          {githubLink ? (
+            <GitHubCtaCard
+              href={githubLink.href}
+              spanClassName={ctaSpanClasses}
+              extras={githubExtras}
+            />
+          ) : null}
+        </HairlineGrid>
+      </WorkLineup>
     </section>
   );
 }
