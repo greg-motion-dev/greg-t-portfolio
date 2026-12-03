@@ -20,7 +20,6 @@ export type CefrRange = CefrLevel | `${CefrLevel}/${CefrLevel}`;
 export type LanguageProficiency = "native" | "near-native" | "intermediate";
 export type TimelineEntryKind = "work" | "training";
 export type TimelineMilestoneKind = "certification" | "project";
-export type TimelineKind = TimelineEntryKind | TimelineMilestoneKind;
 export type ProfileLinkKind = "linkedin" | "github";
 export type PublicationKind = "master-thesis";
 
@@ -467,19 +466,12 @@ export interface ExperienceContent {
 export const experienceContent = {
   title: "Experience",
   presentLabel: "Present",
-  educationTitle: "Education",
+  educationTitle: "Education & Certification",
   languagesTitle: "Languages",
   alsoTitle: "Also",
   freelanceLabel: "Freelance",
   earlyWorkLabel: "Projection mapping",
 } as const satisfies ExperienceContent;
-
-export const timelineKindLabels = {
-  work: "Work",
-  training: "Training",
-  certification: "Certification",
-  project: "Project",
-} as const satisfies Record<TimelineKind, string>;
 
 export const publicationKindLabels = {
   "master-thesis": "Master thesis",
