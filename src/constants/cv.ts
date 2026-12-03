@@ -20,7 +20,6 @@ export type CefrRange = CefrLevel | `${CefrLevel}/${CefrLevel}`;
 export type LanguageProficiency = "native" | "near-native" | "intermediate";
 export type TimelineEntryKind = "work" | "training";
 export type TimelineMilestoneKind = "certification" | "project";
-export type TimelineKind = TimelineEntryKind | TimelineMilestoneKind;
 export type ProfileLinkKind = "linkedin" | "github";
 export type PublicationKind = "master-thesis";
 
@@ -194,9 +193,9 @@ export const timeline = [
     start: "2023-06",
     end: "2025-12",
     highlights: [
-      "Spearheaded UI/UX strategy, design system architecture, and high-fidelity prototyping using Figma and Adobe XD for complex digital initiatives.",
-      "Developed WordPress themes from scratch, translating designs into functional websites for European Climate Foundation and Meliore Foundation.",
-      "Implemented responsive, pixel-perfect web interfaces using semantic HTML5, modern CSS, and component-driven structures to ensure cross-browser compatibility.",
+      "Led design and web development of 25+ climate and energy sites from 2020 to 2025, for audiences in 8+ countries from Japan and Korea to South Africa and Colombia.",
+      "Designed and built around 10 of them end to end myself, from brand and UI to a custom WordPress theme and launch.",
+      "Led Gas Outlook, a journalism outlet on global gas markets, from its original build to launch, then designed its language switcher and interactive elements.",
       "Led cross-functional workflows between visual designers and engineering teams, establishing design system guidelines and component handoff protocols.",
     ],
   },
@@ -209,10 +208,10 @@ export const timeline = [
     start: "2020-01",
     end: "2023-06",
     highlights: [
-      "Directed end-to-end digital identity, web layouts, and interactive motion assets using Adobe Creative Suite (Photoshop, Illustrator, After Effects) and web technologies.",
-      "Developed WordPress themes from scratch, translating designs into functional websites.",
-      "Managed complex digital campaigns and web properties, maintaining rigid brand consistency and design-to-development production pipelines.",
-      "Collaborated closely with technical stakeholders to translate brand requirements into functional visual systems.",
+      "Designed SteelWatch from concept to launch in 2023 and led its external developer: a three-language platform (English, Japanese, Korean) with a searchable archive of 170+ reports.",
+      "Added interactive data tools to SteelWatch, an emissions calculator and a corporate transformation tracker, extending the reach of its research.",
+      "Created the Zero Carbon Analytics brand and UI from scratch and built its custom WordPress theme, launching a research hub for climate science.",
+      "Directed digital identity, web layouts and interactive motion assets with Adobe Creative Suite (Photoshop, Illustrator, After Effects) and web technologies.",
     ],
   },
   {
@@ -224,7 +223,7 @@ export const timeline = [
     start: "2016-07",
     end: "2020-01",
     highlights: [
-      "Managed the WordPress blogs for Germany, Austria, Switzerland, Greece, and Cyprus, defining layout and user-facing functionality, building new components, and fixing bugs.",
+      "Managed the WordPress blogs for Germany, Austria, Switzerland, Greece and Cyprus; my components gave the German-speaking blog the second-highest user activations of 30+ markets, after the UK.",
       "Oversaw visual direction and content strategy across articles, videos, and images, creating part of the visual assets personally.",
       "Applied SQL-driven data analysis to uncover traveler trends, translating insights into targeted visual communication and UI component tests.",
       "Managed an international team of 10+ freelancers across global market expansion initiatives.",
@@ -239,7 +238,7 @@ export const timeline = [
     start: "2013-04",
     end: "2016-07",
     highlights: [
-      "Created video and media assets for marketing campaigns.",
+      "Created video teasers and media assets for marketing campaigns; my teasers drew the highest view counts of Bigpoint's 2015 campaigns.",
       "Designed UX/UI prototypes for in-game interfaces.",
       "Created guidelines, walkthroughs, infographics, and podcasts for the player community.",
       "Coordinated a team of 150 external volunteers across 22 language teams.",
@@ -467,19 +466,12 @@ export interface ExperienceContent {
 export const experienceContent = {
   title: "Experience",
   presentLabel: "Present",
-  educationTitle: "Education",
+  educationTitle: "Education & Certification",
   languagesTitle: "Languages",
   alsoTitle: "Also",
   freelanceLabel: "Freelance",
   earlyWorkLabel: "Projection mapping",
 } as const satisfies ExperienceContent;
-
-export const timelineKindLabels = {
-  work: "Work",
-  training: "Training",
-  certification: "Certification",
-  project: "Project",
-} as const satisfies Record<TimelineKind, string>;
 
 export const publicationKindLabels = {
   "master-thesis": "Master thesis",

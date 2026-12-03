@@ -29,7 +29,7 @@ export default async function ClientStrip() {
         {duplicateKeys.map((copyKey) => (
           <ul key={copyKey} aria-hidden="true" className={`${listClasses} motion-reduce:hidden`}>
             {clients.map((client) => (
-              <ClientCell key={`${copyKey}-${client.id}`} client={client} />
+              <ClientCell key={`${copyKey}-${client.id}`} client={client} decorative />
             ))}
           </ul>
         ))}

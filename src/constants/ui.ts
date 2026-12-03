@@ -5,11 +5,9 @@ import {
   experienceContent,
   publicationKindLabels,
   techStackContent,
-  timelineKindLabels,
   type ExperienceContent,
   type PublicationKind,
   type TechStackContent,
-  type TimelineKind,
 } from "./cv";
 import { cvPageContent, type CvPageContent } from "./cvPage";
 import {
@@ -83,7 +81,6 @@ export interface UiContent {
   readonly clients: ClientsContent;
   readonly techStack: TechStackContent;
   readonly experience: ExperienceContent;
-  readonly timelineKindLabels: Readonly<Record<TimelineKind, string>>;
   readonly publicationKindLabels: Readonly<Record<PublicationKind, string>>;
   readonly lineup: LineupContent;
   readonly disciplinesAriaLabel: string;
@@ -95,7 +92,7 @@ export interface UiContent {
 
 export const uiContentEn = {
   meta: {
-    title: "Greg | Creative Engineer",
+    title: "Greg Telakis | Creative UI Engineer",
     description: heroIntro,
     openGraphLocale: "en_GB",
     previewImage: {
@@ -125,7 +122,6 @@ export const uiContentEn = {
   clients: clientsContent,
   techStack: techStackContent,
   experience: experienceContent,
-  timelineKindLabels,
   publicationKindLabels,
   lineup: lineupContent,
   disciplinesAriaLabel: "Disciplines",

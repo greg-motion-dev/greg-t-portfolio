@@ -121,3 +121,10 @@ html:has(dialog[open]) {
     max-width: var(--container-wide);
   }
 }
+
+[data-work-filter="featured"] [data-work]:not([data-work~="featured"]),
+[data-work-filter="frontend"] [data-work]:not([data-work~="frontend"]),
+[data-work-filter="design"] [data-work]:not([data-work~="design"]),
+[data-work-filter="motion"] [data-work]:not([data-work~="motion"]) {
+  display: none;
+}

@@ -8,14 +8,10 @@ import { displayDomain } from "@/lib/displayDomain";
 
 export interface ProjectCardProps {
   readonly project: Project;
-  readonly position: number;
+  readonly filterTokens: string;
 }
 
-function formatIndex(position: number): string {
-  return String(position).padStart(2, "0");
-}
-
-export default async function ProjectCard({ project, position }: ProjectCardProps) {
+export default async function ProjectCard({ project, filterTokens }: ProjectCardProps) {
   const ui = await getUi();
   const accent = disciplineAccent[project.discipline];
   const titleId = `project-${project.id}`;
@@ -25,7 +21,8 @@ export default async function ProjectCard({ project, position }: ProjectCardProp
   return (
     <li
       id={`work-${project.id}`}
-      className="group/card relative flex scroll-mt-nav bg-canvas transition-colors duration-300 hover:bg-surface motion-reduce:transition-none"
+      data-work={filterTokens}
+      className="group/card relative flex scroll-mt-nav [counter-increment:work] bg-canvas transition-colors duration-300 hover:bg-surface motion-reduce:transition-none"
     >
       <span
         aria-hidden="true"
@@ -34,10 +31,8 @@ export default async function ProjectCard({ project, position }: ProjectCardProp
       <article aria-labelledby={titleId} className="flex w-full flex-col">
         <header className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-5">
           <span
-            className={`px-2.5 py-1 font-mono text-sm font-bold text-canvas tabular-nums ${accentBgClasses[accent]}`}
-          >
-            {formatIndex(position)}
-          </span>
+            className={`px-2.5 py-1 font-mono text-sm font-bold text-canvas tabular-nums before:content-[counter(work,decimal-leading-zero)] ${accentBgClasses[accent]}`}
+          />
           <DisciplinePill discipline={project.discipline} />
         </header>
 

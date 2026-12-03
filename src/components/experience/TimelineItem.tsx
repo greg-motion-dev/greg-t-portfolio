@@ -52,11 +52,6 @@ export default async function TimelineItem({
           >
             {entry.title}
           </h3>
-          {entry.kind === "training" ? (
-            <span className="border border-brand-yellow px-2.5 py-1 font-mono text-xs tracking-wider text-brand-yellow uppercase">
-              {ui.timelineKindLabels[entry.kind]}
-            </span>
-          ) : null}
         </div>
 
         <p className="mt-2 text-base text-ink-muted">

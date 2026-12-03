@@ -12,7 +12,7 @@ const heroIntroDe =
 
 export const uiContentDe = {
   meta: {
-    title: "Greg | Creative Engineer",
+    title: "Greg Telakis | Creative UI Engineer",
     description: heroIntroDe,
     openGraphLocale: "de_DE",
     previewImage: {
@@ -81,17 +81,11 @@ export const uiContentDe = {
   experience: {
     title: "Erfahrung",
     presentLabel: "heute",
-    educationTitle: "Ausbildung",
+    educationTitle: "Ausbildung & Zertifikat",
     languagesTitle: "Sprachen",
     alsoTitle: "Weiteres",
     freelanceLabel: "Freiberuflich",
     earlyWorkLabel: "Projection Mapping",
-  },
-  timelineKindLabels: {
-    work: "Beruf",
-    training: "Weiterbildung",
-    certification: "Zertifikat",
-    project: "Projekt",
   },
   publicationKindLabels: {
     "master-thesis": "Masterarbeit",
@@ -107,6 +101,10 @@ export const uiContentDe = {
     galleryPreviousLabel: "Vorheriges Bild",
     galleryNextLabel: "Nächstes Bild",
     galleryScrollHint: "Scrollen, um die ganze Seite zu sehen",
+    filterAriaLabel: "Projekte filtern",
+    featuredFilterLabel: "Highlights",
+    allFilterLabel: "Alle",
+    filterResultsLabel: "Projekte angezeigt",
   },
   disciplinesAriaLabel: "Disziplinen",
   eraLabels: {
