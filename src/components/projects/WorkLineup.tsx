@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { disciplineAccent, disciplineShape, workFilterOrder, type WorkFilter } from "@/constants";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ShapeMarker from "@/components/ui/ShapeMarker";
@@ -45,6 +46,17 @@ function writeFilterToUrl(filter: WorkFilter): void {
   }
   window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(new Event(filterChangeEvent));
+}
+
+function selectFilter(filter: WorkFilter): void {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion || !("startViewTransition" in document)) {
+    writeFilterToUrl(filter);
+    return;
+  }
+  document.startViewTransition(() => {
+    flushSync(() => writeFilterToUrl(filter));
+  });
 }
 
 function subscribeToFilter(onChange: () => void): () => void {
@@ -95,7 +107,7 @@ export default function WorkLineup({
                 key={view.filter}
                 type="button"
                 aria-pressed={view.filter === activeFilter}
-                onClick={() => writeFilterToUrl(view.filter)}
+                onClick={() => selectFilter(view.filter)}
                 className="focus-ring inline-flex shrink-0 items-center gap-2 border-b-2 border-transparent py-1.5 font-mono text-xs tracking-widest whitespace-nowrap text-ink-muted uppercase transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink motion-reduce:transition-none"
               >
                 {isDiscipline ? (

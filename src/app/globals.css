@@ -128,3 +128,13 @@ html:has(dialog[open]) {
 [data-work-filter="motion"] [data-work]:not([data-work~="motion"]) {
   display: none;
 }
+
+::view-transition-group(.work-card) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.work-card),
+::view-transition-new(.work-card) {
+  animation-duration: 300ms;
+}
