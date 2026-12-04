@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { caseStudyUi, type CaseStudyUiContent } from "./caseStudies";
 import { clientsContent, type ClientsContent } from "./clients";
 import { contactContent, type ContactContent } from "./contact";
 import {
@@ -88,6 +89,7 @@ export interface UiContent {
   readonly roleLabels: Readonly<Record<ProjectRole, string>>;
   readonly cvPage: CvPageContent;
   readonly privacy: PrivacyContent;
+  readonly caseStudy: CaseStudyUiContent;
 }
 
 export const uiContentEn = {
@@ -129,6 +131,7 @@ export const uiContentEn = {
   roleLabels,
   cvPage: cvPageContent,
   privacy: privacyContent,
+  caseStudy: caseStudyUi,
 } as const satisfies UiContent;
 
 export function fillTemplate(template: string, values: Readonly<Record<string, string>>): string {

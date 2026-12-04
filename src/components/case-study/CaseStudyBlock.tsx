@@ -1,0 +1,30 @@
+import type { CaseStudyBlock as CaseStudyBlockData } from "@/constants";
+import CaseStudyFigures from "@/components/case-study/CaseStudyFigures";
+import CaseStudyStats from "@/components/case-study/CaseStudyStats";
+import CaseStudyTopics from "@/components/case-study/CaseStudyTopics";
+
+export interface CaseStudyBlockProps {
+  readonly block: CaseStudyBlockData;
+  readonly accentClassName: string;
+}
+
+export default function CaseStudyBlock({ block, accentClassName }: CaseStudyBlockProps) {
+  switch (block.kind) {
+    case "paragraphs":
+      return (
+        <div className="flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-ink-muted">
+          {block.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      );
+    case "subheading":
+      return <h3 className="pt-6 text-2xl font-bold tracking-tight text-ink">{block.text}</h3>;
+    case "figures":
+      return <CaseStudyFigures layout={block.layout} figures={block.figures} />;
+    case "topics":
+      return <CaseStudyTopics topics={block.topics} />;
+    case "stats":
+      return <CaseStudyStats stats={block.stats} accentClassName={accentClassName} />;
+  }
+}

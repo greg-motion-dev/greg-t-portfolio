@@ -186,7 +186,7 @@ export const projects = [
     role: "designed-and-built",
     year: "2021",
     summary:
-      "Zero Carbon Analytics began as a European Climate Foundation spin-off publishing climate research. I created its brand and UI from scratch and built the custom WordPress theme behind its briefings and explainers.",
+      "Zero Carbon Analytics, an independent group of climate researchers, had no website of its own. I created its brand and UI from scratch and built the custom WordPress theme behind its briefings and explainers.",
     stack: ["WordPress", "PHP", "ACF", "Gutenberg", "JavaScript"],
     tags: [],
     links: [
