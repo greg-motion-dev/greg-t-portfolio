@@ -51,7 +51,7 @@ const watchSecretTemple = "Main Hall Teil 4 ansehen: The Secret Temple";
 export const projectsDe = {
   "zero-carbon-analytics-original": {
     summary:
-      "Zero Carbon Analytics startete als Spin-off der European Climate Foundation und veröffentlicht Klimaforschung. Ich habe Marke und UI von Grund auf gestaltet und das individuelle WordPress-Theme für Briefings und Erklärstücke gebaut.",
+      "Zero Carbon Analytics, eine unabhängige Klima-Forschungsgruppe, hatte keine eigene Website. Ich habe Marke und UI von Grund auf gestaltet und das individuelle WordPress-Theme für Briefings und Erklärstücke gebaut.",
     links: [archivedSite],
     media: [
       {

@@ -1,3 +1,4 @@
+import { caseStudyUiDe } from "./caseStudies.de";
 import { contactContent } from "./contact";
 import { heroCtas } from "./hero";
 import { privacyContentDe } from "./legal.de";
@@ -140,4 +141,5 @@ export const uiContentDe = {
     certificationTitle: "Zertifikat",
   },
   privacy: privacyContentDe,
+  caseStudy: caseStudyUiDe,
 } as const satisfies UiContent;

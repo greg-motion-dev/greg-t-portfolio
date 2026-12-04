@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { caseStudies, disciplineAccent } from "@/constants";
+import { localizeHref } from "@/i18n/config";
+import { caseStudyFor, projectsFor } from "@/i18n/content";
+import { getLocale } from "@/i18n/getLocale";
+import { getUi } from "@/i18n/getUi";
+import { getAlternates } from "@/i18n/metadata";
+import CaseStudyEnd from "@/components/case-study/CaseStudyEnd";
+import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
+import CaseStudySection from "@/components/case-study/CaseStudySection";
+import Footer from "@/components/layout/Footer";
+import NavBar from "@/components/layout/NavBar";
+import { accentTextClasses } from "@/components/ui/accentClasses";
+import { displayDomain } from "@/lib/displayDomain";
+
+export function generateStaticParams(): { id: string }[] {
+  return caseStudies.map((caseStudy) => ({ id: caseStudy.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/work/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const locale = await getLocale();
+  const caseStudy = caseStudyFor(locale, id);
+  if (caseStudy === undefined) {
+    return {};
+  }
+  return {
+    title: `${caseStudy.content.title} | Greg Telakis`,
+    description: caseStudy.content.metaDescription,
+    alternates: await getAlternates(`/work/${caseStudy.id}`),
+  };
+}
+
+export default async function CaseStudyPage({ params }: PageProps<"/[locale]/work/[id]">) {
+  const { id } = await params;
+  const locale = await getLocale();
+  const caseStudy = caseStudyFor(locale, id);
+  const project = projectsFor(locale).find((entry) => entry.id === caseStudy?.projectId);
+  if (caseStudy === undefined || project === undefined) {
+    notFound();
+  }
+
+  const ui = await getUi();
+  const accentClassName = accentTextClasses[disciplineAccent[project.discipline]];
+  const backHref = localizeHref(locale, `/#work-${project.id}`);
+  const liveLink = project.links.find((link) => link.kind === "live");
+
+  return (
+    <>
+      <NavBar />
+      <main className="flex-1 pt-nav">
+        <article>
+          <CaseStudyHeader
+            content={caseStudy.content}
+            labels={ui.caseStudy}
+            year={project.year}
+            backHref={backHref}
+            domain={liveLink ? displayDomain(liveLink.href) : undefined}
+            accentClassName={accentClassName}
+          />
+          {caseStudy.content.sections.map((section, index) => (
+            <CaseStudySection
+              key={section.id}
+              section={section}
+              index={index}
+              accentClassName={accentClassName}
+            />
+          ))}
+          <CaseStudyEnd
+            links={project.links}
+            backHref={backHref}
+            backLabel={ui.caseStudy.backLabel}
+          />
+        </article>
+      </main>
+      <Footer />
+    </>
+  );
+}

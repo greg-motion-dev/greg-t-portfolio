@@ -1,4 +1,6 @@
 import {
+  caseStudies,
+  caseStudiesDe,
   languageNamesDe,
   languages,
   proficiencyLabelsDe,
@@ -8,6 +10,7 @@ import {
   skillNamesDe,
   timeline,
   timelineDe,
+  type CaseStudy,
   type CefrRange,
   type LanguageProficiency,
   type Project,
@@ -104,4 +107,16 @@ export async function getLanguages(): Promise<readonly LocalizedLanguage[]> {
 
 export async function getSkillGroups(): Promise<readonly SkillGroup[]> {
   return skillGroupsFor(await getLocale());
+}
+
+export function caseStudyFor(locale: Locale, id: string): CaseStudy | undefined {
+  const caseStudy = caseStudies.find((entry) => entry.id === id);
+  if (caseStudy === undefined || locale === "en") {
+    return caseStudy;
+  }
+  return { ...caseStudy, content: caseStudiesDe[caseStudy.id] };
+}
+
+export function caseStudyIdFor(projectId: string): string | undefined {
+  return caseStudies.find((entry) => entry.projectId === projectId)?.id;
 }

@@ -1,4 +1,8 @@
+import Link from "next/link";
 import { disciplineAccent, type Project } from "@/constants";
+import { localizeHref } from "@/i18n/config";
+import { caseStudyIdFor } from "@/i18n/content";
+import { getLocale } from "@/i18n/getLocale";
 import { getUi } from "@/i18n/getUi";
 import DisciplinePill from "@/components/projects/DisciplinePill";
 import ProjectLinkArrow from "@/components/projects/ProjectLinkArrow";
@@ -13,6 +17,8 @@ export interface ProjectCardProps {
 
 export default async function ProjectCard({ project, filterTokens }: ProjectCardProps) {
   const ui = await getUi();
+  const locale = await getLocale();
+  const caseStudyId = caseStudyIdFor(project.id);
   const accent = disciplineAccent[project.discipline];
   const titleId = `project-${project.id}`;
   const liveLink = project.links.find((link) => link.kind === "live");
@@ -73,8 +79,19 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
           </ul>
 
           <div className="mt-auto pt-10">
-            {project.links.length > 0 ? (
+            {project.links.length > 0 || caseStudyId !== undefined ? (
               <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                {caseStudyId === undefined ? null : (
+                  <li>
+                    <Link
+                      href={localizeHref(locale, `/work/${caseStudyId}`)}
+                      className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink uppercase"
+                    >
+                      {ui.caseStudy.readLabel}
+                      <ProjectLinkArrow trigger="card" />
+                    </Link>
+                  </li>
+                )}
                 {project.links.map((link) => (
                   <li key={link.href}>
                     <a
