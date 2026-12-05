@@ -1,0 +1,241 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import type { ReactNode } from "react";
+import {
+  disciplineAccent,
+  portfolioPdfContent,
+  profile,
+  type PortfolioPdfContent,
+  type PortfolioScreen,
+  type Project,
+} from "@/constants";
+import { localizeHref, type Locale } from "@/i18n/config";
+import { caseStudyFor, projectsFor } from "@/i18n/content";
+import { getLocale } from "@/i18n/getLocale";
+import { getUi } from "@/i18n/getUi";
+import { displayDomain } from "@/lib/displayDomain";
+import { coverImageOf, requireProject, resolvePortfolioImage } from "@/lib/portfolioImage";
+import PdfCaseStudy from "@/components/portfolio/PdfCaseStudy";
+import PdfContact from "@/components/portfolio/PdfContact";
+import PdfCover from "@/components/portfolio/PdfCover";
+import PdfDesignBoard from "@/components/portfolio/PdfDesignBoard";
+import { accentTextClasses } from "@/components/ui/accentClasses";
+import PdfFilm from "@/components/portfolio/PdfFilm";
+import type { PdfLink } from "@/components/portfolio/PdfLinks";
+import PdfMoreWork from "@/components/portfolio/PdfMoreWork";
+import PdfMotion from "@/components/portfolio/PdfMotion";
+import PdfProjectIntro from "@/components/portfolio/PdfProjectIntro";
+import type { PdfScreen } from "@/components/portfolio/PdfScreens";
+import PdfSlide from "@/components/portfolio/PdfSlide";
+
+const pdfSans = localFont({
+  variable: "--font-plus-jakarta-sans",
+  src: [
+    { path: "../cv/fonts/PlusJakartaSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../cv/fonts/PlusJakartaSans-Bold.woff2", weight: "700", style: "normal" },
+    { path: "../cv/fonts/PlusJakartaSans-ExtraBold.woff2", weight: "800", style: "normal" },
+  ],
+});
+
+const pdfMono = localFont({
+  variable: "--font-jetbrains-mono",
+  src: [
+    { path: "../cv/fonts/JetBrainsMono-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../cv/fonts/JetBrainsMono-Bold.woff2", weight: "700", style: "normal" },
+  ],
+});
+
+export function generateMetadata(): Metadata {
+  return { title: portfolioPdfContent.documentTitle };
+}
+
+function siteUrl(locale: Locale, path: string): string {
+  return `${new URL(profile.website.href).origin}${localizeHref(locale, path)}`;
+}
+
+function projectLinks(project: Project, extra: readonly PdfLink[]): readonly PdfLink[] {
+  return [...extra, ...project.links.map((link) => ({ label: link.label, href: link.href }))];
+}
+
+function liveDomainOf(project: Project): string | undefined {
+  const live = project.links.find((link) => link.kind === "live");
+  return live ? displayDomain(live.href) : undefined;
+}
+
+function resolveScreens(
+  screens: readonly PortfolioScreen[],
+  projects: readonly Project[],
+): readonly PdfScreen[] {
+  return screens.map((screen) => ({
+    image: resolvePortfolioImage(screen.image, projects, screen.caption, screen.frame),
+    caption: screen.caption,
+  }));
+}
+
+export default async function PortfolioPage() {
+  const locale = await getLocale();
+  const ui = await getUi();
+  const content: PortfolioPdfContent = portfolioPdfContent;
+  const projects = projectsFor(locale);
+  const footerLabel = `${profile.name} · ${content.coverLabel}`;
+  const labels = {
+    problem: content.problemLabel,
+    role: content.roleLabel,
+    decisions: content.decisionsLabel,
+    result: content.resultLabel,
+  };
+
+  const slides: ReactNode[] = [];
+  const addSlide = (key: string, children: ReactNode, showFooter = true): void => {
+    slides.push(
+      <PdfSlide
+        key={key}
+        pageNumber={slides.length + 1}
+        footerLabel={footerLabel}
+        showFooter={showFooter}
+      >
+        {children}
+      </PdfSlide>,
+    );
+  };
+
+  addSlide(
+    "cover",
+    <PdfCover
+      label={content.coverLabel}
+      name={profile.name}
+      role={profile.title.split(" | ")[0] ?? profile.title}
+    />,
+    false,
+  );
+
+  let projectIndex = 0;
+  for (const caseStudy of content.caseStudies) {
+    projectIndex += 1;
+    const project = requireProject(projects, caseStudy.projectId);
+    const screens = resolveScreens(caseStudy.screens, projects);
+    const caseLink: readonly PdfLink[] = caseStudy.caseStudyId
+      ? [
+          {
+            label: content.caseStudyLinkLabel,
+            href: siteUrl(locale, `/work/${caseStudy.caseStudyId}`),
+          },
+        ]
+      : [];
+    const isSpread = caseStudy.layout === "spread";
+    const domain = liveDomainOf(project);
+    const roleLabel = ui.roleLabels[project.role];
+    const links = projectLinks(project, caseLink);
+    const hero = resolvePortfolioImage(caseStudy.hero, projects, project.title, "browser");
+    if (isSpread) {
+      addSlide(
+        `${project.id}-intro`,
+        <PdfProjectIntro
+          project={project}
+          index={projectIndex}
+          eraLabel={ui.eraLabels[project.era]}
+          roleLabel={roleLabel}
+          links={links}
+          hero={hero}
+          domain={domain}
+          confirm={caseStudy.confirm}
+        />,
+      );
+    }
+    addSlide(
+      `${project.id}-story`,
+      <PdfCaseStudy
+        project={project}
+        index={projectIndex}
+        caseStudy={caseStudy}
+        labels={labels}
+        screens={screens}
+        compact={isSpread ? undefined : { roleLabel, links, hero, domain }}
+      />,
+    );
+    const designSection = caseStudy.caseStudyId
+      ? caseStudyFor(locale, caseStudy.caseStudyId)?.content.sections.find((section) =>
+          section.blocks.some((block) => block.kind === "topics"),
+        )
+      : undefined;
+    if (designSection) {
+      addSlide(
+        `${project.id}-design`,
+        <PdfDesignBoard
+          section={designSection}
+          accentClassName={accentTextClasses[disciplineAccent[project.discipline]]}
+        />,
+      );
+    }
+  }
+
+  projectIndex += 1;
+  const filmProject = requireProject(projects, content.film.projectId);
+  addSlide(
+    "film",
+    <PdfFilm
+      project={filmProject}
+      index={projectIndex}
+      roleLabel={ui.roleLabels[filmProject.role]}
+      stills={resolveScreens(content.film.stills, projects)}
+      links={projectLinks(filmProject, [])}
+    />,
+  );
+
+  addSlide(
+    "motion",
+    <PdfMotion
+      title={content.motion.title}
+      intro={content.motion.intro}
+      items={[
+        ...content.motion.projects.map((item) => {
+          const project = requireProject(projects, item.projectId);
+          return {
+            key: project.id,
+            image: resolvePortfolioImage(item.image, projects, project.title),
+            meta: `${ui.roleLabels[project.role]} · ${project.year}`,
+            title: project.title,
+            text: project.summary,
+          };
+        }),
+        {
+          key: "extra",
+          image: { ...content.motion.extra.image, frame: "none" },
+          meta: content.motion.extra.meta,
+          title: content.motion.extra.title,
+          text: content.motion.extra.text,
+        },
+      ]}
+    />,
+  );
+
+  addSlide(
+    "more-work",
+    <PdfMoreWork
+      title={content.moreWorkTitle}
+      items={content.moreWorkIds.map((id) => {
+        const project = requireProject(projects, id);
+        return { project, image: coverImageOf(project), roleLabel: ui.roleLabels[project.role] };
+      })}
+    />,
+  );
+
+  addSlide(
+    "contact",
+    <PdfContact
+      title={ui.contact.title}
+      introLines={ui.contact.introLines}
+      availability={ui.contact.availability}
+      email={ui.contact.email}
+      website={{ label: profile.website.label, href: profile.website.href }}
+    />,
+  );
+
+  return (
+    <main
+      className={`${pdfSans.variable} ${pdfMono.variable} flex flex-col items-center gap-10 bg-black py-10 font-sans print:gap-0 print:bg-canvas print:py-0`}
+    >
+      {slides}
+    </main>
+  );
+}

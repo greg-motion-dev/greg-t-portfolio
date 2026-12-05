@@ -8,6 +8,8 @@ const zcaPath = "/images/case-studies/zero-carbon-analytics";
 
 const zcaLogoSize = { width: 304, height: 140 } as const;
 
+const orryanaPath = "/images/case-studies/orryana";
+
 export const caseStudyImages = {
   "zca-cover": {
     src: "/images/projects/zero-carbon-analytics-original/cover.jpg",
@@ -35,6 +37,45 @@ export const caseStudyImages = {
   "zca-topic-energy": { src: `${zcaPath}/topic-energy.jpg`, width: 1500, height: 1148 },
   "zca-topic-food": { src: `${zcaPath}/topic-food.jpg`, width: 1500, height: 1148 },
   "zca-topic-justice": { src: `${zcaPath}/topic-justice.jpg`, width: 1500, height: 1148 },
+  "orryana-cover": { src: "/images/projects/orryana/cover.jpg", width: 1440, height: 900 },
+  "orryana-concept-archer": { src: `${orryanaPath}/concept-archer.jpg`, width: 1320, height: 460 },
+  "orryana-concept-navigator": {
+    src: `${orryanaPath}/concept-navigator.jpg`,
+    width: 1320,
+    height: 460,
+  },
+  "orryana-concept-archer-hero": {
+    src: `${orryanaPath}/concept-archer-hero.jpg`,
+    width: 1600,
+    height: 900,
+  },
+  "orryana-concept-navigator-hero": {
+    src: `${orryanaPath}/concept-navigator-hero.jpg`,
+    width: 1600,
+    height: 900,
+  },
+  "orryana-logo-final": { src: `${orryanaPath}/logo-final.svg`, width: 1612, height: 260 },
+  "orryana-figma-hero": { src: `${orryanaPath}/figma-home-hero.jpg`, width: 1440, height: 900 },
+  "orryana-figma-calculator": {
+    src: `${orryanaPath}/figma-calculator.jpg`,
+    width: 1440,
+    height: 990,
+  },
+  "orryana-figma-broker-table": {
+    src: `${orryanaPath}/figma-broker-table.jpg`,
+    width: 1440,
+    height: 1140,
+  },
+  "orryana-figma-article-callouts": {
+    src: `${orryanaPath}/figma-article-callouts.jpg`,
+    width: 800,
+    height: 960,
+  },
+  "orryana-figma-article-challenges": {
+    src: `${orryanaPath}/figma-article-challenges.jpg`,
+    width: 800,
+    height: 640,
+  },
 } as const satisfies Record<string, CaseStudyImage>;
 
 export type CaseStudyImageKey = keyof typeof caseStudyImages;
@@ -62,8 +103,21 @@ export interface CaseStudyStat {
   readonly label: string;
 }
 
+export interface CaseStudySwatch {
+  readonly name: string;
+  readonly token: string;
+  readonly hex: string;
+}
+
+export interface CaseStudyCodeExcerpt {
+  readonly file: string;
+  readonly lines: readonly string[];
+}
+
 export type CaseStudyBlock =
   | { readonly kind: "paragraphs"; readonly paragraphs: readonly string[] }
+  | { readonly kind: "palette"; readonly swatches: readonly CaseStudySwatch[] }
+  | { readonly kind: "code"; readonly excerpt: CaseStudyCodeExcerpt }
   | { readonly kind: "subheading"; readonly text: string }
   | {
       readonly kind: "figures";
@@ -124,7 +178,7 @@ export const zcaTopicColours = {
 
 const zeroCarbonAnalytics = {
   title: "Zero Carbon Analytics",
-  lead: "Brand, UI and a custom WordPress theme for an independent group of climate researchers: from scattered emails to a research hub with 170+ publications.",
+  lead: "Brand, UI and a custom WordPress theme for an independent group of climate researchers: from scattered emails to a research hub with 200+ publications.",
   metaDescription:
     "Case study: how I designed and built Zero Carbon Analytics, from wireframes and a redrawn logo to a colour system for every research topic.",
   cover: {
@@ -326,7 +380,7 @@ const zeroCarbonAnalytics = {
           kind: "stats",
           stats: [
             {
-              value: "170+",
+              value: "200+",
               label: "publications between launch in 2021 and the rebrand at the end of 2025",
             },
             {
@@ -346,11 +400,355 @@ const zeroCarbonAnalytics = {
   ],
 } as const satisfies CaseStudyContent;
 
+export const orryanaSwatches = [
+  { name: "Cyan", token: "--color-brand-cyan", hex: "#0b6b73" },
+  { name: "Cyan light", token: "--color-brand-cyan-light", hex: "#15cad9" },
+  { name: "Cyan dark", token: "--color-brand-cyan-dark", hex: "#064348" },
+  { name: "Coral", token: "--color-brand-coral", hex: "#f05a4a" },
+  { name: "Lemon", token: "--color-brand-lemon", hex: "#f3e21b" },
+  { name: "Canvas", token: "--color-canvas", hex: "#f4f7f7" },
+  { name: "Ink", token: "--color-ink", hex: "#11181c" },
+] as const satisfies readonly CaseStudySwatch[];
+
+export const orryanaCode = {
+  growthCurve: {
+    file: "components/sections/GrowthCurveBackdrop.tsx",
+    lines: [
+      'const GROWTH_CURVE_PATH = "M0 560C325 705 603 624 839 358C983 179 1186 91 1440 77";',
+      "",
+      '<svg viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true" focusable="false">',
+      "  <g mask={`url(#${maskId})`}>",
+      "    <path d={`${GROWTH_CURVE_PATH}V720H0Z`} fill={`url(#${fillId})`} />",
+      "    <path",
+      "      d={GROWTH_CURVE_PATH}",
+      '      fill="none"',
+      '      className="stroke-brand-cyan"',
+      '      vectorEffect="non-scaling-stroke"',
+      "    />",
+      "  </g>",
+      "</svg>",
+    ],
+  },
+  calculatorUrl: {
+    file: "lib/calculator/values.ts",
+    lines: [
+      "export function clampFieldValue(field: CalculatorField, value: number): number {",
+      "  const { min, max, fractionDigits } = CALCULATOR_FIELDS[field];",
+      "  if (!Number.isFinite(value)) {",
+      "    return CALCULATOR_DEFAULTS[field];",
+      "  }",
+      "  const factor = Math.pow(10, fractionDigits);",
+      "  const rounded = Math.round(value * factor) / factor;",
+      "  return Math.min(max, Math.max(min, rounded));",
+      "}",
+      "",
+      "export function buildCalculatorHref(mode: CalculatorMode, values: CalculatorValues): string {",
+      "  return `${CALCULATOR_MODES[mode].path}?${buildQuery(MODE_FIELDS[mode], values)}`;",
+      "}",
+    ],
+  },
+  brokerData: {
+    file: "lib/brokers/costs.ts",
+    lines: [
+      'export type DataPoint<T> = { status: "pending" } | { status: "verified"; value: T };',
+      "",
+      "export function calculateBeginnerAnnualCost(",
+      "  depotFee: DataPoint<BrokerFee>,",
+      "  savingsPlanFee: DataPoint<BrokerFee>,",
+      "  monthlyContribution: number,",
+      "): DataPoint<number> {",
+      '  if (depotFee.status === "pending" || savingsPlanFee.status === "pending") {',
+      '    return { status: "pending" };',
+      "  }",
+      "  const yearlyExecutions = 12 * applyFee(savingsPlanFee.value, monthlyContribution);",
+      "  const yearlyDepotFee = applyFee(depotFee.value, 0);",
+      '  return { status: "verified", value: Math.round((yearlyExecutions + yearlyDepotFee) * 100) / 100 };',
+      "}",
+    ],
+  },
+} as const satisfies Record<string, CaseStudyCodeExcerpt>;
+
+const orryana = {
+  title: "Orryana",
+  lead: "Brand, UI and a Next.js front end for a personal-finance creator with 30k+ followers: calculators, a broker comparison and finance guides, replacing an off-the-shelf WordPress site.",
+  metaDescription:
+    "Case study: how I took Orryana from logo concepts to a typed Next.js front end, with design tokens, shareable calculators and a broker table that can’t show unverified numbers.",
+  cover: {
+    image: "orryana-cover",
+    alt: "Orryana homepage hero built in Next.js, with an AI-generated portrait of Orryana and three calculator shortcuts",
+  },
+  facts: [
+    { label: "Client", value: "Orryana, personal-finance creator with 30k+ followers" },
+    { label: "Role", value: "Brand, UI design and front-end development" },
+    { label: "Since", value: "April 2026" },
+    { label: "Launch", value: "Soft launch December 2026, full launch Q1 2027" },
+    {
+      label: "Stack",
+      value: "Next.js, React, TypeScript, Tailwind CSS v4, Motion, Recharts, Sanity",
+    },
+  ],
+  sections: [
+    {
+      id: "context",
+      title: "Context",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Orryana is a personal-finance creator with more than 30,000 followers. Her website ran on an off-the-shelf WordPress setup: old-school, not custom and slow.",
+            "The new platform replaces it with a custom Next.js front end built around interactive tools: calculators, a broker comparison and finance guides.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "role",
+      title: "My role",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "I’m designing and building it end to end: the brand, the UI in Figma and the complete front end, from design tokens to the calculation engine.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "brand",
+      title: "Brand to tokens",
+      blocks: [
+        { kind: "subheading", text: "One letter, chosen" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "I showed Orryana several logo concepts. Two of them, The Yield Archer and The Net-Worth Navigator, turned a letter into a rising arrow, each with its own tagline and homepage mockup. Another put a growth curve inside the O. The portraits in every mockup are AI-generated images of Orryana.",
+            "She chose the O: she preferred a mark built on her initial over the arrows. That settled the UI as well, because she leaned towards the design direction that carried that logo.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "orryana-concept-archer",
+              alt: "Concept 1 wordmark: the Y of ORRYANA becomes an emerald arrow, with the tagline Fokus. Mindset. Premium.",
+              caption: "Concept 1 · The Yield Archer",
+            },
+            {
+              image: "orryana-concept-navigator",
+              alt: "Concept 2 wordmark: the N of ORRYANA becomes a teal arrow curving upwards, with the tagline Struktur. Präzision. Führung.",
+              caption: "Concept 2 · The Net-Worth Navigator",
+            },
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "orryana-concept-archer-hero",
+              alt: "Concept 1 homepage mockup in mulberry and emerald, with an AI-generated portrait of Orryana and three tool cards",
+              caption: "Concept 1 homepage mockup",
+            },
+            {
+              image: "orryana-concept-navigator-hero",
+              alt: "Concept 2 homepage mockup in teal and amber, with an AI-generated portrait of Orryana in a circle and three tool cards",
+              caption: "Concept 2 homepage mockup",
+            },
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "orryana-logo-final",
+              alt: "Final logo: ORRYANA in teal, with a coral and teal growth curve inside the O",
+              caption: "The chosen mark: a growth curve inside the O",
+              surface: "paper",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Palette as tokens" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The final palette is a deep cyan with a lighter and a darker step, plus coral and lemon as accents. I translated it from the Figma styles into Tailwind v4 theme tokens, so every component takes its colour from one place.",
+          ],
+        },
+        { kind: "palette", swatches: orryanaSwatches },
+      ],
+    },
+    {
+      id: "figma-to-code",
+      title: "Figma to code",
+      blocks: [
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "orryana-figma-hero",
+              alt: "Homepage hero in Figma: headline, two buttons and an AI-generated portrait of Orryana in a circle with three tool cards",
+              caption: "Figma",
+            },
+            {
+              image: "orryana-cover",
+              alt: "The same hero built in Next.js, with the growth curve as a soft backdrop",
+              caption: "Built in Next.js",
+            },
+          ],
+        },
+        { kind: "subheading", text: "The curve leaves the logo" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The growth curve from the O comes back as the hero backdrop. It’s a single SVG path with a gradient fill and a hairline stroke that keeps its width at any screen size. The layer is decorative, so screen readers skip it.",
+          ],
+        },
+        { kind: "code", excerpt: orryanaCode.growthCurve },
+        { kind: "subheading", text: "Motion that stays light" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Animations run on Motion with its DOM features loaded lazily, which keeps the animation code out of the first load. GSAP is planned for scroll-driven sections.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "calculators",
+      title: "Calculator engine",
+      blocks: [
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "orryana-figma-calculator",
+              alt: "Compound interest calculator in Figma: sliders for capital, monthly rate, duration and interest, three result cards and a growth chart",
+              caption: "Compound interest calculator, Figma",
+            },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The calculators are the core of the platform: compound interest and a savings plan, with live charts. The finance maths lives in pure TypeScript functions, so components only handle input and rendering, and the logic can be tested on its own.",
+            "The URL holds the state. Every value is read from the query string, rounded and clamped to its allowed range, so a shared link always opens a valid calculation. Articles use the same helper: each savings challenge links straight to a calculator with its numbers filled in.",
+          ],
+        },
+        { kind: "code", excerpt: orryanaCode.calculatorUrl },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The chart library sits in its own bundle and loads on the client, with a placeholder until it’s ready. Screen readers get a written summary of the result instead of the chart, and the custom range sliders keep visible focus states and drop their transitions for reduced motion.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "data",
+      title: "Honest data",
+      blocks: [
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "orryana-figma-broker-table",
+              alt: "Broker comparison in Figma: filter pills and a table of six brokers with ratings and fees",
+              caption: "Broker comparison, Figma",
+            },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "I built the broker comparison while Orryana was still confirming the fee data. Instead of placeholder numbers that look real, every value is typed as either verified or pending.",
+          ],
+        },
+        { kind: "code", excerpt: orryanaCode.brokerData },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Derived values follow the same rule: the yearly cost of a beginner’s savings plan is only calculated when both fees behind it are verified. A pending value shows as a label, never as a guessed number.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "content",
+      title: "Content model",
+      blocks: [
+        {
+          kind: "figures",
+          layout: "grid",
+          figures: [
+            {
+              image: "orryana-figma-article-callouts",
+              alt: "Article section in Figma with a stat callout and a savings card showing 5 euros a week adding up to 260 euros a year",
+              caption: "Stat callout and savings card",
+            },
+            {
+              image: "orryana-figma-article-challenges",
+              alt: "Two savings challenge cards in Figma, each with a button that opens the savings plan",
+              caption: "Challenge cards with calculator links",
+            },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Articles are more than text: stat callouts, savings cards, challenge cards and calculator teasers sit inside the copy. I modelled each one as a typed Portable Text block with its own React component. Articles also ship Article and FAQPage structured data.",
+            "Portable Text is the format Sanity stores rich text in, and Sanity is the confirmed CMS. Moving the articles into it means swapping the data source, not rewriting the components.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "privacy",
+      title: "Privacy",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "External content waits for consent. TikTok videos sit behind a gate that explains what loading them sends to TikTok. Google Analytics only loads after an opt-in to statistics, with advertising features turned off, and withdrawing consent switches it off and removes its cookies.",
+            "The cookie banner gives accepting and declining equal weight, and a settings dialog lets visitors change each category later.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "status",
+      title: "Status",
+      blocks: [
+        {
+          kind: "stats",
+          stats: [
+            { value: "Dec 2026", label: "Soft launch" },
+            { value: "Q1 2027", label: "Full launch on orryana.com" },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: ["A live preview is already online."],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
 export const caseStudies = [
   {
     id: "zero-carbon-analytics",
     projectId: "zero-carbon-analytics-original",
     content: zeroCarbonAnalytics,
+  },
+  {
+    id: "orryana",
+    projectId: "orryana",
+    content: orryana,
   },
 ] as const satisfies readonly CaseStudy[];
 

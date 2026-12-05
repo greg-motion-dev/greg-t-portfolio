@@ -357,13 +357,13 @@ export const projects = [
   {
     id: "orryana",
     era: "engineering",
-    discipline: "motion",
+    discipline: "frontend",
     title: "Orryana",
     role: "designed-and-built",
     year: "2026",
     summary:
       "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online; the launch on orryana.com is in progress.",
-    stack: ["Next.js", "TypeScript", "GSAP", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "GSAP", "Motion", "Tailwind CSS"],
     tags: [],
     links: [
       {
