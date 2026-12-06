@@ -3,6 +3,7 @@ import {
   orryanaSwatches,
   zcaTopicColours,
   type CaseStudyContent,
+  type CaseStudySwatch,
   type CaseStudyId,
   type CaseStudyUiContent,
 } from "./caseStudies";
@@ -510,7 +511,582 @@ const orryanaDe = {
   ],
 } as const satisfies CaseStudyContent;
 
+const steelwatchGreysDe = [
+  { name: "Text", token: "Fließtext · Überschriften", hex: "#3b4648" },
+  { name: "Navigation", token: "Menü · Footer-Links", hex: "#666666" },
+  { name: "Metadaten", token: "Tags · Trennlinien", hex: "#6e6f6e" },
+  { name: "Füllung", token: "Icons · Team-Rahmen", hex: "#cccccc" },
+] as const satisfies readonly CaseStudySwatch[];
+
+const zeroCarbonAnalyticsRebrandDe = {
+  title: "Zero Carbon Analytics (2025 Rebrand)",
+  lead: "Vier Jahre nach dem Launch habe ich das Redesign der Forschungsplattform geleitet, die ich ursprünglich selbst gestaltet und gebaut hatte: die Website in Module zerlegt, eine Design- und eine Entwicklungsagentur koordiniert und die Umsetzung technisch begleitet.",
+  metaDescription:
+    "Case Study: wie ich das Redesign von Zero Carbon Analytics geleitet habe, von der Modul-Analyse der alten Website über ein kleineres Modulset und einen 48-seitigen Styleguide bis zum neuen WordPress-Theme.",
+  cover: {
+    image: "zcar-cover",
+    alt: "Neu gestaltete Startseite von Zero Carbon Analytics mit einem hervorgehobenen Artikel zur Instabilität fossiler Brennstoffe und Pressologos",
+  },
+  facts: [
+    { label: "Kunde", value: "Zero Carbon Analytics, unabhängige Klima-Forschungsgruppe" },
+    { label: "Rolle", value: "Projektleitung, Mitgestalter der ursprünglichen Website" },
+    { label: "Team", value: "Eine Designagentur und eine Entwicklungsagentur" },
+    { label: "Relaunch", value: "Ende 2025" },
+    { label: "Stack", value: "WordPress, PHP, ACF, Gutenberg, JavaScript" },
+  ],
+  sections: [
+    {
+      id: "context",
+      title: "Ausgangslage",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Die erste Website von Zero Carbon Analytics habe ich 2021 gestaltet und gebaut. 2024 umfasste sie über 200 Publikationen in sechs Forschungsthemen, und die Gruppe wollte eine neue Marke und eine neue Website.",
+            "Ein Redesign ist der günstigste Moment, die Struktur aufzuräumen. Bevor ein neuer Screen entstand, haben wir uns angesehen, woraus die Website besteht.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "role",
+      title: "Meine Rolle",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Ich habe das Projekt geleitet: eine Designagentur und eine Entwicklungsagentur koordiniert, die Entwicklung gesteuert und bei der technischen Umsetzung mitgearbeitet. Weil ich das ursprüngliche Theme gebaut hatte, wusste ich, wo seine Komplexität steckte.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "scope",
+      title: "In Modulen planen",
+      blocks: [
+        { kind: "subheading", text: "Bestand erfassen" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Gemeinsam mit den Agenturen und dem ZCA-Team haben wir die Live-Website Seite für Seite erfasst und jede Seite in Module zerlegt. Jedes Modul bekam eine Markierung, wie aufwendig es ist, gemessen an Designdetails, QA, Backend und Entwicklung. Die Website nutzte über 14 verschiedene Module, 6 davon aufwendig.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "zcar-sitemap-live",
+              alt: "Sitemap der Live-Website: jede Seite in farbige Module zerlegt, jeweils als weniger oder mehr komplex markiert, mit einer Legende von 14 Modultypen",
+              caption: "Die Live-Website, nach Modulen und Aufwand erfasst",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Die Struktur vereinfachen" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Der Vorschlag: Who we are und Team werden eine einzige About-Seite mit aufklappbarem Team-Raster, und die eigene Suchseite geht in der Ergebnisseite auf. Das spart einen Seitentyp und ein aufwendiges Modul.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "zcar-sitemap-simplified",
+              alt: "Vereinfachte Sitemap: About ist eine einzige Seite mit Team-Raster und Dropdowns, die Suche führt direkt zur Ergebnisseite",
+              caption: "Vorschlag für eine einfachere Struktur",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Weniger, dafür größere Module" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Im Oktober 2024 ergaben die Anforderungen der Gruppe 19 Module, mindestens 6 davon aufwendig. Durch das Zusammenlegen verwandter Module wurden es 16: Intro und Text & Bild wurden ein Modul, CTA, Quick Links und Newsletter ein weiteres.",
+            "Jedes Modul muss gestaltet, gebaut, getestet und der Redaktion erklärt werden. Jede Zusammenlegung spart Arbeit an allen vier Stellen.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "zcar-modules-list",
+              alt: "Übersicht von 19 Modulen von Navbar bis Search Bar, jeweils als weniger oder mehr komplex markiert",
+              caption: "19 Module aus den Anforderungen, Oktober 2024",
+            },
+            {
+              image: "zcar-modules-merged",
+              alt: "Dieselben Module, Intro mit Text & Image zusammengelegt sowie CTA, Quick Links und Newsletter zusammengelegt",
+              caption: "Zwei Zusammenlegungen: 16 Module",
+            },
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "zcar-sitemap-basic",
+              alt: "Einfache Sitemap: Startseite mit hervorgehobenen Artikeln, Zitat- und Call-to-Action-Modulen, sechs Themenseiten mit Filter-Tags und Artikelkarten sowie Footer-Seiten",
+              caption: "Die Struktur, auf der das neue Design aufbaut",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "system",
+      title: "Designsystem",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Die Designagentur hat die Marke in einen 48-seitigen digitalen Styleguide übersetzt. Weil die Module vorher feststanden, konnte der Guide jedes Element als etwas Baubares beschreiben: Farben mit Kontrastregeln, eine Typo-Skala in DM Sans für Desktop und Mobil, Layout-Raster und UI-Elemente von Buttons und Tags bis zu Karten und Akkordeons.",
+          ],
+        },
+        { kind: "subheading", text: "Farbe mit Kontrastregeln" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Die Palette kombiniert Navy und Waldgrün mit Lime als Akzent. Jede erlaubte Kombination erfüllt WCAG AA: 4,5:1 für normalen Text und 3:1 für großen Text. Kombinationen, die durchfallen, sind im Guide durchgestrichen.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "zcar-guide-palette",
+              alt: "Styleguide-Seite mit der Farbpalette: Navy, Waldgrün, Blau, Schwarz, Lime und Off-White",
+              caption: "Primärpalette",
+            },
+            {
+              image: "zcar-guide-contrast",
+              alt: "Styleguide-Seite mit Farbpaaren im Kontrasttest, durchgefallene Paare rot durchgestrichen",
+              caption: "Kontrastprüfung",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Typo, Raster und Komponenten" },
+        {
+          kind: "figures",
+          layout: "grid",
+          figures: [
+            {
+              image: "zcar-guide-type-scale",
+              alt: "Typo-Skala für Desktop und Tablet mit Schriftgrößen und Zeilenhöhen für Überschriften und Fließtext",
+              caption: "Typo-Skala, Desktop und Tablet",
+            },
+            {
+              image: "zcar-guide-grid",
+              alt: "Seite mit Spaltenrastern für Mobil mit 375 Pixeln und Tablet mit 768 Pixeln",
+              caption: "Layout-Raster",
+            },
+            {
+              image: "zcar-guide-buttons",
+              alt: "Button-Stile: primär, sekundär und tertiär in drei Größen mit Icon und Zuständen",
+              caption: "Buttons und Zustände",
+            },
+            {
+              image: "zcar-guide-tags",
+              alt: "Tags und Labels mit Abstandsmaßen und ein Themenfilter auf dunklem und hellem Hintergrund",
+              caption: "Tags und Themenfilter",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "build",
+      title: "Umsetzung",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Die Entwicklungsagentur hat ein neues, individuelles WordPress-Theme gebaut. Die Redaktion setzt Seiten im Block-Editor aus den vereinbarten Modulen zusammen, mit Custom Fields (ACF) für strukturierte Inhalte. Die Modulliste wurde so zur Oberfläche der Redaktion.",
+            "Meine Aufgabe war, Design und Entwicklung im Takt zu halten: die Entwicklung steuern und bei der technischen Umsetzung helfen, wo Inhalte aus dem alten Theme übernommen werden mussten.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "zcar-live-article",
+              alt: "Live-Briefing zur Abholzung im Kongobecken mit lavendelfarbenem Header und einem Foto von Kakaofrüchten",
+              caption: "Briefing-Seite",
+            },
+            {
+              image: "zcar-live-cards",
+              alt: "Autorenbox, Share-Icons und eine Reihe Weiterlesen mit drei Artikelkarten und grünen Buttons",
+              caption: "Autorenbox, Teilen und verwandte Artikel",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Ergebnis",
+      blocks: [
+        {
+          kind: "stats",
+          stats: [
+            { value: "19 → 16", label: "Module nach dem Zusammenlegen verwandter Module" },
+            { value: "48", label: "Seiten digitaler Styleguide" },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: ["Die neue Website ist seit Ende 2025 unter zerocarbon-analytics.org online."],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
+const steelwatchDe = {
+  title: "SteelWatch",
+  lead: "Marke, UI und eine baufertige Spezifikation für eine unabhängige Organisation, die die Klimawirkung der Stahlindustrie verfolgt, gestartet auf Englisch, Japanisch und Koreanisch.",
+  metaDescription:
+    "Case Study: wie ich SteelWatch vom Stahlträger-Logo zu einer dreisprachigen WordPress-Website gebracht habe, mit technischer Spezifikation, einem dokumentierten Launch und einem Handbuch zur Übergabe.",
+  cover: {
+    image: "steelwatch-cover",
+    alt: "Startseite von SteelWatch mit einem hervorgehobenen Artikel zur Dekarbonisierung von Stahl 2025",
+  },
+  facts: [
+    { label: "Kunde", value: "SteelWatch, unabhängige Organisation zur Stahlindustrie" },
+    { label: "Rolle", value: "Marke und UI, technische Spezifikation, externe Entwicklung geführt" },
+    { label: "Sprachen", value: "Englisch, Japanisch, Koreanisch" },
+    { label: "Launch", value: "2023" },
+    { label: "Stack", value: "WordPress, PHP, Custom Theme, WPML, JavaScript" },
+  ],
+  sections: [
+    {
+      id: "context",
+      title: "Ausgangslage",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "SteelWatch analysiert den Weg der Stahlindustrie zur Dekarbonisierung, mit Berichten, Kommentaren und Unternehmensprofilen. Gebraucht wurden eine Marke und eine Website, die vom ersten Tag an in drei Sprachen veröffentlicht.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "role",
+      title: "Meine Rolle",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Ich habe Marke und UI in Adobe XD gestaltet, die technische Spezifikation geschrieben und die externe Entwicklung des individuellen WordPress-Themes geführt. Nach dem Launch habe ich ein Handbuch geschrieben, damit das Team die Website selbst betreiben kann.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "brand",
+      title: "Marke",
+      blocks: [
+        { kind: "subheading", text: "Stahl und Zukunft" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Das Team wollte ein Zeichen, das Stahl zeigt und für künftige Effizienz steht. Die ersten Entwürfe zeichneten das W als eine Linie mit Niete, gefolgt von einem gestrichelten Pfeil nach oben.",
+            "Danach wurde das W zu genieteten Stahlträgern. Ich habe sie überlappend ausprobiert, als drei einzelne Platten und ineinander gefaltet, mit Petrol-Verlauf oder orangefarbenem Akzent. Das Träger-W wurde zum Zeichen, und der Claim wechselte später von A Spotlight on the Future of Steel zu Driving climate urgency in steel.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "steelwatch-logo-versions",
+              alt: "Sieben Versionen des SteelWatch-Logos: zwei Strichzeichnungen eines W mit Niete und Pfeil nach oben, dann Ws aus genieteten Stahlträgern, überlappend, als drei Platten mit einer in Petrol, gefaltet mit Petrol-Verläufen und mit orangefarbenem Akzent",
+              caption: "Von Linie und Pfeil zu genieteten Trägern",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "spec",
+      title: "Eine Spezifikation zum Bauen",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Gebaut wurde nach der XD-Datei und meiner technischen Beschreibung. Sie deckte ab, was ein Mockup nicht zeigen kann: Verhalten, Felder für die Redaktion und Sonderfälle.",
+          ],
+        },
+        { kind: "subheading", text: "Schrift und Farbe für drei Schriftsysteme" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Noto Sans deckt Englisch, Japanisch und Koreanisch in einer Familie ab, so klingt jede Sprache gleich. XD verfälscht gern Grautöne, deshalb habe ich jedes Grau über seine Rolle festgelegt, statt es dem Export zu überlassen.",
+          ],
+        },
+        { kind: "palette", swatches: steelwatchGreysDe },
+        { kind: "subheading", text: "Sechsecke aus einem SVG" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Die Sechsecke greifen die Nieten im Logo auf. Sie sind ein einziges SVG, per CSS-fill eingefärbt oder als Kontur. Rahmt ein Sechseck ein Foto, lädt die Redaktion ein beliebiges Bild hoch, und mix-blend-mode blendet es in den Rahmen ein, auf petrolfarbenem Standardhintergrund.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "steelwatch-live-company",
+              alt: "Unternehmensprofil zu Nippon Steel mit einem Berichtscover im Sechseck-Rahmen neben der Zusammenfassung",
+              caption: "Sechseck-Rahmen in einem Unternehmensprofil",
+            },
+            {
+              image: "steelwatch-live-press",
+              alt: "Pressemitteilung mit Tags, Überschrift, Datum und dem Foto eines Stahlwerks",
+              caption: "Pressemitteilung mit Tags",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Regeln für Inhalte" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Der neueste Beitrag wird Top Story, außer die Redaktion setzt einen älteren mit der Kategorie topstory fest, und es gibt immer nur eine. Listen zeigen 9 Beiträge, dann folgt die Paginierung. Jeder Beitrag hat eine Kategorie und höchstens vier Tags, eine Tag-Wolke zeigt die 20 meistgenutzten.",
+            "Berichtscover sind A4, deshalb zentrieren die Vorschaubilder das Cover, statt es zu beschneiden. Jeder Artikel bietet sein PDF in allen drei Sprachen an, und mit der Sprache wechselt auch der Haupt-Download.",
+            "Die Spezifikation nannte auch bekannte Lücken der Mockups: Mobil zeigt absichtlich weniger Beiträge, Hover-Effekte sind nur für Desktop gezeichnet, und Überschriften bekommen semantische Tags, auch wo das Design sie nicht kennzeichnet.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "launch",
+      title: "Launch in drei Sprachen",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Der Launch lief über ein gemeinsames Issue-Log: jedes Problem mit Schritten zum Nachstellen, Status und Lösung. Die meisten Probleme waren kein Code. Übersetzte Seiten waren noch Entwürfe, Oberflächentexte wie Read now und Showing 1–4 brauchten eigene Übersetzungen in WPML, eine japanische Kategorie hatte den falschen Slug, und Menülinks sprangen zurück ins Englische.",
+            "Ein Layoutfehler kam aus den Inhalten: Text aus einem Übersetzungstool brachte eigenes HTML in den Editor und zerschoss die Abstände. Neu als reiner Text eingegeben, war er behoben. Eine Zeit lang verhinderte das Caching am CDN sogar, einen Fix zu testen.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "steelwatch-live-team-ja",
+              alt: "Japanische Team-Profilseite mit Porträt, japanischer Biografie und japanischem Footer",
+              caption: "Ein Team-Profil auf Japanisch",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "handover",
+      title: "Übergabe",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Damit das Team für Routinearbeit keine Entwicklung braucht, habe ich ein Handbuch geschrieben: wo Markenmaterial und Website liegen, wie sich jede Cache-Ebene leeren lässt und wann wer gebraucht wird. Eine neue Seite in einem bestehenden Layout braucht niemanden. Ein neues Layout braucht zuerst Design, dann Entwicklung.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Ergebnis",
+      blocks: [
+        {
+          kind: "stats",
+          stats: [
+            { value: "3", label: "Sprachen ab Launch: Englisch, Japanisch, Koreanisch" },
+            { value: "170+", label: "Berichte in einem durchsuchbaren Archiv" },
+          ],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
+const gasoutlookDe = {
+  title: "Gas Outlook",
+  lead: "Ein Sprachumschalter für Langform-Journalismus über globale Gasmärkte: eine Komponente für beliebig viele Sprachen, Rechts-nach-links-Schriften und kleine Bildschirme.",
+  metaDescription:
+    "Case Study: wie ich den Sprachumschalter von Gas Outlook gestaltet und spezifiziert habe, von runden Buttons und Tooltips in der jeweiligen Sprache bis zu Dropdown, Rechts-nach-links-Support und Font-Fallbacks.",
+  cover: {
+    image: "gasoutlook-cover",
+    alt: "Karte von Gas Outlook mit dem Schiffsverkehr im Blue Corridor des Golfs von Kalifornien",
+  },
+  facts: [
+    { label: "Kunde", value: "Gas Outlook, redaktionelle Plattform zu globalen Gasmärkten" },
+    { label: "Rolle", value: "UX/UI-Design und Spezifikation des Sprachumschalters" },
+    { label: "Jahr", value: "Q3 2025" },
+    { label: "Tool", value: "Adobe XD" },
+    { label: "Stack", value: "WordPress, PHP, Custom Theme, JavaScript" },
+  ],
+  sections: [
+    {
+      id: "context",
+      title: "Ausgangslage",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Gas Outlook veröffentlicht News, Analysen und Long Reads zu globalen Gasmärkten. Manche Artikel erscheinen in mehreren Sprachen, und es fehlte ein Umschalter, der zum bestehenden Design passt.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "role",
+      title: "Meine Rolle",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Beim ursprünglichen Build der Website hatte ich UI-Design und Entwicklung betreut. Den Umschalter habe ich in Adobe XD gestaltet und technisch spezifiziert, gebaut wurde er genau so.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "component",
+      title: "Eine Komponente, zwei Formen",
+      blocks: [
+        { kind: "subheading", text: "Runde Buttons" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Bis zu fünf Sprachen erscheinen als runde Buttons mit Kürzeln nach ISO 639-1, alphabetisch sortiert, gegenüber den Artikel-Tags. Der Umschalter taucht nur auf, wenn es eine Übersetzung gibt, und nutzt die vorhandenen Farben der Website.",
+            "Die aktive Sprache ist dunkel gefüllt und lässt sich nicht abwählen. Wer wechseln will, wählt eine andere Sprache, so gibt es nie einen Zustand ohne ausgewählte Sprache.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "gasoutlook-toggle-circles",
+              alt: "Long Read mit Walfoto, darunter fünf runde Sprach-Buttons, der ausgewählte in Rot, mit einem Tooltip auf Japanisch",
+              caption: "Runde Buttons in einem Long Read, mit Tooltip in der jeweiligen Sprache",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Sprachnamen im Original" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Kürzel sind kurz, aber nicht immer klar. Beim Hovern zeigt der Tooltip die Sprache deshalb in ihrem eigenen Namen und ihrer eigenen Schrift, samt Region: Português (Brasil), English (UK). Dafür musste der Build regionale Varianten kennen, etwa Englisch für die USA und Großbritannien oder Portugiesisch für Brasilien, Portugal und Angola.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "gasoutlook-script-ja",
+              alt: "Überschrift und Zusammenfassung eines Artikels auf Japanisch, JP in der Button-Reihe ausgewählt",
+              caption: "Japanisch",
+            },
+            {
+              image: "gasoutlook-script-ru",
+              alt: "Überschrift und Zusammenfassung eines Artikels auf Russisch, RU ausgewählt",
+              caption: "Russisch",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Ab sechs Sprachen ein Dropdown" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Bei mehr als fünf Sprachen oder auf Bildschirmen unter 1280px werden die Buttons zu einem Dropdown mit Sprach-Icon und Chevron. Es listet die Sprachnamen im Original statt Kürzeln, die Aufforderung Select language steht in der aktuellen Sprache, die aktive Sprache ist hervorgehoben, und lange Listen scrollen.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "gasoutlook-toggle-dropdown",
+              alt: "Geöffnetes Dropdown mit Sprachnamen im Original, von Arabisch bis Russisch",
+              caption: "Dropdown mit Sprachnamen im Original",
+            },
+            {
+              image: "gasoutlook-toggle-scroll",
+              alt: "Geöffnetes Dropdown mit langer Sprachliste und Scrollbalken",
+              caption: "Lange Listen scrollen",
+            },
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "phones",
+          figures: [
+            {
+              image: "gasoutlook-mobile-de",
+              alt: "Mobiler Artikel auf Deutsch mit geöffnetem Dropdown, der Aufforderung Sprache auswählen und Deutsch hervorgehoben",
+              caption: "Mobil, auf Deutsch",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "scripts",
+      title: "Jede Schrift",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Rechts-nach-links-Sprachen wie Arabisch und Farsi kehren die Ausrichtung von Titel, Teaser, Fließtext, Autorenzeile, Datum und Bildunterschriften um. Der Prototyp zeigte Screens in lateinischer, arabischer, kyrillischer und japanischer Schrift.",
+            "Die Schriften der Website deckten Lateinisch und Arabisch ab. Für alles andere verlangte die Spezifikation einen serifenlosen Fallback, damit keine Sprache als leere Kästchen endet.",
+          ],
+        },
+        { kind: "subheading", text: "Wo Prototyp und Website abweichen" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Die Schriftgrößen in XD entsprachen nicht der Live-Website, deshalb legte die Spezifikation sie fest: 14px (0,875rem) für die Buttons, wie bei den Tags, und 11 oder 12px (0,6875 oder 0,75rem) für den Tooltip.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Ergebnis",
+      blocks: [
+        {
+          kind: "stats",
+          stats: [
+            { value: "5", label: "Sprachen als Buttons, danach übernimmt das Dropdown" },
+            { value: "1280px", label: "darunter immer das Dropdown" },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Der Umschalter ist auf gasoutlook.com live, gebaut wie spezifiziert. Die meisten Artikel haben weniger Sprachen als der Prototyp, aber die Komponente kommt mit jeder Anzahl zurecht.",
+          ],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
 export const caseStudiesDe = {
   "zero-carbon-analytics": zeroCarbonAnalyticsDe,
   orryana: orryanaDe,
+  "zero-carbon-analytics-rebrand": zeroCarbonAnalyticsRebrandDe,
+  steelwatch: steelwatchDe,
+  gasoutlook: gasoutlookDe,
 } as const satisfies Record<CaseStudyId, CaseStudyContent>;

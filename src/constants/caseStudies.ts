@@ -10,6 +10,16 @@ const zcaLogoSize = { width: 304, height: 140 } as const;
 
 const orryanaPath = "/images/case-studies/orryana";
 
+const zcaRebrandPath = "/images/case-studies/zca-rebrand";
+
+const steelwatchPath = "/images/case-studies/steelwatch";
+
+const gasoutlookPath = "/images/case-studies/gasoutlook";
+
+const slideSize = { width: 1600, height: 900 } as const;
+
+const siteMapSize = { width: 2000, height: 1281 } as const;
+
 export const caseStudyImages = {
   "zca-cover": {
     src: "/images/projects/zero-carbon-analytics-original/cover.jpg",
@@ -76,6 +86,79 @@ export const caseStudyImages = {
     width: 800,
     height: 640,
   },
+  "zcar-cover": {
+    src: "/images/projects/zero-carbon-analytics-rebrand/cover.jpg",
+    width: 2400,
+    height: 1500,
+  },
+  "zcar-sitemap-basic": { src: `${zcaRebrandPath}/sitemap-basic.jpg`, ...slideSize },
+  "zcar-sitemap-live": { src: `${zcaRebrandPath}/sitemap-live.jpg`, ...siteMapSize },
+  "zcar-sitemap-simplified": {
+    src: `${zcaRebrandPath}/sitemap-simplified.jpg`,
+    ...siteMapSize,
+  },
+  "zcar-modules-list": { src: `${zcaRebrandPath}/modules-list.jpg`, ...slideSize },
+  "zcar-modules-merged": { src: `${zcaRebrandPath}/modules-merged.jpg`, ...slideSize },
+  "zcar-guide-palette": { src: `${zcaRebrandPath}/guide-palette.jpg`, ...slideSize },
+  "zcar-guide-contrast": { src: `${zcaRebrandPath}/guide-contrast.jpg`, ...slideSize },
+  "zcar-guide-type-scale": { src: `${zcaRebrandPath}/guide-type-scale.jpg`, ...slideSize },
+  "zcar-guide-grid": { src: `${zcaRebrandPath}/guide-grid.jpg`, ...slideSize },
+  "zcar-guide-buttons": { src: `${zcaRebrandPath}/guide-buttons.jpg`, ...slideSize },
+  "zcar-guide-tags": { src: `${zcaRebrandPath}/guide-tags.jpg`, ...slideSize },
+  "zcar-live-article": {
+    src: "/images/projects/zero-carbon-analytics-rebrand/preview-page-04.jpg",
+    width: 960,
+    height: 600,
+  },
+  "zcar-live-cards": {
+    src: "/images/projects/zero-carbon-analytics-rebrand/preview-page-05.jpg",
+    width: 960,
+    height: 600,
+  },
+  "steelwatch-cover": {
+    src: "/images/projects/steelwatch/cover-en.jpg",
+    width: 2400,
+    height: 1500,
+  },
+  "steelwatch-logo-versions": {
+    src: `${steelwatchPath}/logo-versions.jpg`,
+    width: 2000,
+    height: 960,
+  },
+  "steelwatch-live-company": {
+    src: `${steelwatchPath}/live-company.jpg`,
+    width: 1200,
+    height: 900,
+  },
+  "steelwatch-live-press": { src: `${steelwatchPath}/live-press.jpg`, width: 1200, height: 900 },
+  "steelwatch-live-team-ja": {
+    src: "/images/projects/steelwatch/page-04.jpg",
+    width: 1600,
+    height: 1388,
+  },
+  "gasoutlook-cover": {
+    src: "/images/projects/gasoutlook/cover-map.jpg",
+    width: 2400,
+    height: 1500,
+  },
+  "gasoutlook-toggle-circles": {
+    src: `${gasoutlookPath}/toggle-circles.jpg`,
+    width: 1600,
+    height: 876,
+  },
+  "gasoutlook-toggle-dropdown": {
+    src: `${gasoutlookPath}/toggle-dropdown.jpg`,
+    width: 1600,
+    height: 904,
+  },
+  "gasoutlook-toggle-scroll": {
+    src: `${gasoutlookPath}/toggle-scroll.jpg`,
+    width: 1600,
+    height: 905,
+  },
+  "gasoutlook-script-ja": { src: `${gasoutlookPath}/script-ja.jpg`, width: 1200, height: 446 },
+  "gasoutlook-script-ru": { src: `${gasoutlookPath}/script-ru.jpg`, width: 1200, height: 446 },
+  "gasoutlook-mobile-de": { src: `${gasoutlookPath}/mobile-de.jpg`, width: 680, height: 1434 },
 } as const satisfies Record<string, CaseStudyImage>;
 
 export type CaseStudyImageKey = keyof typeof caseStudyImages;
@@ -739,6 +822,578 @@ const orryana = {
   ],
 } as const satisfies CaseStudyContent;
 
+const zeroCarbonAnalyticsRebrand = {
+  title: "Zero Carbon Analytics (2025 Rebrand)",
+  lead: "Four years after launch, I led the redesign of the research platform I had first designed and built: scoping it as a set of modules, coordinating a design agency and a development agency, and supporting the build.",
+  metaDescription:
+    "Case study: how I led the Zero Carbon Analytics redesign, from mapping every module on the live site to a smaller module set, a 48-page style guide and the relaunched WordPress theme.",
+  cover: {
+    image: "zcar-cover",
+    alt: "Redesigned Zero Carbon Analytics homepage with a featured article on fossil fuel instability and press logos",
+  },
+  facts: [
+    { label: "Client", value: "Zero Carbon Analytics, independent climate researchers" },
+    { label: "Role", value: "Project lead, co-creator of the original site" },
+    { label: "Team", value: "A design agency and a development agency" },
+    { label: "Relaunch", value: "End of 2025" },
+    { label: "Stack", value: "WordPress, PHP, ACF, Gutenberg, JavaScript" },
+  ],
+  sections: [
+    {
+      id: "context",
+      title: "Context",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "I designed and built the first Zero Carbon Analytics site in 2021. By 2024 it held 200+ publications across six research topics, and the researchers wanted a new brand and a new site.",
+            "A redesign is the cheapest moment to fix structure. Before anyone drew a new screen, we looked at what the site was made of.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "role",
+      title: "My role",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "I led the project. I coordinated a design agency and a development agency, managed the developers and helped with the technical implementation. Having built the original theme, I knew where its complexity sat.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "scope",
+      title: "Scoping in modules",
+      blocks: [
+        { kind: "subheading", text: "Map what exists" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Together with the agencies and the ZCA team, we mapped the live site page by page and broke each page into modules. Every module got a tag for how complex it is, counting design detail, QA, back-end work and development. The live site used 14+ different modules, and 6 of them were complex.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "zcar-sitemap-live",
+              alt: "Site map of the live site: each page broken into coloured modules, each tagged less complex or more complex, with a legend of 14 module types",
+              caption: "The live site, mapped by module and complexity",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Simplify the map" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The proposal merged Who we are and Team into one About page, with the team in an expandable grid, and folded the separate search page into the results page. That removed a page type and one complex module.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "zcar-sitemap-simplified",
+              alt: "Simplified site map: About is a single page with a team grid and dropdowns, and search goes straight to a results page",
+              caption: "Suggested simpler structure",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Fewer, larger modules" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "In October 2024 the client’s needs came to 19 modules, 6+ of them complex. Merging related modules brought that down to 16: Intro and Text & Image became one module, and CTA, Quick Links and Newsletter became another.",
+            "Each module is something to design, build, test and explain to editors. Every merge saves work in all four places.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "zcar-modules-list",
+              alt: "Board of 19 modules from Navbar to Search Bar, each tagged less complex or more complex",
+              caption: "19 modules from the client’s needs, October 2024",
+            },
+            {
+              image: "zcar-modules-merged",
+              alt: "The same modules with Intro and Text & Image merged, and CTA, Quick Links and Newsletter merged",
+              caption: "Two merges: 16 modules",
+            },
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "zcar-sitemap-basic",
+              alt: "Basic site map: homepage with highlighted articles, quote and call-to-action modules, six topic pages with filter tags and article cards, and footer pages",
+              caption: "The structure the new design worked from",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "system",
+      title: "Design system",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The design agency turned the brand into a 48-page digital style guide. Because the modules were settled first, the guide could describe each part as something to build: colours with contrast rules, a DM Sans type scale for desktop and mobile, layout grids, and UI elements from buttons and tags to cards and accordions.",
+          ],
+        },
+        { kind: "subheading", text: "Colour with contrast rules" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The palette pairs navy and forest green with a lime highlight. Every allowed combination meets WCAG AA: 4.5:1 for normal text and 3:1 for large text, with failing pairs crossed out in the guide.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "zcar-guide-palette",
+              alt: "Style guide page with the colour palette: navy, forest green, blue, black, lime and off-white",
+              caption: "Primary palette",
+            },
+            {
+              image: "zcar-guide-contrast",
+              alt: "Style guide page with colour pairs checked for contrast, failing pairs crossed out in red",
+              caption: "Contrast checks",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Type, grid and components" },
+        {
+          kind: "figures",
+          layout: "grid",
+          figures: [
+            {
+              image: "zcar-guide-type-scale",
+              alt: "Type scale table for desktop and tablet with font sizes and line heights for headings and body text",
+              caption: "Type scale, desktop and tablet",
+            },
+            {
+              image: "zcar-guide-grid",
+              alt: "Layout grid page with column grids for mobile at 375 pixels and tablet at 768 pixels",
+              caption: "Layout grids",
+            },
+            {
+              image: "zcar-guide-buttons",
+              alt: "Button styles: primary, secondary and tertiary in three sizes with icon and states",
+              caption: "Buttons and states",
+            },
+            {
+              image: "zcar-guide-tags",
+              alt: "Tags and labels with spacing measurements and a topic filter on dark and light backgrounds",
+              caption: "Tags and the topic filter",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "build",
+      title: "Build",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The development agency built a new custom WordPress theme. Editors assemble pages from the agreed modules in the block editor, with custom fields (ACF) for structured content, so the module list became the editing interface.",
+            "My part was keeping design and build in step: managing the developers, and helping with the technical implementation where the old theme’s content had to carry over.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "zcar-live-article",
+              alt: "Live briefing page on Congo Basin deforestation with a lavender header and a photo of cocoa pods",
+              caption: "Briefing page",
+            },
+            {
+              image: "zcar-live-cards",
+              alt: "Author box, share icons and a Keep reading row of three article cards with green buttons",
+              caption: "Author, sharing and related articles",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Outcome",
+      blocks: [
+        {
+          kind: "stats",
+          stats: [
+            { value: "19 → 16", label: "modules after merging related ones" },
+            { value: "48", label: "pages of digital style guide" },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: ["The redesigned site went live at the end of 2025 at zerocarbon-analytics.org."],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
+export const steelwatchGreys = [
+  { name: "Text", token: "body · headings", hex: "#3b4648" },
+  { name: "Navigation", token: "menu · footer links", hex: "#666666" },
+  { name: "Metadata", token: "tags · rules", hex: "#6e6f6e" },
+  { name: "Fill", token: "icons · team borders", hex: "#cccccc" },
+] as const satisfies readonly CaseStudySwatch[];
+
+const steelwatch = {
+  title: "SteelWatch",
+  lead: "Brand, UI and a build-ready spec for an independent organisation tracking the steel industry’s climate impact, launched in English, Japanese and Korean.",
+  metaDescription:
+    "Case study: how I took SteelWatch from a steel-beam logo to a three-language WordPress site, with a technical spec for the developer, a tracked launch and a handover handbook.",
+  cover: {
+    image: "steelwatch-cover",
+    alt: "SteelWatch homepage with a featured article on steel decarbonisation in 2025",
+  },
+  facts: [
+    { label: "Client", value: "SteelWatch, independent organisation tracking the steel industry" },
+    { label: "Role", value: "Brand and UI design, technical spec, led the external developer" },
+    { label: "Languages", value: "English, Japanese, Korean" },
+    { label: "Launch", value: "2023" },
+    { label: "Stack", value: "WordPress, PHP, custom theme, WPML, JavaScript" },
+  ],
+  sections: [
+    {
+      id: "context",
+      title: "Context",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "SteelWatch analyses the steel industry’s path to decarbonisation through reports, commentary and company profiles. It needed a brand, and a site that could publish in three languages from day one.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "role",
+      title: "My role",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "I designed the brand and the UI in Adobe XD, wrote the technical spec and led the external developer who built the custom WordPress theme. After launch, I wrote a handbook so the team could run the site themselves.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "brand",
+      title: "Brand",
+      blocks: [
+        { kind: "subheading", text: "Steel, and the future" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The team wanted a mark that pictures steel and stands for future efficiency. The first drafts drew the W as a single line with a rivet, followed by a dashed arrow pointing up.",
+            "From there the W turned into riveted steel beams. I tried them overlapping, as three separate plates, and folded into each other with a teal gradient or an orange accent. The beam W became the mark, and the tagline later moved from A Spotlight on the Future of Steel to Driving climate urgency in steel.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "steelwatch-logo-versions",
+              alt: "Seven versions of the SteelWatch logo: two line drawings of a W with a rivet and an upward arrow, then Ws built from riveted steel beams, overlapping, as three plates with one in teal, folded with teal gradients and with an orange accent",
+              caption: "From line and arrow to riveted beams",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "spec",
+      title: "A spec to build from",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The developer built from the XD file plus my technical write-up. It covered what a mockup can’t show: behaviour, editor fields and edge cases.",
+          ],
+        },
+        { kind: "subheading", text: "Type and colour for three scripts" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Noto Sans covers English, Japanese and Korean in one family, so every language keeps the same voice. XD tends to shift grey tones, so I set each grey by its role instead of leaving them to the export.",
+          ],
+        },
+        { kind: "palette", swatches: steelwatchGreys },
+        { kind: "subheading", text: "Hexagons from one SVG" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The hexagons echo the rivets in the logo. They’re one SVG, recoloured or outlined with CSS fill. Where a hexagon frames a photo, editors upload any image and it blends into the frame with mix-blend-mode, on a teal default background.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "steelwatch-live-company",
+              alt: "Company profile for Nippon Steel with a report cover in a hexagon frame next to the summary",
+              caption: "Hexagon frame on a company profile",
+            },
+            {
+              image: "steelwatch-live-press",
+              alt: "Press release page with tag pills, headline, date and a photo of a steelworks",
+              caption: "Press release with tags",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Rules for content" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The newest post takes the top story spot, unless editors pin an older one with a topstory category, and only one can hold it. Lists show 9 posts, then paginate. Posts carry one category and at most four tags, and a cloud shows the 20 most used tags.",
+            "Report covers are A4, so their thumbnails centre the cover rather than crop it. Each article offers its PDF in all three languages, and switching language swaps which version is the main download.",
+            "The spec also listed known gaps in the mockups: mobile shows fewer posts on purpose, hover effects are only drawn for desktop, and headings get semantic tags even where the design doesn’t mark them.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "launch",
+      title: "Launch in three languages",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "We ran the launch from a shared issues log: each problem with steps to reproduce, a status and the fix. Most issues weren’t code. Translated pages were still drafts, interface strings like Read now and Showing 1–4 needed their own translations in WPML, a Japanese category had the wrong slug, and menu links jumped back to English.",
+            "One layout bug came from content: text pasted from a translation tool brought its own HTML into the editor and broke the margins. Re-entering it as plain text fixed it. For a while, caching at the CDN even blocked testing a fix.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "steelwatch-live-team-ja",
+              alt: "Japanese team profile page with a portrait, Japanese biography text and a footer in Japanese",
+              caption: "A team profile in Japanese",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "handover",
+      title: "Handover",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "So the team wouldn’t need a developer for routine work, I wrote a handbook: where the brand assets and the site live, how to clear each cache layer, and when to call whom. A new page in an existing layout needs nobody. A new layout needs a designer first and a developer second.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Outcome",
+      blocks: [
+        {
+          kind: "stats",
+          stats: [
+            { value: "3", label: "languages from launch: English, Japanese, Korean" },
+            { value: "170+", label: "reports in a searchable archive" },
+          ],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
+const gasoutlook = {
+  title: "Gas Outlook",
+  lead: "A language switcher for long-form journalism on global gas markets: one component for any number of languages, right-to-left scripts and small screens.",
+  metaDescription:
+    "Case study: how I designed and specified the Gas Outlook language switcher, from circle buttons and native-language tooltips to a dropdown, right-to-left support and font fallbacks.",
+  cover: {
+    image: "gasoutlook-cover",
+    alt: "Gas Outlook map of shipping traffic in the Gulf of California’s Blue Corridor",
+  },
+  facts: [
+    { label: "Client", value: "Gas Outlook, editorial platform on global gas markets" },
+    { label: "Role", value: "UX/UI design and developer spec for the language switcher" },
+    { label: "Year", value: "Q3 2025" },
+    { label: "Tools", value: "Adobe XD" },
+    { label: "Stack", value: "WordPress, PHP, custom theme, JavaScript" },
+  ],
+  sections: [
+    {
+      id: "context",
+      title: "Context",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Gas Outlook publishes news, analysis and long reads on global gas markets. Some articles appear in several languages, and readers needed a way to switch that fits the existing design.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "role",
+      title: "My role",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "I had supervised the UI designer and the developer on the site’s original build. For the switcher, I designed the component in Adobe XD and wrote its technical spec, and the developer built it as designed.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "component",
+      title: "One component, two forms",
+      blocks: [
+        { kind: "subheading", text: "Circle buttons" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Up to five languages show as round buttons with ISO 639-1 codes, in alphabetical order, opposite the article tags. The switcher only appears when a translation exists, and it uses the site’s existing colours.",
+            "The active language is filled dark and can’t be switched off. To leave it, readers pick another language, so there is never a state with no language selected.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            {
+              image: "gasoutlook-toggle-circles",
+              alt: "Long read with a whale photo; below it, five round language buttons with the selected one in red and a tooltip in Japanese",
+              caption: "Circle buttons on a long read, with the native-name tooltip",
+            },
+          ],
+        },
+        { kind: "subheading", text: "Native names on hover" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Codes are short but not always clear, so hovering shows the language in its own name and script, including the region: Português (Brasil), English (UK). That meant the build had to know regional variants such as English for the US and UK, or Portuguese for Brazil, Portugal and Angola.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "gasoutlook-script-ja",
+              alt: "Article headline and summary in Japanese, with JP selected in the row of language buttons",
+              caption: "Japanese",
+            },
+            {
+              image: "gasoutlook-script-ru",
+              alt: "Article headline and summary in Russian, with RU selected",
+              caption: "Russian",
+            },
+          ],
+        },
+        { kind: "subheading", text: "A dropdown past five" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "With more than five languages, or on any screen narrower than 1280px, the buttons become a dropdown with a languages icon and a chevron. It lists native names instead of codes, the Select language prompt appears in the current language, the active language is highlighted, and long lists scroll.",
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "row",
+          figures: [
+            {
+              image: "gasoutlook-toggle-dropdown",
+              alt: "Open dropdown listing languages by their native names, from Arabic to Russian",
+              caption: "Dropdown with native names",
+            },
+            {
+              image: "gasoutlook-toggle-scroll",
+              alt: "Open dropdown with a long list of languages and a scroll bar",
+              caption: "Long lists scroll",
+            },
+          ],
+        },
+        {
+          kind: "figures",
+          layout: "phones",
+          figures: [
+            {
+              image: "gasoutlook-mobile-de",
+              alt: "Mobile article in German with the dropdown open, the prompt Sprache auswählen and German highlighted",
+              caption: "Mobile, in German",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "scripts",
+      title: "Every script",
+      blocks: [
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Right-to-left languages such as Arabic and Farsi flip the alignment of the title, excerpt, body text, author, date and captions. The prototype covered Latin, Arabic, Cyrillic and Japanese screens.",
+            "The site’s fonts covered Latin and Arabic script. For everything else, the spec asked for a sans-serif fallback, so no language falls back to boxes.",
+          ],
+        },
+        { kind: "subheading", text: "Where the prototype and the site differ" },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "XD’s font sizes didn’t match the live site, so the spec set them explicitly: 14px (0.875rem) for the buttons, the same as the tags, and 11 or 12px (0.6875 or 0.75rem) for the tooltip.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Outcome",
+      blocks: [
+        {
+          kind: "stats",
+          stats: [
+            { value: "5", label: "languages as buttons before the dropdown takes over" },
+            { value: "1280px", label: "below this width, always the dropdown" },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "The switcher is live on gasoutlook.com, built as specified. Most articles carry fewer languages than the prototype shows, but the component handles any number.",
+          ],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
 export const caseStudies = [
   {
     id: "zero-carbon-analytics",
@@ -749,6 +1404,21 @@ export const caseStudies = [
     id: "orryana",
     projectId: "orryana",
     content: orryana,
+  },
+  {
+    id: "zero-carbon-analytics-rebrand",
+    projectId: "zero-carbon-analytics-rebrand",
+    content: zeroCarbonAnalyticsRebrand,
+  },
+  {
+    id: "steelwatch",
+    projectId: "steelwatch",
+    content: steelwatch,
+  },
+  {
+    id: "gasoutlook",
+    projectId: "gasoutlook",
+    content: gasoutlook,
   },
 ] as const satisfies readonly CaseStudy[];
 
