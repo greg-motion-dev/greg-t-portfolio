@@ -12,11 +12,18 @@ const cvLocales = {
   en: { path: "/cv", fileName: "greg-telakis-cv.pdf" },
   de: { path: "/de/cv", fileName: "greg-telakis-cv-de.pdf" },
 } as const;
+const atsPaths = {
+  en: "/cv/ats",
+  de: "/de/cv/ats",
+} as const;
+type CvVariant = "designed" | "ats";
 const edgeTrimPoints = 0.5;
+const printViewport = { width: 1000, height: 1400, deviceScaleFactor: 1, mobile: false } as const;
 
 const { values: options } = parseArgs({
   options: {
     locale: { type: "string", default: "en" },
+    variant: { type: "string", default: "designed" },
     url: { type: "string" },
     out: { type: "string" },
   },
@@ -47,15 +54,28 @@ function isCvLocale(value: string): value is keyof typeof cvLocales {
   return Object.hasOwn(cvLocales, value);
 }
 
+function isCvVariant(value: string): value is CvVariant {
+  return value === "designed" || value === "ats";
+}
+
 async function main(): Promise<void> {
   if (!isCvLocale(options.locale)) {
     fail(`Unknown locale "${options.locale}". Use ${Object.keys(cvLocales).join(" or ")}.`);
   }
+  if (!isCvVariant(options.variant)) {
+    fail(`Unknown variant "${options.variant}". Use designed or ats.`);
+  }
   const cvLocale = cvLocales[options.locale];
-  const url = options.url ?? `${devServerOrigin}${cvLocale.path}`;
+  const isAts = options.variant === "ats";
+  if (isAts && options.out === undefined) {
+    fail("The ATS CV is not published on the site. Pass --out with a path outside public/.");
+  }
+  const path = isAts ? atsPaths[options.locale] : cvLocale.path;
+  const url = options.url ?? `${devServerOrigin}${path}`;
   const outPath = resolve(options.out ?? join(projectRoot, "public", cvLocale.fileName));
 
   const pdf = await withChromePage(async (page) => {
+    await page.send("Emulation.setDeviceMetricsOverride", printViewport);
     await page.open(url);
 
     const overflow = await page.evaluate(overflowScript);

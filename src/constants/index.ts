@@ -8,6 +8,7 @@ export * from "./legal";
 export * from "./legal.de";
 export * from "./notFound";
 export * from "./cvPage";
+export * from "./cvAts";
 export * from "./ui";
 export * from "./ui.de";
 export * from "./cv.de";

@@ -56,6 +56,7 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
         <div className="flex flex-1 flex-col px-6 pt-6 pb-8">
           <p className="font-mono text-xs tracking-wider text-ink-muted uppercase">
             {ui.eraLabels[project.era]} · {project.year}
+            {project.context === undefined ? null : ` · ${project.context}`}
           </p>
 
           <h3

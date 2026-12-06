@@ -480,11 +480,11 @@ const orryana = {
   facts: [
     { label: "Client", value: "Orryana, personal-finance creator with 30k+ followers" },
     { label: "Role", value: "Brand, UI design and front-end development" },
-    { label: "Since", value: "April 2026" },
+    { label: "Since", value: "March 2026" },
     { label: "Launch", value: "Soft launch December 2026, full launch Q1 2027" },
     {
       label: "Stack",
-      value: "Next.js, React, TypeScript, Tailwind CSS v4, Motion, Recharts, Sanity",
+      value: "Next.js, React, TypeScript, Tailwind CSS v4, Motion, GSAP, Recharts",
     },
   ],
   sections: [
@@ -611,7 +611,7 @@ const orryana = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Animations run on Motion with its DOM features loaded lazily, which keeps the animation code out of the first load. GSAP is planned for scroll-driven sections.",
+            "Animations run on Motion with its DOM features loaded lazily, which keeps the animation code out of the first load. GSAP handles the sections that react to scrolling.",
           ],
         },
       ],
@@ -701,7 +701,7 @@ const orryana = {
           kind: "paragraphs",
           paragraphs: [
             "Articles are more than text: stat callouts, savings cards, challenge cards and calculator teasers sit inside the copy. I modelled each one as a typed Portable Text block with its own React component. Articles also ship Article and FAQPage structured data.",
-            "Portable Text is the format Sanity stores rich text in, and Sanity is the confirmed CMS. Moving the articles into it means swapping the data source, not rewriting the components.",
+            "Portable Text is the format Sanity stores rich text in, and Sanity is the planned CMS. Moving the articles into it will mean swapping the data source, not rewriting the components.",
           ],
         },
       ],

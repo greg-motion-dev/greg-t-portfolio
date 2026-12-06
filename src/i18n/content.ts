@@ -1,6 +1,8 @@
 import {
   caseStudies,
   caseStudiesDe,
+  cvAtsContent,
+  cvAtsContentDe,
   languageNamesDe,
   languages,
   proficiencyLabelsDe,
@@ -12,6 +14,7 @@ import {
   timelineDe,
   type CaseStudy,
   type CefrRange,
+  type CvAtsContent,
   type LanguageProficiency,
   type Project,
   type ProjectMedia,
@@ -78,6 +81,7 @@ function localizeProject(project: Project, text: ProjectText): Project {
     ...project,
     summary: text.summary,
     note: text.note ?? project.note,
+    context: text.context ?? project.context,
     links: project.links.map((link, index) => ({
       ...link,
       label: text.links[index] ?? link.label,
@@ -119,4 +123,8 @@ export function caseStudyFor(locale: Locale, id: string): CaseStudy | undefined 
 
 export function caseStudyIdFor(projectId: string): string | undefined {
   return caseStudies.find((entry) => entry.projectId === projectId)?.id;
+}
+
+export function cvAtsFor(locale: Locale): CvAtsContent {
+  return locale === "en" ? cvAtsContent : cvAtsContentDe;
 }

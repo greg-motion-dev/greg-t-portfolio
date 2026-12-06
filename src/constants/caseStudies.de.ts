@@ -251,11 +251,11 @@ const orryanaDe = {
   facts: [
     { label: "Kundin", value: "Orryana, Finanz-Creatorin mit über 30.000 Followern" },
     { label: "Rolle", value: "Marke, UI-Design und Frontend-Entwicklung" },
-    { label: "Seit", value: "April 2026" },
+    { label: "Seit", value: "März 2026" },
     { label: "Launch", value: "Soft Launch Dezember 2026, voller Launch Q1 2027" },
     {
       label: "Stack",
-      value: "Next.js, React, TypeScript, Tailwind CSS v4, Motion, Recharts, Sanity",
+      value: "Next.js, React, TypeScript, Tailwind CSS v4, Motion, GSAP, Recharts",
     },
   ],
   sections: [
@@ -382,7 +382,7 @@ const orryanaDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Animationen laufen mit Motion, dessen DOM-Features erst bei Bedarf geladen werden. So bleibt der Animationscode aus dem ersten Laden heraus. GSAP ist für scrollgesteuerte Abschnitte geplant.",
+            "Animationen laufen mit Motion, dessen DOM-Features erst bei Bedarf geladen werden. So bleibt der Animationscode aus dem ersten Laden heraus. Für Abschnitte, die auf das Scrollen reagieren, kommt GSAP dazu.",
           ],
         },
       ],
@@ -472,7 +472,7 @@ const orryanaDe = {
           kind: "paragraphs",
           paragraphs: [
             "Artikel sind mehr als Text: Statistik-Kästen, Sparkarten, Challenge-Karten und Rechner-Teaser stehen mitten im Fließtext. Ich habe jeden davon als typisierten Portable-Text-Block mit eigener React-Komponente modelliert. Artikel liefern außerdem strukturierte Daten für Article und FAQPage aus.",
-            "Portable Text ist das Format, in dem Sanity Rich Text speichert, und Sanity ist als CMS bestätigt. Der Umzug der Artikel bedeutet also, die Datenquelle zu tauschen, nicht die Komponenten neu zu schreiben.",
+            "Portable Text ist das Format, in dem Sanity Rich Text speichert, und Sanity ist als CMS geplant. Beim Umzug der Artikel wird also nur die Datenquelle getauscht, nicht die Komponenten neu geschrieben.",
           ],
         },
       ],

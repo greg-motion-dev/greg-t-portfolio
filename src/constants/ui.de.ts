@@ -9,16 +9,19 @@ import { previewImageSize, type UiContent } from "./ui";
 const [workCta, resumeCta] = heroCtas;
 
 const heroIntroDe =
-  "Vom Senior Visual Creator zum Creative UI Engineer: über 10 Jahre Erfahrung an der Schnittstelle von hochwertigem UI/UX-Design, interaktiver Motion und moderner Frontend-Architektur.";
+  "Design Engineer mit 13 Jahren Erfahrung in Digital Design, UI/UX und Web, darunter die Leitung von Design und Entwicklung für über 25 Klima- und Energie-Websites. Ich gestalte und baue Interfaces mit React, Next.js und TypeScript; Motion und 3D sind meine Stärken.";
+
+const heroMetaDescriptionDe =
+  "Design Engineer mit 13 Jahren Erfahrung in Digital Design, UI/UX und Web. Ich baue Interfaces mit React, Next.js und TypeScript, mit Motion und 3D als Stärken.";
 
 export const uiContentDe = {
   meta: {
-    title: "Greg Telakis | Creative UI Engineer",
-    description: heroIntroDe,
+    title: "Greg Telakis | Design Engineer",
+    description: heroMetaDescriptionDe,
     openGraphLocale: "de_DE",
     previewImage: {
       url: "/og/greg-telakis-de.png",
-      alt: "Greg Telakis, Creative UI Engineer und Motion & 3D Web Specialist, mit seinem Porträt in drei Umlaufbahnen",
+      alt: "Greg Telakis, Design Engineer, mit seinem Porträt in drei Umlaufbahnen",
       ...previewImageSize,
     },
   },
@@ -125,7 +128,7 @@ export const uiContentDe = {
   cvPage: {
     documentTitle: "Lebenslauf | Greg Telakis",
     profileSummary:
-      "Vom Senior Visual Creator zum Creative UI Engineer: über 10 Jahre Erfahrung an der Schnittstelle von hochwertigem UI/UX-Design, interaktiver Motion und moderner Frontend-Architektur.",
+      "Design Engineer mit 13 Jahren Erfahrung in Digital Design, UI/UX und Web. Ich gestalte und baue Interfaces mit React, Next.js und TypeScript; Motion und 3D sind meine Stärken.",
     experienceTitle: "Berufserfahrung",
     skillsTitle: "Kenntnisse",
     backEndTitle: "Back-end (Grundkenntnisse)",
@@ -139,6 +142,10 @@ export const uiContentDe = {
     workedWithTitle: "Tätig für",
     presentLabel: "heute",
     certificationTitle: "Zertifikat",
+    teachingTitle: "Lehre & Dokumentation",
+    teachingLines: [
+      "Designteams 2 Jahre in HTML, CSS & JS geschult · 20+ Übergabe-Specs für Entwicklungsteams",
+    ],
   },
   privacy: privacyContentDe,
   caseStudy: caseStudyUiDe,
