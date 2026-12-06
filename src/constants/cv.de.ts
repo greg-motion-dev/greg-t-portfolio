@@ -25,17 +25,20 @@ export const timelineDe = {
   },
   orryana: {
     highlights: [
-      "Headless-React-Plattform für Orryana (Finanz-Creator, 30.000+ Follower) als Nachfolger der WordPress-Website gestaltet & entwickelt.",
-      "Frontend mit Next.js, TypeScript & Tailwind CSS umgesetzt, von Finanzratgebern bis zu Rechnern.",
-      "Motion mit GSAP; der Launch läuft.",
+      "Gestaltung & Entwicklung einer Headless-React-Plattform für Orryana (Finanz-Creator, 30.000+ Follower) als Nachfolger der WordPress-Website.",
+      "Next.js, TypeScript & Tailwind CSS mit Motion & GSAP, dazu Recharts für interaktive Rechner; die Rechenlogik liegt in einem eigenen Modul, getrennt vom UI.",
+      "Entwickelt mit Claude Code nach einem schriftlichen Regelwerk: erst planen, dann coden, striktes TypeScript & eine Definition of Done mit tsc, Lint, Build, Responsive Layout & Reduced Motion.",
+      "Live-Vorschau online; der Launch auf orryana.com läuft. Sanity als CMS ist geplant.",
     ],
   },
   "meliore-foundation": {
     highlights: [
       "Design & Webentwicklung von über 25 Klima- & Energie-Websites von 2020 bis 2025 geleitet, für Zielgruppen in über 8 Ländern, von Japan & Korea bis Südafrika & Kolumbien.",
-      "Rund 10 davon selbst von Anfang bis Ende gestaltet & gebaut, von Marke & UI über ein individuelles WordPress-Theme bis zum Launch.",
+      "Rund 10 davon selbst komplett gestaltet & gebaut, von Marke & UI über ein individuelles WordPress-Theme bis zum Launch.",
       "Gas Outlook, ein journalistisches Portal zu globalen Gasmärkten, vom ersten Build bis zum Launch geleitet, danach Sprachumschalter & interaktive Elemente gestaltet.",
       "Abläufe zwischen visuellem Design & Entwicklung geleitet & Richtlinien für das Design System sowie die Übergabe von Komponenten etabliert.",
+      "Zwei Jahre lang Grafikdesign-Teams der European Climate Foundation, der Meliore Foundation & von Partnerorganisationen in HTML, CSS & JavaScript-Grundlagen geschult, für eine bessere Zusammenarbeit mit Entwicklungsteams.",
+      "Über 20 technische Übergabe-Specs für externe Entwicklungsteams & Agenturen geschrieben: Typografie in rem, Font-Fallbacks für RTL, Kyrillisch & CJK, Komponentenzustände & Abweichungen zwischen Prototyp & Live-Site.",
     ],
   },
   "european-climate-foundation": {
@@ -57,6 +60,7 @@ export const timelineDe = {
   bigpoint: {
     highlights: [
       "Video-Teaser & Medieninhalte für Kampagnen erstellt; meine Teaser erzielten die höchsten Aufrufzahlen aller Bigpoint-Kampagnen 2015.",
+      "3D-basierte Social Ads für Facebook, Twitch & weitere Kanäle produziert, damals neu im Unternehmen: vorhandene Monster- & Item-Modelle des Spiels gerendert, an jede Szene angepasst & in After Effects animiert.",
       "UX/UI-Prototypen für In-Game-Oberflächen gestaltet.",
       "Leitfäden, Walkthroughs, Infografiken & Podcasts für die Spieler-Community erstellt.",
       "Ein Team aus 150 externen Freiwilligen in 22 Sprachteams koordiniert.",

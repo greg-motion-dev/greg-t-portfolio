@@ -136,9 +136,9 @@ export const profileLinkLabels = {
 
 export const profile = {
   name: "Greg Telakis",
-  title: "Creative UI Engineer | Motion & 3D Web Specialist",
+  title: "Design Engineer | Creative UI Engineer",
   about:
-    "Senior Visual Creator turned Creative UI Engineer with 10+ years of experience bridging high-end UI/UX design, interactive motion, and modern frontend architecture. Specialized in building performant 3D web experiences, dynamic design systems, and motion-rich web applications using React, Next.js, TypeScript, Three.js, and GSAP.",
+    "Design Engineer with 13 years in digital design, UI/UX and the web, including leading the design and development of 25+ climate and energy websites. I design and build interfaces in React, Next.js and TypeScript, with motion (GSAP, Motion) and 3D (Blender, Three.js / React Three Fiber) as my strengths. I’ve also taught HTML and CSS to designers and written handoff specs for external developers.",
   location: "Berlin",
   website: {
     label: "gtelakis.com",
@@ -162,15 +162,16 @@ export const timeline = [
   {
     id: "orryana",
     kind: "work",
-    title: "Creative UI Engineer (Freelance)",
+    title: "Design Engineer (Freelance)",
     organisation: "orryana.com",
     location: "Berlin (DE) · Remote",
     start: "2026-03",
     end: "present",
     highlights: [
       "Designing and building a headless React platform for Orryana, a finance creator with 30k+ followers, moving the brand off WordPress.",
-      "Building the frontend in Next.js, TypeScript and Tailwind CSS, from finance guides to calculators.",
-      "Adding motion with GSAP; launch is in progress.",
+      "Next.js, TypeScript and Tailwind CSS with Motion and GSAP, plus Recharts for interactive calculators; the calculation logic sits in its own module, separate from the UI.",
+      "Building with Claude Code under a written agent rulebook: plan before code, strict TypeScript, and a definition of done covering tsc, lint, build, responsive layout and reduced motion.",
+      "Live preview online; launch on orryana.com in progress. Sanity CMS is planned.",
     ],
   },
   {
@@ -197,6 +198,8 @@ export const timeline = [
       "Designed and built around 10 of them end to end myself, from brand and UI to a custom WordPress theme and launch.",
       "Led Gas Outlook, a journalism outlet on global gas markets, from its original build to launch, then designed its language switcher and interactive elements.",
       "Led cross-functional workflows between visual designers and engineering teams, establishing design system guidelines and component handoff protocols.",
+      "Taught HTML, CSS and basic JavaScript for 2 years to graphic designers at the European Climate Foundation, the Meliore Foundation and partner organisations, so they could work more effectively with in-house and external developers.",
+      "Wrote 20+ technical handoff specs for external developers and agencies, covering typography in rem, multilingual and RTL/Cyrillic/CJK font fallbacks, component states and gaps between prototype and live site.",
     ],
   },
   {
@@ -239,6 +242,7 @@ export const timeline = [
     end: "2016-07",
     highlights: [
       "Created video teasers and media assets for marketing campaigns; my teasers drew the highest view counts of Bigpoint's 2015 campaigns.",
+      "Produced 3D-based social ads for Facebook, Twitch and other channels, new for the company at the time: rendered the game's existing monster and item models, adjusted them to each scene and animated the results in After Effects.",
       "Designed UX/UI prototypes for in-game interfaces.",
       "Created guidelines, walkthroughs, infographics, and podcasts for the player community.",
       "Coordinated a team of 150 external volunteers across 22 language teams.",
@@ -377,7 +381,7 @@ export const skillGroups = [
     ],
     subgroup: {
       title: "Back-end",
-      skills: ["Node.js", "Express", "PHP", "MongoDB", "REST APIs"],
+      skills: ["Node.js", "PHP", "MongoDB", "REST APIs"],
     },
   },
   {
@@ -389,7 +393,6 @@ export const skillGroups = [
       "Design Systems",
       "UI/UX Strategy",
       "Prototyping",
-      "Adobe XD",
       "Photoshop",
       "Illustrator",
     ],
@@ -406,7 +409,7 @@ export const skillGroups = [
       "Motion (formerly Framer Motion)",
       "After Effects",
       "Lottie",
-      "Blender (3D Modeling)",
+      "Blender",
     ],
   },
   {

@@ -15,6 +15,7 @@ import {
   heroCtas,
   heroGreeting,
   heroIntro,
+  heroMetaDescription,
   heroOrbitHint,
   heroPortrait,
   type HeroCta,
@@ -94,12 +95,12 @@ export interface UiContent {
 
 export const uiContentEn = {
   meta: {
-    title: "Greg Telakis | Creative UI Engineer",
-    description: heroIntro,
+    title: "Greg Telakis | Design Engineer",
+    description: heroMetaDescription,
     openGraphLocale: "en_GB",
     previewImage: {
       url: "/og/greg-telakis-en.png",
-      alt: "Greg Telakis, Creative UI Engineer and Motion & 3D Web Specialist, with his portrait inside three orbits",
+      alt: "Greg Telakis, Design Engineer, with his portrait inside three orbits",
       ...previewImageSize,
     },
   },

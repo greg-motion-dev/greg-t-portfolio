@@ -78,6 +78,7 @@ export interface Project {
   readonly links: readonly ProjectLink[];
   readonly media: readonly ProjectMedia[];
   readonly note?: string;
+  readonly context?: string;
   readonly featured: boolean;
   readonly alsoIn?: readonly ProjectDiscipline[];
 }
@@ -357,13 +358,13 @@ export const projects = [
   {
     id: "orryana",
     era: "engineering",
-    discipline: "motion",
+    discipline: "frontend",
     title: "Orryana",
     role: "designed-and-built",
     year: "2026",
     summary:
       "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online; the launch on orryana.com is in progress.",
-    stack: ["Next.js", "TypeScript", "GSAP", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "GSAP", "Motion", "Tailwind CSS"],
     tags: [],
     links: [
       {
@@ -594,6 +595,7 @@ export const projects = [
     era: "installation",
     discipline: "motion",
     title: "Atmosphere:Hellboy",
+    context: "Commission · Edinburgh International Film Festival",
     role: "designed-and-built",
     year: "2012",
     summary:
@@ -1035,10 +1037,11 @@ export const projects = [
     era: "installation",
     discipline: "motion",
     title: "Project:Lifehouse",
+    context: "MSc project",
     role: "designed-and-built",
     year: "2012",
     summary:
-      "Projection mapping at Edinburgh’s Anatomical Museum: anatomy projected onto statues, walls and skeletons, with Kinect zones triggering randomised clips and sound as visitors moved through. With Ami Bogin and Ana Roman, I created the 3D in Blender.",
+      "Projection mapping at Edinburgh’s Anatomical Museum: anatomy projected onto statues, walls and skeletons, with Kinect zones triggering randomised clips and sound as visitors moved through. With Ami Bogin and Ana Roman, I created the 3D in Blender. Its success led directly to the Hellboy commission.",
     stack: [
       "Blender",
       "MadMapper",
@@ -1223,6 +1226,7 @@ export const projects = [
     era: "installation",
     discipline: "motion",
     title: "Inspiration:Burns",
+    context: "MSc project",
     role: "designed-and-built",
     year: "2012",
     summary:
@@ -1311,10 +1315,11 @@ export const projects = [
     era: "engineering",
     discipline: "motion",
     title: "Nova Book 3D Showcase",
+    context: "Learning project (tutorial-based)",
     role: "built",
     year: "2026",
     summary:
-      "An original product page for Nova Book, a fictional laptop. An interactive 3D model can be rotated, recoloured and resized, while GSAP pins sections and syncs video to the scroll. Built to explore GSAP, Three.js and React Three Fiber.",
+      "A product page for Nova Book, a fictional laptop. An interactive 3D model can be rotated, recoloured and resized, while GSAP pins sections and syncs video to the scroll. Built to explore GSAP, Three.js and React Three Fiber.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -1436,7 +1441,7 @@ export const projects = [
     year: "2026",
     summary:
       "Built as a team, Plant-Pal helps people track their plant collection with custom SVG status indicators, light and water filters and responsive components. I co-designed and co-developed the app.",
-    stack: ["Next.js", "TypeScript", "Express", "MongoDB", "Groq AI"],
+    stack: ["Next.js", "TypeScript", "MongoDB", "Groq AI"],
     tags: ["tool"],
     links: [
       {

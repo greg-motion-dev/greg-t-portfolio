@@ -16,12 +16,14 @@ export interface CvPageContent {
   readonly workedWithTitle: string;
   readonly presentLabel: string;
   readonly certificationTitle: string;
+  readonly teachingTitle: string;
+  readonly teachingLines: readonly string[];
 }
 
 export const cvPageContent = {
   documentTitle: "CV | Greg Telakis",
   profileSummary:
-    "Senior Visual Creator turned Creative UI Engineer with 10+ years of experience bridging high-end UI/UX design, interactive motion, and modern frontend architecture.",
+    "Design Engineer with 13 years in digital design, UI/UX and the web. I design and build interfaces in React, Next.js and TypeScript, with motion and 3D as my strengths.",
   experienceTitle: "Experience",
   skillsTitle: "Skills",
   backEndTitle: "Back-end (working knowledge)",
@@ -35,20 +37,24 @@ export const cvPageContent = {
   workedWithTitle: "Worked with",
   presentLabel: "Present",
   certificationTitle: "Certification",
+  teachingTitle: "Teaching & documentation",
+  teachingLines: ["Taught HTML, CSS and JS basics to designers (2 yrs) · 20+ developer handoff specs"],
 } as const satisfies CvPageContent;
 
 export const cvHighlightIndexes: Readonly<Record<string, readonly number[]>> = {
-  orryana: [0, 1],
+  orryana: [0, 1, 2],
   "spiced-academy": [0],
   "meliore-foundation": [0, 1],
-  "european-climate-foundation": [0, 2, 3],
-  skyscanner: [0, 2, 3],
-  bigpoint: [0, 1, 3],
+  "european-climate-foundation": [0],
+  skyscanner: [0],
+  bigpoint: [0, 1, 2, 4],
 };
 
 export const cvAbbreviations = [
   ["International", "Int'l"],
 ] as const satisfies readonly (readonly [string, string])[];
+
+export const cvFreelanceIds: readonly string[] = [];
 
 export const cvWorkedWith = [
   "Adobe Express",
@@ -66,7 +72,6 @@ export const cvWorkedWith = [
 
 export const cvBackEndSkills = [
   "Node.js",
-  "Express",
   "REST APIs",
   "PHP (WordPress)",
   "MongoDB",

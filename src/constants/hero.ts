@@ -20,7 +20,10 @@ export interface HeroPendingCta extends HeroCtaBase {
 export type HeroCta = HeroLinkCta | HeroPendingCta;
 
 export const heroIntro =
-  "Senior Visual Creator turned Creative UI Engineer with 10+ years of experience bridging high-end UI/UX design, interactive motion, and modern frontend architecture.";
+  "Design Engineer with 13 years in digital design, UI/UX and the web, including leading the design and development of 25+ climate and energy websites. I design and build interfaces in React, Next.js and TypeScript, with motion and 3D as my strengths.";
+
+export const heroMetaDescription =
+  "Design Engineer with 13 years in digital design, UI/UX and the web, building interfaces in React, Next.js and TypeScript with motion and 3D as strengths.";
 
 export const heroCtas = [
   {

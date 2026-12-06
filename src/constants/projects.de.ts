@@ -10,6 +10,10 @@ type NoteTextOf<Item> = Item extends { readonly note: string }
   ? { readonly note: string }
   : unknown;
 
+type ContextTextOf<Item> = Item extends { readonly context: string }
+  ? { readonly context: string }
+  : unknown;
+
 type LabelsOf<Links> = { readonly [Index in keyof Links]: string };
 
 type MediaTextsOf<Media> = { readonly [Index in keyof Media]: MediaTextOf<Media[Index]> };
@@ -18,7 +22,8 @@ type ProjectTextOf<Item extends ProjectData> = {
   readonly summary: string;
   readonly links: LabelsOf<Item["links"]>;
   readonly media: MediaTextsOf<Item["media"]>;
-} & NoteTextOf<Item>;
+} & NoteTextOf<Item> &
+  ContextTextOf<Item>;
 
 export type ProjectTranslation = {
   readonly [Item in ProjectData as Item["id"]]: ProjectTextOf<Item>;
@@ -32,6 +37,7 @@ export interface ProjectMediaText {
 export interface ProjectText {
   readonly summary: string;
   readonly note?: string;
+  readonly context?: string;
   readonly links: readonly string[];
   readonly media: readonly ProjectMediaText[];
 }
@@ -146,6 +152,7 @@ export const projectsDe = {
     note: builtIn2026,
   },
   "atmosphere-hellboy": {
+    context: "Auftrag · Edinburgh International Film Festival",
     summary:
       "Projection Mapping für die Hellboy-Vorführungen des Edinburgh International Film Festival: 21 Effekte und digitale Landschaften, die sich über 65 Szenen mit dem Film veränderten. Ich habe die 3D-Inhalte in Blender erstellt; Ami Bogin verantwortete das 2D.",
     links: [watchFilm],
@@ -257,8 +264,9 @@ export const projectsDe = {
     ],
   },
   "project-lifehouse": {
+    context: "MSc-Projekt",
     summary:
-      "Projection Mapping im Anatomischen Museum Edinburgh: Anatomie, projiziert auf Statuen, Wände und Skelette, mit Kinect-Zonen, die zufällige Clips und Sounds auslösten, während sich die Besucher durch die Räume bewegten. Zusammen mit Ami Bogin und Ana Roman habe ich die 3D-Inhalte in Blender erstellt.",
+      "Projection Mapping im Anatomischen Museum Edinburgh: Anatomie, projiziert auf Statuen, Wände und Skelette, mit Kinect-Zonen, die zufällige Clips und Sounds auslösten, während sich die Besucher durch die Räume bewegten. Zusammen mit Ami Bogin und Ana Roman habe ich die 3D-Inhalte in Blender erstellt. Der Erfolg führte direkt zum Hellboy-Auftrag.",
     links: ["Trailer ansehen", "Venus-Film"],
     media: [
       { alt: "Leuchtend blaue Adern, im Dunkeln auf eine Statue der Venus von Milo projiziert" },
@@ -313,6 +321,7 @@ export const projectsDe = {
     note: "Gestaltet 2024. Die Live-Website kann sich seit dem Launch verändert haben.",
   },
   "inspiration-burns": {
+    context: "MSc-Projekt",
     summary:
       "Projection Mapping am Burns Monument in Edinburgh: Ich habe den Innenraum in Blender als „virtuelles Mobiliar“ nachgebaut und ein 3D-Buch auf dem Marmorpult animiert, den Ausgangspunkt jeder Sequenz. Entstanden mit Ami Bogin und Ana Roman.",
     links: [watchFilm],
@@ -350,8 +359,9 @@ export const projectsDe = {
     ],
   },
   "nova-book": {
+    context: "Lernprojekt (nach Tutorial)",
     summary:
-      "Eine eigenständige Produktseite für das Nova Book, einen fiktiven Laptop. Ein interaktives 3D-Modell lässt sich drehen, umfärben und in der Größe ändern, während GSAP Abschnitte pinnt und Videos mit dem Scrollen synchronisiert. Gebaut, um GSAP, Three.js und React Three Fiber zu erkunden.",
+      "Eine Produktseite für das Nova Book, einen fiktiven Laptop. Ein interaktives 3D-Modell lässt sich drehen, umfärben und in der Größe ändern, während GSAP Abschnitte pinnt und Videos mit dem Scrollen synchronisiert. Gebaut, um GSAP, Three.js und React Three Fiber zu erkunden.",
     links: [liveSite, github],
     media: [
       {

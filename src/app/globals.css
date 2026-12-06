@@ -138,3 +138,8 @@ html:has(dialog[open]) {
 ::view-transition-new(.work-card) {
   animation-duration: 300ms;
 }
+
+@page portfolio {
+  size: A4 landscape;
+  margin: 0;
+}

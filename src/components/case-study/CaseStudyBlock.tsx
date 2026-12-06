@@ -1,5 +1,7 @@
 import type { CaseStudyBlock as CaseStudyBlockData } from "@/constants";
+import CaseStudyCode from "@/components/case-study/CaseStudyCode";
 import CaseStudyFigures from "@/components/case-study/CaseStudyFigures";
+import CaseStudyPalette from "@/components/case-study/CaseStudyPalette";
 import CaseStudyStats from "@/components/case-study/CaseStudyStats";
 import CaseStudyTopics from "@/components/case-study/CaseStudyTopics";
 
@@ -18,6 +20,10 @@ export default function CaseStudyBlock({ block, accentClassName }: CaseStudyBloc
           ))}
         </div>
       );
+    case "palette":
+      return <CaseStudyPalette swatches={block.swatches} />;
+    case "code":
+      return <CaseStudyCode excerpt={block.excerpt} />;
     case "subheading":
       return <h3 className="pt-6 text-2xl font-bold tracking-tight text-ink">{block.text}</h3>;
     case "figures":
