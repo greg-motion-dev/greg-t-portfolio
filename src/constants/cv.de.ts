@@ -28,7 +28,7 @@ export const timelineDe = {
       "Gestaltung & Entwicklung einer Headless-React-Plattform für Orryana (Finanz-Creator, 30.000+ Follower) als Nachfolger der WordPress-Website.",
       "Next.js, TypeScript & Tailwind CSS mit Motion & GSAP, dazu Recharts für interaktive Rechner; die Rechenlogik liegt in einem eigenen Modul, getrennt vom UI.",
       "Entwickelt mit Claude Code nach einem schriftlichen Regelwerk: erst planen, dann coden, striktes TypeScript & eine Definition of Done mit tsc, Lint, Build, Responsive Layout & Reduced Motion.",
-      "Live-Vorschau online; der Launch auf orryana.com läuft. Sanity als CMS ist geplant.",
+      "Live-Vorschau online; Soft Launch im Dezember 2026, voller Launch in Q1 2027. Sanity als CMS ist geplant.",
     ],
   },
   "meliore-foundation": {
@@ -44,7 +44,7 @@ export const timelineDe = {
   "european-climate-foundation": {
     highlights: [
       "SteelWatch 2023 vom Konzept bis zum Launch gestaltet & den externen Entwickler geführt: eine dreisprachige Plattform (Englisch, Japanisch, Koreanisch) mit einem durchsuchbaren Archiv von über 170 Berichten.",
-      "SteelWatch um interaktive Datentools ergänzt, einen Emissionsrechner & einen Tracker zur Transformation von Unternehmen, die die Reichweite der Forschung erhöhen.",
+      "Layoutkonzepte für den Emissionsrechner & den Tracker zur Transformation von Unternehmen bei SteelWatch gestaltet, die nach meiner Übergabe gebaut wurden.",
       "Marke & UI von Zero Carbon Analytics von Grund auf gestaltet & das individuelle WordPress-Theme gebaut, als Plattform für Klimaforschung.",
       "Digitale Identität, Web-Layouts & interaktive Motion-Assets verantwortet, mit Adobe Creative Suite (Photoshop, Illustrator, After Effects) & Webtechnologien.",
     ],

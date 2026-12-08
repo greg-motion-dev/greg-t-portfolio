@@ -1,8 +1,8 @@
-import { disciplineAccent, type Project } from "@/constants";
-import type { ResolvedPortfolioImage } from "@/lib/portfolioImage";
+import { disciplineAccent, type PortfolioStage, type Project } from "@/constants";
 import DisciplinePill from "@/components/projects/DisciplinePill";
-import PdfFrameRow from "@/components/portfolio/PdfFrameRow";
 import PdfLinks, { type PdfLink } from "@/components/portfolio/PdfLinks";
+import PdfProjectTitle from "@/components/portfolio/PdfProjectTitle";
+import PdfScreens from "@/components/portfolio/PdfScreens";
 import PdfText from "@/components/portfolio/PdfText";
 import { accentBgClasses, accentTextClasses } from "@/components/ui/accentClasses";
 
@@ -12,9 +12,8 @@ export interface PdfProjectIntroProps {
   readonly eraLabel: string;
   readonly roleLabel: string;
   readonly links: readonly PdfLink[];
-  readonly hero: ResolvedPortfolioImage;
+  readonly stage: PortfolioStage;
   readonly domain: string | undefined;
-  readonly confirm: string | undefined;
 }
 
 export default function PdfProjectIntro({
@@ -23,9 +22,8 @@ export default function PdfProjectIntro({
   eraLabel,
   roleLabel,
   links,
-  hero,
+  stage,
   domain,
-  confirm,
 }: PdfProjectIntroProps) {
   const accent = disciplineAccent[project.discipline];
   return (
@@ -38,17 +36,16 @@ export default function PdfProjectIntro({
         </span>
         <DisciplinePill discipline={project.discipline} />
       </div>
-      <div className="mt-[8mm] grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-[10mm]">
-        <div className="flex flex-col justify-center">
+      <div className="mt-5 flex min-h-0 flex-1 items-center justify-between">
+        <div className="flex w-[296px] flex-col">
           <p className="font-mono text-[12px] tracking-wider text-ink-muted uppercase">
             {eraLabel} · {project.year}
           </p>
-          <h2 className="mt-3 text-[34px] leading-[1.05] font-black tracking-tight text-balance text-ink uppercase">
-            {project.title}
-          </h2>
-          <p className="mt-5 text-[15px] leading-[1.55] text-pretty text-ink-muted">
-            {project.summary}
-          </p>
+          <PdfProjectTitle title={project.title} className="mt-3 text-[34px]" />
+          <PdfText
+            text={project.summary}
+            className="mt-5 text-[15px] leading-[1.55] text-ink-muted"
+          />
           <ul className="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] tracking-wider uppercase">
             <li className={`border border-current px-2 py-0.5 ${accentTextClasses[accent]}`}>
               {roleLabel}
@@ -59,10 +56,9 @@ export default function PdfProjectIntro({
               </li>
             ))}
           </ul>
-          {confirm ? <PdfText text={confirm} className="mt-2 self-start text-[11px]" /> : null}
           <PdfLinks links={links} className="mt-8" />
         </div>
-        <PdfFrameRow items={[{ image: hero, domain }]} sizes="1200px" align="center" />
+        <PdfScreens stage={stage} domain={domain} />
       </div>
     </>
   );

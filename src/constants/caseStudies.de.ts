@@ -922,14 +922,14 @@ const gasoutlookDe = {
   title: "Gas Outlook",
   lead: "Ein Sprachumschalter für Langform-Journalismus über globale Gasmärkte: eine Komponente für beliebig viele Sprachen, Rechts-nach-links-Schriften und kleine Bildschirme.",
   metaDescription:
-    "Case Study: wie ich den Sprachumschalter von Gas Outlook gestaltet und spezifiziert habe, von runden Buttons und Tooltips in der jeweiligen Sprache bis zu Dropdown, Rechts-nach-links-Support und Font-Fallbacks.",
+    "Case Study: wie ich den Sprachumschalter von Gas Outlook gestaltet, als Prototyp gebaut und spezifiziert habe, von runden Buttons und Tooltips in der jeweiligen Sprache bis zu Dropdown, Rechts-nach-links-Support und Font-Fallbacks.",
   cover: {
     image: "gasoutlook-cover",
     alt: "Karte von Gas Outlook mit dem Schiffsverkehr im Blue Corridor des Golfs von Kalifornien",
   },
   facts: [
     { label: "Kunde", value: "Gas Outlook, redaktionelle Plattform zu globalen Gasmärkten" },
-    { label: "Rolle", value: "UX/UI-Design und Spezifikation des Sprachumschalters" },
+    { label: "Rolle", value: "UX/UI-Design, funktionierender Prototyp, Spezifikation und Betreuung der finalen Umsetzung" },
     { label: "Jahr", value: "Q3 2025" },
     { label: "Tool", value: "Adobe XD" },
     { label: "Stack", value: "WordPress, PHP, Custom Theme, JavaScript" },
@@ -954,7 +954,7 @@ const gasoutlookDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Beim ursprünglichen Build der Website hatte ich UI-Design und Entwicklung betreut. Den Umschalter habe ich in Adobe XD gestaltet und technisch spezifiziert, gebaut wurde er genau so.",
+            "Beim ursprünglichen Build der Website hatte ich UI-Design und Entwicklung betreut. Beim Umschalter habe ich das UI in Adobe XD gestaltet und danach den Prototyp selbst gebaut, eine funktionierende Beta-Version. Dazu habe ich die technische Spezifikation geschrieben. Die finale Version entstand extern unter meiner engen Betreuung.",
           ],
         },
       ],
@@ -1048,11 +1048,11 @@ const gasoutlookDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Rechts-nach-links-Sprachen wie Arabisch und Farsi kehren die Ausrichtung von Titel, Teaser, Fließtext, Autorenzeile, Datum und Bildunterschriften um. Der Prototyp zeigte Screens in lateinischer, arabischer, kyrillischer und japanischer Schrift.",
+            "Rechts-nach-links-Sprachen wie Arabisch und Farsi kehren die Ausrichtung von Titel, Teaser, Fließtext, Autorenzeile, Datum und Bildunterschriften um. Der XD-Entwurf zeigte Screens in lateinischer, arabischer, kyrillischer und japanischer Schrift.",
             "Die Schriften der Website deckten Lateinisch und Arabisch ab. Für alles andere verlangte die Spezifikation einen serifenlosen Fallback, damit keine Sprache als leere Kästchen endet.",
           ],
         },
-        { kind: "subheading", text: "Wo Prototyp und Website abweichen" },
+        { kind: "subheading", text: "Wo Entwurf und Website abweichen" },
         {
           kind: "paragraphs",
           paragraphs: [
@@ -1075,7 +1075,7 @@ const gasoutlookDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Der Umschalter ist auf gasoutlook.com live, gebaut wie spezifiziert. Die meisten Artikel haben weniger Sprachen als der Prototyp, aber die Komponente kommt mit jeder Anzahl zurecht.",
+            "Der Umschalter ist auf gasoutlook.com live, gebaut wie spezifiziert. Die meisten Artikel haben weniger Sprachen als der Entwurf, aber die Komponente kommt mit jeder Anzahl zurecht.",
           ],
         },
       ],

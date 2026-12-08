@@ -171,7 +171,7 @@ export const timeline = [
       "Designing and building a headless React platform for Orryana, a finance creator with 30k+ followers, moving the brand off WordPress.",
       "Next.js, TypeScript and Tailwind CSS with Motion and GSAP, plus Recharts for interactive calculators; the calculation logic sits in its own module, separate from the UI.",
       "Building with Claude Code under a written agent rulebook: plan before code, strict TypeScript, and a definition of done covering tsc, lint, build, responsive layout and reduced motion.",
-      "Live preview online; launch on orryana.com in progress. Sanity CMS is planned.",
+      "Live preview online; soft launch December 2026, full launch Q1 2027. Sanity CMS is planned.",
     ],
   },
   {
@@ -212,7 +212,7 @@ export const timeline = [
     end: "2023-06",
     highlights: [
       "Designed SteelWatch from concept to launch in 2023 and led its external developer: a three-language platform (English, Japanese, Korean) with a searchable archive of 170+ reports.",
-      "Added interactive data tools to SteelWatch, an emissions calculator and a corporate transformation tracker, extending the reach of its research.",
+      "Designed the layout concepts for SteelWatch’s emissions calculator and corporate transformation tracker, which were built after my handover.",
       "Created the Zero Carbon Analytics brand and UI from scratch and built its custom WordPress theme, launching a research hub for climate science.",
       "Directed digital identity, web layouts and interactive motion assets with Adobe Creative Suite (Photoshop, Illustrator, After Effects) and web technologies.",
     ],

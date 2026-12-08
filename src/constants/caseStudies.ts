@@ -1233,14 +1233,14 @@ const gasoutlook = {
   title: "Gas Outlook",
   lead: "A language switcher for long-form journalism on global gas markets: one component for any number of languages, right-to-left scripts and small screens.",
   metaDescription:
-    "Case study: how I designed and specified the Gas Outlook language switcher, from circle buttons and native-language tooltips to a dropdown, right-to-left support and font fallbacks.",
+    "Case study: how I designed, prototyped and specified the Gas Outlook language switcher, from circle buttons and native-language tooltips to a dropdown, right-to-left support and font fallbacks.",
   cover: {
     image: "gasoutlook-cover",
     alt: "Gas Outlook map of shipping traffic in the Gulf of California’s Blue Corridor",
   },
   facts: [
     { label: "Client", value: "Gas Outlook, editorial platform on global gas markets" },
-    { label: "Role", value: "UX/UI design and developer spec for the language switcher" },
+    { label: "Role", value: "UX/UI design, working prototype, spec and supervision of the final build" },
     { label: "Year", value: "Q3 2025" },
     { label: "Tools", value: "Adobe XD" },
     { label: "Stack", value: "WordPress, PHP, custom theme, JavaScript" },
@@ -1265,7 +1265,7 @@ const gasoutlook = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "I had supervised the UI designer and the developer on the site’s original build. For the switcher, I designed the component in Adobe XD and wrote its technical spec, and the developer built it as designed.",
+            "I had supervised the UI designer and the developer on the site’s original build. For the switcher, I designed the UI in Adobe XD and then built the prototype myself, a working beta version. I wrote the technical spec, and an external developer built the final version under my close supervision.",
           ],
         },
       ],
@@ -1359,11 +1359,11 @@ const gasoutlook = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Right-to-left languages such as Arabic and Farsi flip the alignment of the title, excerpt, body text, author, date and captions. The prototype covered Latin, Arabic, Cyrillic and Japanese screens.",
+            "Right-to-left languages such as Arabic and Farsi flip the alignment of the title, excerpt, body text, author, date and captions. The XD design covered Latin, Arabic, Cyrillic and Japanese screens.",
             "The site’s fonts covered Latin and Arabic script. For everything else, the spec asked for a sans-serif fallback, so no language falls back to boxes.",
           ],
         },
-        { kind: "subheading", text: "Where the prototype and the site differ" },
+        { kind: "subheading", text: "Where the design and the site differ" },
         {
           kind: "paragraphs",
           paragraphs: [
@@ -1386,7 +1386,7 @@ const gasoutlook = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "The switcher is live on gasoutlook.com, built as specified. Most articles carry fewer languages than the prototype shows, but the component handles any number.",
+            "The switcher is live on gasoutlook.com, built as specified. Most articles carry fewer languages than the design shows, but the component handles any number.",
           ],
         },
       ],

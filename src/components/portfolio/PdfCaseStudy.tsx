@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
-import { disciplineAccent, type PortfolioCaseStudy, type Project } from "@/constants";
-import type { ResolvedPortfolioImage } from "@/lib/portfolioImage";
-import PdfFrameRow from "@/components/portfolio/PdfFrameRow";
+import {
+  disciplineAccent,
+  type PortfolioCaseStudy,
+  type PortfolioStage,
+  type Project,
+} from "@/constants";
 import type { PdfLink } from "@/components/portfolio/PdfLinks";
 import PdfProjectHeader from "@/components/portfolio/PdfProjectHeader";
-import PdfScreens, { type PdfScreen } from "@/components/portfolio/PdfScreens";
+import PdfProjectTitle from "@/components/portfolio/PdfProjectTitle";
+import PdfScreens from "@/components/portfolio/PdfScreens";
 import PdfText from "@/components/portfolio/PdfText";
+import PdfUiText from "@/components/portfolio/PdfUiText";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 
 export interface PdfCaseLabels {
@@ -18,7 +23,6 @@ export interface PdfCaseLabels {
 export interface PdfCompactHeader {
   readonly roleLabel: string;
   readonly links: readonly PdfLink[];
-  readonly hero: ResolvedPortfolioImage;
   readonly domain: string | undefined;
 }
 
@@ -27,7 +31,7 @@ export interface PdfCaseStudyProps {
   readonly index: number;
   readonly caseStudy: PortfolioCaseStudy;
   readonly labels: PdfCaseLabels;
-  readonly screens: readonly PdfScreen[];
+  readonly stage: PortfolioStage;
   readonly compact: PdfCompactHeader | undefined;
 }
 
@@ -45,16 +49,16 @@ function StorySection({
   readonly children: ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-[34mm_minmax(0,1fr)] gap-[5mm] border-t border-white/10 py-3.5 first:border-t-0 first:pt-0">
-      <div>
+    <div className="border-t border-white/10 py-3 first:border-t-0 first:pt-0 last:pb-0">
+      <div className="mb-1.5 flex items-baseline gap-2.5">
         <p className={`font-mono text-[12px] tracking-widest ${accentClassName}`}>
           {String(number).padStart(2, "0")}
         </p>
-        <h3 className="mt-1 text-[14px] leading-tight font-black tracking-tight text-balance text-ink uppercase">
+        <h3 className="text-[14px] leading-tight font-black tracking-tight text-ink uppercase">
           {title}
         </h3>
       </div>
-      <div>{children}</div>
+      {children}
     </div>
   );
 }
@@ -83,14 +87,18 @@ function StorySections({
               <span aria-hidden="true" className={accentClassName}>
                 –
               </span>
-              <span>{decision}</span>
+              <span>
+                <PdfUiText text={decision} />
+              </span>
             </li>
           ))}
         </ul>
       </StorySection>
-      <StorySection number={4} title={labels.result} accentClassName={accentClassName}>
-        <PdfText text={caseStudy.result} className={bodyClasses} />
-      </StorySection>
+      {caseStudy.result ? (
+        <StorySection number={4} title={labels.result} accentClassName={accentClassName}>
+          <PdfText text={caseStudy.result} className={bodyClasses} />
+        </StorySection>
+      ) : null}
     </div>
   );
 }
@@ -100,7 +108,7 @@ export default function PdfCaseStudy({
   index,
   caseStudy,
   labels,
-  screens,
+  stage,
   compact,
 }: PdfCaseStudyProps) {
   const accentClassName = accentTextClasses[disciplineAccent[project.discipline]];
@@ -115,28 +123,21 @@ export default function PdfCaseStudy({
           index={index}
           roleLabel={compact.roleLabel}
           links={compact.links}
-          confirm={caseStudy.confirm}
         />
-        <div className="mt-[7mm] grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-[10mm]">
-          <div className="flex min-h-0 flex-col">
-            <h2 className="mb-5 text-[28px] leading-[1.05] font-black tracking-tight text-balance text-ink uppercase">
-              {project.title}
-            </h2>
+        <div className="mt-5 flex min-h-0 flex-1 items-center justify-between">
+          <div className="w-[296px]">
+            <PdfProjectTitle title={project.title} className="mb-5 text-[28px]" />
             {sections}
           </div>
-          <PdfFrameRow
-            items={[{ image: compact.hero, domain: compact.domain }]}
-            sizes="1200px"
-            align="center"
-          />
+          <PdfScreens stage={stage} domain={compact.domain} />
         </div>
       </>
     );
   }
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[46%_minmax(0,1fr)] gap-[10mm]">
-      {sections}
-      <PdfScreens screens={screens} />
+    <div className="flex min-h-0 flex-1 items-center justify-between">
+      <div className="w-[300px]">{sections}</div>
+      <PdfScreens stage={stage} />
     </div>
   );
 }

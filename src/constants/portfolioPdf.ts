@@ -1,4 +1,5 @@
 import type { CaseStudyImageKey } from "./caseStudies";
+import type { PortfolioStage, PortfolioVisualKey } from "./portfolioVisuals";
 import type { ProjectFrame } from "./projects";
 
 export type PortfolioImageRef =
@@ -11,20 +12,36 @@ export interface PortfolioScreen {
   readonly frame?: ProjectFrame;
 }
 
-export type PortfolioCaseLayout = "spread" | "compact";
+export interface PortfolioTopicPage {
+  readonly topic: string;
+  readonly visual: PortfolioVisualKey;
+}
 
-export interface PortfolioCaseStudy {
+export type PortfolioBoard =
+  | { readonly kind: "stage"; readonly title: string; readonly stage: PortfolioStage }
+  | {
+      readonly kind: "topics";
+      readonly title: string;
+      readonly pages: readonly PortfolioTopicPage[];
+    };
+
+interface PortfolioCaseStudyBase {
   readonly projectId: string;
-  readonly layout: PortfolioCaseLayout;
   readonly problem: string;
   readonly role: string;
   readonly decisions: readonly string[];
-  readonly result: string;
-  readonly hero: PortfolioImageRef;
-  readonly screens: readonly PortfolioScreen[];
-  readonly confirm?: string;
+  readonly result?: string;
   readonly caseStudyId?: string;
+  readonly board?: PortfolioBoard;
 }
+
+export type PortfolioCaseStudy =
+  | (PortfolioCaseStudyBase & {
+      readonly layout: "spread";
+      readonly intro: PortfolioStage;
+      readonly detail: PortfolioStage;
+    })
+  | (PortfolioCaseStudyBase & { readonly layout: "compact"; readonly intro: PortfolioStage });
 
 export interface PortfolioFilm {
   readonly projectId: string;
@@ -50,16 +67,27 @@ export interface PortfolioMotionExtra {
   readonly image: PortfolioStill;
 }
 
+export interface PortfolioTextPart {
+  readonly text: string;
+  readonly highlight?: boolean;
+}
+
 export interface PortfolioMotion {
   readonly title: string;
-  readonly intro: string;
+  readonly intro: readonly PortfolioTextPart[];
   readonly projects: readonly PortfolioMotionProject[];
   readonly extra: PortfolioMotionExtra;
+}
+
+export interface PortfolioMoreWorkItem {
+  readonly projectId: string;
+  readonly visual?: PortfolioVisualKey;
 }
 
 export interface PortfolioPdfContent {
   readonly documentTitle: string;
   readonly coverLabel: string;
+  readonly coverRole: string;
   readonly problemLabel: string;
   readonly roleLabel: string;
   readonly decisionsLabel: string;
@@ -69,15 +97,15 @@ export interface PortfolioPdfContent {
   readonly film: PortfolioFilm;
   readonly motion: PortfolioMotion;
   readonly moreWorkTitle: string;
-  readonly moreWorkIds: readonly string[];
+  readonly moreWork: readonly PortfolioMoreWorkItem[];
 }
 
 const project = (src: string): PortfolioImageRef => ({ from: "project", src });
-const caseStudy = (key: CaseStudyImageKey): PortfolioImageRef => ({ from: "caseStudy", key });
 
 export const portfolioPdfContent = {
   documentTitle: "Greg Telakis | Portfolio",
   coverLabel: "Portfolio 2026",
+  coverRole: "Design & Creative UI Engineer",
   problemLabel: "Problem",
   roleLabel: "My role",
   decisionsLabel: "Key decisions",
@@ -96,18 +124,24 @@ export const portfolioPdfContent = {
         "Motion that supports reading, not decoration.",
         "AI-assisted workflow: I build with Claude Code under a written rulebook covering plan-before-code, strict TypeScript, a definition of done and git writes reserved for me.",
       ],
-      result: "A live preview is online; the launch on orryana.com is in progress.",
-      hero: project("/images/projects/orryana/cover.jpg"),
-      screens: [
-        {
-          image: project("/images/projects/orryana/preview-page-01.jpg"),
-          caption: "Article page with tips and a chart",
-        },
-        {
-          image: project("/images/projects/orryana/preview-page-02.jpg"),
-          caption: "Finance guides with topic filters",
-        },
-      ],
+      result: "A live preview is online. Soft launch in December 2026, full launch in Q1 2027.",
+      intro: {
+        width: 690,
+        height: 590,
+        items: [
+          { visual: "orryana-hero", device: "browser", x: 0, y: 136, width: 500, showDomain: true },
+          { visual: "orryana-compound-mobile", device: "phone", x: 485, y: 90, width: 205 },
+        ],
+      },
+      detail: {
+        width: 690,
+        height: 680,
+        items: [
+          { visual: "orryana-broker", device: "browser", x: 130, y: 0, width: 560, caption: "Broker comparison, Figma", captionSide: "below-end" },
+          { visual: "orryana-compound", device: "browser", x: 0, y: 320, width: 410, caption: "Compound interest calculator, live" },
+        ],
+      },
+      caseStudyId: "orryana",
     },
     {
       projectId: "zero-carbon-analytics-original",
@@ -123,11 +157,35 @@ export const portfolioPdfContent = {
       ],
       result:
         "200+ publications between launch in 2021 and the end of 2025, with more backlinks and shares than any other ECF-backed digital programme. I later led the 2025 refresh, coordinating the design and development agencies.",
-      hero: project("/images/projects/zero-carbon-analytics-original/cover.jpg"),
-      screens: [
-        { image: caseStudy("zca-wireframe-mobile"), caption: "Adobe XD wireframe, 2021" },
-        { image: caseStudy("zca-final-mobile"), caption: "The live topic page" },
-      ],
+      intro: {
+        width: 690,
+        height: 590,
+        items: [
+          { visual: "zca-article-data", device: "browser", x: 0, y: 100, width: 345 },
+          { visual: "zca-home", device: "browser", x: 333, y: 20, width: 357, showDomain: true },
+        ],
+      },
+      detail: {
+        width: 690,
+        height: 680,
+        items: [
+          { visual: "zca-tablet", device: "tablet", x: 160, y: 70, width: 370, caption: "Topic page on tablet" },
+          { visual: "zca-article-mobile", device: "phone", x: 0, y: 150, width: 172, caption: "Mobile briefing" },
+          { visual: "zca-glossary-mobile", device: "phone", x: 518, y: 150, width: 172, caption: "Mobile glossary", captionSide: "below-end" },
+        ],
+      },
+      board: {
+        kind: "topics",
+        title: "ZCA: colour by topic",
+        pages: [
+          { topic: "Net Zero", visual: "zca-topic-netzero" },
+          { topic: "Energy & Transport", visual: "zca-topic-energy" },
+          { topic: "Climate Science & Impact", visual: "zca-topic-science" },
+          { topic: "Food, Nature & Land", visual: "zca-topic-food" },
+          { topic: "Climate Justice", visual: "zca-topic-justice" },
+          { topic: "Economics & Finance", visual: "zca-topic-economics" },
+        ],
+      },
     },
     {
       projectId: "steelwatch",
@@ -138,20 +196,41 @@ export const portfolioPdfContent = {
       decisions: [
         "Three-language layouts for English, Japanese and Korean.",
         "A searchable archive of 170+ reports, filtered by category, tag and date.",
-        "Interactive data tools added later: an emissions calculator and a corporate transformation tracker.",
+        "Layout concepts for an emissions calculator and a company tracker. Both were built after I left, so the final tools differ from my handover.",
       ],
       result: "170+ successful publications.",
-      hero: project("/images/projects/steelwatch/cover-en.jpg"),
-      screens: [
-        {
-          image: project("/images/projects/steelwatch/preview-page-02.jpg"),
-          caption: "Japanese reports archive",
-        },
-        {
-          image: project("/images/projects/steelwatch/preview-page-01.jpg"),
-          caption: "Company profile with report",
-        },
-      ],
+      intro: {
+        width: 690,
+        height: 590,
+        items: [
+          { visual: "steelwatch-home", device: "browser", x: 110, y: 0, width: 580, showDomain: true },
+          { visual: "steelwatch-company", device: "browser", x: 0, y: 250, width: 400 },
+        ],
+      },
+      detail: {
+        width: 690,
+        height: 680,
+        items: [
+          { visual: "steelwatch-reports-en", device: "plain", x: 200, y: 0, width: 490, caption: "English", captionSide: "left" },
+          { visual: "steelwatch-reports-ja", device: "plain", x: 200, y: 231, width: 490, caption: "Japanese", captionSide: "left" },
+          { visual: "steelwatch-reports-ko", device: "plain", x: 200, y: 462, width: 490, caption: "Korean", captionSide: "left" },
+        ],
+      },
+      board: {
+        kind: "stage",
+        title: "SteelWatch brand & data tools",
+        stage: {
+        width: 1017,
+        height: 620,
+        items: [
+          { visual: "steelwatch-logos", device: "plain", x: 0, y: 0, width: 480, caption: "Logo development" },
+          { visual: "steelwatch-charts", device: "plain", x: 501, y: 0, width: 516, caption: "Transformation tracker: my layout concept, built later" },
+          { visual: "steelwatch-calculator", device: "plain", x: 0, y: 274, width: 480, caption: "Emissions calculator: my layout concept, built later" },
+          { visual: "steelwatch-press", device: "plain", x: 501, y: 440, width: 516, caption: "Press release" },
+        ],
+      },
+      },
+      caseStudyId: "steelwatch",
     },
     {
       projectId: "core",
@@ -163,18 +242,59 @@ export const portfolioPdfContent = {
         "A first version designed and coded from scratch, done quickly to serve as a prototype.",
         "A custom WordPress theme built from the UX/UI designer's design.",
       ],
-      result: "[CONFIRM: a result for CORE]",
-      hero: project("/images/projects/core/cover.jpg"),
-      screens: [
-        {
-          image: project("/images/projects/core/preview-page-02.jpg"),
-          caption: "Data Explorer with country filters and a chart",
-        },
-        {
-          image: project("/images/projects/core/preview-page-04.jpg"),
-          caption: "Our Research overview with publication cards",
-        },
+      intro: {
+        width: 690,
+        height: 590,
+        items: [
+          { visual: "core-income-explorer", device: "browser", x: 0, y: 80, width: 690, showDomain: true },
+        ],
+      },
+      detail: {
+        width: 690,
+        height: 680,
+        items: [
+          { visual: "core-article", device: "tablet", x: 160, y: 70, width: 370, caption: "Publication on tablet" },
+          { visual: "core-explorer-mobile", device: "phone", x: 0, y: 150, width: 172, caption: "Mobile explorer" },
+          { visual: "core-research-mobile", device: "phone", x: 518, y: 150, width: 172, caption: "Mobile research", captionSide: "below-end" },
+        ],
+      },
+    },
+    {
+      projectId: "gasoutlook",
+      layout: "compact",
+      caseStudyId: "gasoutlook",
+      problem:
+        "Some articles appear in several languages, and readers needed a way to switch that fits the existing design.",
+      role: "I designed the language switcher and the infographics and built the prototypes myself, as working beta versions. An external developer built the final versions under my close supervision.",
+      decisions: [
+        "Shown only when a translation exists, opposite the article tags.",
+        "Up to five languages as round buttons; beyond that, or under 1280px, a dropdown with native names.",
+        "Right-to-left layout and font fallbacks for every script.",
       ],
+      result: "One component for any number of languages, live on gasoutlook.com.",
+      intro: {
+        width: 690,
+        height: 590,
+        items: [
+          { visual: "gasoutlook-dropdown", device: "browser", x: 0, y: 0, width: 500 },
+          { visual: "gasoutlook-circles", device: "plain", x: 0, y: 350, width: 500 },
+          { visual: "gasoutlook-switcher-mobile", device: "phone", x: 475, y: 110, width: 215 },
+        ],
+      },
+      board: {
+        kind: "stage",
+        title: "Gas Outlook maps & charts",
+        stage: {
+        width: 1017,
+        height: 626,
+        items: [
+          { visual: "gasoutlook-terminals", device: "plain", x: 0, y: 0, width: 498, caption: "LNG terminals and routes" },
+          { visual: "gasoutlook-shipping", device: "plain", x: 519, y: 0, width: 498, caption: "Shipping in the Gulf of California" },
+          { visual: "gasoutlook-supply", device: "plain", x: 0, y: 316, width: 498, caption: "Mexico gas supply" },
+          { visual: "gasoutlook-whales", device: "plain", x: 519, y: 316, width: 498, caption: "Marine species at risk" },
+        ],
+      },
+      },
     },
     {
       projectId: "interactive-calculator",
@@ -184,17 +304,21 @@ export const portfolioPdfContent = {
       role: "Designed and built, end to end.",
       decisions: ["Real-time feedback, so savings goals feel tangible."],
       result: "Sliders, real-time charts and saved scenarios to compare.",
-      hero: project("/images/projects/interactive-calculator/cover.jpg"),
-      screens: [
-        {
-          image: project("/images/projects/interactive-calculator/page-01.jpg"),
-          caption: "Saved scenario compared with the current one",
-        },
-        {
-          image: project("/images/projects/interactive-calculator/mobile-02.jpg"),
-          caption: "Savings goal calculator on mobile",
-        },
-      ],
+      intro: {
+        width: 690,
+        height: 590,
+        items: [
+          { visual: "interesting-calculator", device: "browser", x: 0, y: 30, width: 690, showDomain: true },
+        ],
+      },
+      detail: {
+        width: 690,
+        height: 680,
+        items: [
+          { visual: "interesting-scenarios", device: "browser", x: 196, y: 60, width: 494, caption: "Saved scenario compared with the current one" },
+          { visual: "interesting-mobile", device: "phone", x: 0, y: 90, width: 184, caption: "Savings goal on mobile" },
+        ],
+      },
     },
     {
       projectId: "hydrogen-science-coalition",
@@ -204,8 +328,14 @@ export const portfolioPdfContent = {
       role: "I designed the UI for the whole tracker system, from search and filters to data tables.",
       decisions: ["A database of hydrogen projects worldwide, with cancelled ones kept visible."],
       result: "Over 60 global media mentions.",
-      hero: project("/images/projects/hydrogen-science-coalition/cover.jpg"),
-      screens: [],
+      intro: {
+        width: 690,
+        height: 590,
+        items: [
+          { visual: "hydrogen-trackers", device: "browser", x: 0, y: 125, width: 510, showDomain: true },
+          { visual: "hydrogen-mobile", device: "phone", x: 490, y: 80, width: 200 },
+        ],
+      },
     },
   ],
   film: {
@@ -231,8 +361,19 @@ export const portfolioPdfContent = {
   },
   motion: {
     title: "3D & motion",
-    intro:
-      "3D is where I come from: projection mapping, festival work and game marketing. Now I'm bringing it to the web.",
+    intro: [
+      {
+        text: "3D is where I come from: projection mapping, festival work and game marketing. Now I’m bringing 3D and motion to the web with ",
+      },
+      { text: "Three.js", highlight: true },
+      { text: ", " },
+      { text: "React Three Fiber", highlight: true },
+      { text: ", " },
+      { text: "GSAP", highlight: true },
+      { text: " and " },
+      { text: "Motion", highlight: true },
+      { text: "." },
+    ],
     projects: [
       {
         projectId: "atmosphere-hellboy",
@@ -250,7 +391,7 @@ export const portfolioPdfContent = {
     extra: {
       title: "Bigpoint · Drakensang Online",
       meta: "2013–2016",
-      text: "[CONFIRM: what I did on the 3D models and which tools I used]",
+      text: "3D-based social ads for Facebook, Twitch and other channels: I rendered the game’s existing monster and item models, adjusted them to each scene and animated them in After Effects.",
       image: {
         src: "/images/projects/drakensang-online/still-01.jpg",
         width: 640,
@@ -260,12 +401,10 @@ export const portfolioPdfContent = {
     },
   },
   moreWorkTitle: "More work",
-  moreWorkIds: [
-    "zero-carbon-analytics-rebrand",
-    "gasoutlook",
-    "skyscanner-app",
-    "lancet-countdown",
-    "action-fc",
-    "plant-pal",
+  moreWork: [
+    { projectId: "zero-carbon-analytics-rebrand" },
+    { projectId: "skyscanner-app", visual: "skyscanner-card" },
+    { projectId: "action-fc" },
+    { projectId: "nova-book" },
   ],
 } as const satisfies PortfolioPdfContent;

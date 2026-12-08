@@ -16,3 +16,4 @@ export * from "./projects.de";
 export * from "./caseStudies";
 export * from "./caseStudies.de";
 export * from "./portfolioPdf";
+export * from "./portfolioVisuals";

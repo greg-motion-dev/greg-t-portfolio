@@ -132,7 +132,13 @@ export const projectsDe = {
       {
         alt: "Komplette Tracker-Seite der Hydrogen Science Coalition, vom Offshore-Wind-Hero und den Zahlen zur Wasserstoffproduktion bis zu den Tabs der Projektdatenbank und der Tracker-Tabelle",
       },
-      { alt: "Mobiles Design der Startseite der Hydrogen Science Coalition" },
+      {
+        alt: "Tab „Hydrogen Production Projects“ mit den wichtigsten Erkenntnissen, Suche und der Tabelle gestrichener Projekte",
+      },
+      {
+        alt: "Tracker-Tabs für Produktionsprojekte und Endnutzung mit Suche, Filtern und Tabellenkopf",
+      },
+      { alt: "Mobiles Design der Tracker-Seite der Hydrogen Science Coalition mit dem Anteil von sauberem Wasserstoff" },
     ],
     note: designedIn2025,
   },
@@ -192,7 +198,7 @@ export const projectsDe = {
   },
   gasoutlook: {
     summary:
-      "Ausführlicher Journalismus über die globalen Gasmärkte. Beim ursprünglichen Aufbau habe ich UI-Design und Entwicklung angeleitet und später den Sprachumschalter, interaktive UI-Elemente und redaktionelle Grafiken gestaltet.",
+      "Ausführlicher Journalismus über die globalen Gasmärkte. Beim ursprünglichen Aufbau habe ich UI-Design und Entwicklung angeleitet später den Sprachumschalter und die Infografiken gestaltet und die funktionierenden Prototypen selbst gebaut. Die finalen Versionen entstanden extern unter meiner engen Betreuung.",
     links: [liveSite],
     media: [
       { alt: "Gas-Outlook-Karte des Schiffsverkehrs im Blue Corridor des Golfs von Kalifornien" },
@@ -231,12 +237,18 @@ export const projectsDe = {
       "Meinungsforschung zu Klima und Energie, erkundbar gemacht. Ich habe einen schnellen ersten Prototyp gestaltet und programmiert und danach das aktuelle WordPress-Theme nach dem Entwurf eines UX/UI-Designers gebaut.",
     links: [liveSite],
     media: [
+      {
+        alt: "CORE Data Explorer mit Länderfiltern und einem bunten gestapelten Balkendiagramm für 20 Länder",
+      },
       { alt: "CORE-Startseite mit Einleitungstext und den neuesten Publikationen" },
       { alt: "Komplette Seite About CORE mit dem Forschungsteam und FAQs" },
-      { alt: "Kompletter Data Explorer mit Länderfiltern, Balkendiagramm und Datentabelle" },
+      { alt: "Kompletter Data Explorer mit Länderfiltern, gestapeltem Balkendiagramm und Datentabelle" },
       { alt: "CORE-Startseite mit Publikationen zu Trackingstudien und Investorenumfragen" },
       { alt: "Komplette Übersicht Our Research mit Publikationskarten" },
       { alt: "Kompletter Forschungsartikel zu einer Pilotstudie in Belgien und Frankreich" },
+      {
+        alt: "Data Explorer auf dem Smartphone mit gestapelten Balken zu Einkommensgruppen in 17 Ländern",
+      },
       { alt: "Mobile Ansicht einer Pressemitteilung zur öffentlichen Meinung in Polen" },
     ],
     note: "Gebaut 2025. Die Live-Website kann sich seit dem Launch verändert haben.",
@@ -350,7 +362,7 @@ export const projectsDe = {
   },
   orryana: {
     summary:
-      "Orryana, ein Finanz-Creator mit über 30.000 Followern, zieht von WordPress auf eine Headless-React-Plattform um. Ich gestalte und entwickle sie, von Finanzratgebern bis zu Rechnern. Eine Live-Vorschau ist online, der Launch auf orryana.com läuft.",
+      "Orryana, ein Finanz-Creator mit über 30.000 Followern, zieht von WordPress auf eine Headless-React-Plattform um. Ich gestalte und entwickle sie, von Finanzratgebern bis zu Rechnern. Eine Live-Vorschau ist online. Der Soft Launch ist für Dezember 2026 geplant, der volle Launch für Q1 2027.",
     links: [livePreview, github],
     media: [
       { alt: "Hero der Orryana-Startseite mit Porträt und Rechner-Shortcuts" },
