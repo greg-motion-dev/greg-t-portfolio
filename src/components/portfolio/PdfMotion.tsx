@@ -1,5 +1,7 @@
+import { Fragment } from "react";
+import type { PortfolioTextPart } from "@/constants";
 import type { ResolvedPortfolioImage } from "@/lib/portfolioImage";
-import PdfFramedImage from "@/components/portfolio/PdfFramedImage";
+import PdfDevice from "@/components/portfolio/PdfDevice";
 import PdfText from "@/components/portfolio/PdfText";
 
 export interface PdfMotionItem {
@@ -12,9 +14,11 @@ export interface PdfMotionItem {
 
 export interface PdfMotionProps {
   readonly title: string;
-  readonly intro: string;
+  readonly intro: readonly PortfolioTextPart[];
   readonly items: readonly PdfMotionItem[];
 }
+
+const imageWidth = 290;
 
 export default function PdfMotion({ title, intro, items }: PdfMotionProps) {
   return (
@@ -23,21 +27,36 @@ export default function PdfMotion({ title, intro, items }: PdfMotionProps) {
         <h2 className="text-[32px] leading-none font-black tracking-tight text-ink uppercase">
           {title}
         </h2>
-        <p className="max-w-[150mm] text-[13.5px] leading-[1.45] text-pretty text-ink-muted">
-          {intro}
+        <p className="max-w-[150mm] text-[14px] leading-[1.5] text-pretty text-ink-muted">
+          {intro.map((part, index) =>
+            part.highlight ? (
+              <strong key={index} className="font-bold whitespace-nowrap text-brand-pink">
+                {part.text}
+              </strong>
+            ) : (
+              <Fragment key={index}>{part.text}</Fragment>
+            ),
+          )}
         </p>
       </div>
-      <ul className="mt-6 grid min-h-0 flex-1 grid-cols-4 gap-[6mm]">
+      <ul className="grid min-h-0 flex-1 grid-cols-2 content-evenly gap-x-[21px]">
         {items.map((item) => (
-          <li key={item.key} className="flex min-h-0 flex-col">
-            <div className="h-[46mm] shrink-0">
-              <PdfFramedImage image={item.image} sizes="320px" fill />
+          <li key={item.key} className="flex gap-4">
+            <div className="shrink-0">
+              <PdfDevice visual={item.image} device="plain" width={imageWidth} />
             </div>
-            <p className="mt-3 font-mono text-[11px] tracking-widest text-brand-pink uppercase">
-              {item.meta}
-            </p>
-            <h3 className="mt-1 text-[16px] font-bold text-balance text-ink">{item.title}</h3>
-            <PdfText text={item.text} className="mt-1 text-[12px] leading-[1.5] text-ink-muted" />
+            <div className="min-w-0">
+              <p className="font-mono text-[11px] tracking-wider text-brand-pink uppercase">
+                {item.meta}
+              </p>
+              <h3 className="mt-1 text-[16px] leading-snug font-bold text-balance text-ink">
+                {item.title}
+              </h3>
+              <PdfText
+                text={item.text}
+                className="mt-1.5 text-[13.5px] leading-[1.45] text-ink-muted"
+              />
+            </div>
           </li>
         ))}
       </ul>

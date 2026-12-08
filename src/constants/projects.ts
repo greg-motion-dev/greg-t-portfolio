@@ -363,7 +363,7 @@ export const projects = [
     role: "designed-and-built",
     year: "2026",
     summary:
-      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online; the launch on orryana.com is in progress.",
+      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online. The soft launch is planned for December 2026, the full launch for Q1 2027.",
     stack: ["Next.js", "TypeScript", "GSAP", "Motion", "Tailwind CSS"],
     tags: [],
     links: [
@@ -523,12 +523,29 @@ export const projects = [
           "/images/projects/hydrogen-science-coalition/preview-page-01-tracker.jpg",
         alt: "Full Trackers page of the Hydrogen Science Coalition, from the offshore wind hero and hydrogen production figures to the project database tabs and tracker table",
         width: 1200,
-        height: 2623,
+        height: 2640,
+      },
+      {
+        kind: "page",
+        src: "/images/projects/hydrogen-science-coalition/page-02-database.jpg",
+        preview:
+          "/images/projects/hydrogen-science-coalition/preview-page-02-database.jpg",
+        alt: "Hydrogen Production Projects tab with key findings, search and the table of cancelled projects",
+        width: 1200,
+        height: 1863,
+      },
+      {
+        kind: "image",
+        src: "/images/projects/hydrogen-science-coalition/screen-tabs.jpg",
+        alt: "Tracker tabs for production projects and end uses, with search, filters and the table header",
+        width: 1600,
+        height: 902,
+        frame: "browser",
       },
       {
         kind: "image",
         src: "/images/projects/hydrogen-science-coalition/mobile-02.jpg",
-        alt: "Mobile design of the Hydrogen Science Coalition homepage",
+        alt: "Mobile design of the Hydrogen Science Coalition tracker page with the share of clean hydrogen",
         width: 393,
         height: 852,
         frame: "phone",
@@ -746,7 +763,7 @@ export const projects = [
     role: "led",
     year: "2025",
     summary:
-      "Long-form journalism on global gas markets. I supervised the UI designer and developer on the original build, then designed its language switcher, interactive UI elements and editorial graphics.",
+      "Long-form journalism on global gas markets. I supervised the UI designer and developer on the original build, then designed its language switcher and infographics and built the working prototypes myself. An external developer built the final versions under my close supervision.",
     stack: ["WordPress", "PHP", "Custom theme", "JavaScript"],
     tags: [],
     links: [
@@ -898,6 +915,14 @@ export const projects = [
     media: [
       {
         kind: "image",
+        src: "/images/projects/core/cover-explorer.jpg",
+        alt: "CORE Data Explorer with country filters and a colourful stacked bar chart of 20 countries",
+        width: 2400,
+        height: 1500,
+        frame: "browser",
+      },
+      {
+        kind: "image",
         src: "/images/projects/core/cover.jpg",
         alt: "CORE homepage with intro text and the latest publications",
         width: 2400,
@@ -916,9 +941,9 @@ export const projects = [
         kind: "page",
         src: "/images/projects/core/page-02.jpg",
         preview: "/images/projects/core/preview-page-02.jpg",
-        alt: "Full Data Explorer with country filters, a bar chart and a data table",
+        alt: "Full Data Explorer with country filters, a stacked bar chart and a data table",
         width: 1200,
-        height: 1788,
+        height: 1311,
       },
       {
         kind: "image",
@@ -943,6 +968,14 @@ export const projects = [
         alt: "Full research article on a pilot study in Belgium and France",
         width: 1200,
         height: 1511,
+      },
+      {
+        kind: "image",
+        src: "/images/projects/core/mobile-explorer.jpg",
+        alt: "Data Explorer on mobile with stacked bars on income groups in 17 countries",
+        width: 724,
+        height: 1570,
+        frame: "phone",
       },
       {
         kind: "image",

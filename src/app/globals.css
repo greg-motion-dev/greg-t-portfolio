@@ -70,6 +70,19 @@
 
   --animate-marquee: marquee 120s linear infinite;
 
+  --animate-scroll-hint: scroll-hint 1.6s ease-in-out infinite;
+
+  @keyframes scroll-hint {
+    0%,
+    100% {
+      transform: translateY(-0.25rem);
+    }
+
+    50% {
+      transform: translateY(0.375rem);
+    }
+  }
+
   @keyframes marquee {
     to {
       transform: translateX(-50%);

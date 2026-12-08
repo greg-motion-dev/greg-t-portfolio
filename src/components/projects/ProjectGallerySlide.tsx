@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { LineupContent, ProjectGalleryMedia } from "@/constants";
 import BrowserFrame from "@/components/projects/BrowserFrame";
+import GalleryScrollArea from "@/components/projects/GalleryScrollArea";
 import PhoneFrame from "@/components/projects/PhoneFrame";
 
 export interface ProjectGallerySlideProps {
@@ -45,13 +46,9 @@ export default function ProjectGallerySlide({ item, domain, labels }: ProjectGal
         className={bareOnPhoneClasses}
         barClassName="max-md:hidden"
       >
-        <div
-          tabIndex={0}
-          aria-label={`${item.alt}. ${labels.galleryScrollHint}`}
-          className="focus-ring min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain"
-        >
+        <GalleryScrollArea label={`${item.alt}. ${labels.galleryScrollHint}`}>
           {renderImage(item, pageImageSizes)}
-        </div>
+        </GalleryScrollArea>
       </BrowserFrame>
     );
   }

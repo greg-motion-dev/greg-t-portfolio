@@ -2,7 +2,6 @@ import { disciplineAccent, type Project } from "@/constants";
 import DisciplinePill from "@/components/projects/DisciplinePill";
 import PdfLinks, { type PdfLink } from "@/components/portfolio/PdfLinks";
 import PdfStack from "@/components/portfolio/PdfStack";
-import PdfText from "@/components/portfolio/PdfText";
 import { accentBgClasses, accentTextClasses } from "@/components/ui/accentClasses";
 
 export interface PdfProjectHeaderProps {
@@ -10,7 +9,6 @@ export interface PdfProjectHeaderProps {
   readonly index: number;
   readonly roleLabel: string;
   readonly links: readonly PdfLink[];
-  readonly confirm?: string;
 }
 
 export default function PdfProjectHeader({
@@ -18,7 +16,6 @@ export default function PdfProjectHeader({
   index,
   roleLabel,
   links,
-  confirm,
 }: PdfProjectHeaderProps) {
   const accent = disciplineAccent[project.discipline];
   return (
@@ -38,7 +35,6 @@ export default function PdfProjectHeader({
         {project.year}
       </span>
       <PdfStack stack={project.stack} />
-      {confirm ? <PdfText text={confirm} className="text-[11px]" /> : null}
       <PdfLinks links={links} className="ml-auto" />
     </div>
   );

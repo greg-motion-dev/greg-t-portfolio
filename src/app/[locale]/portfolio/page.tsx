@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import {
   disciplineAccent,
   portfolioPdfContent,
+  portfolioVisuals,
   profile,
   type PortfolioPdfContent,
   type PortfolioScreen,
@@ -20,12 +21,11 @@ import PdfContact from "@/components/portfolio/PdfContact";
 import PdfCover from "@/components/portfolio/PdfCover";
 import PdfDesignBoard from "@/components/portfolio/PdfDesignBoard";
 import { accentTextClasses } from "@/components/ui/accentClasses";
-import PdfFilm from "@/components/portfolio/PdfFilm";
+import PdfFilm, { type PdfFilmStill } from "@/components/portfolio/PdfFilm";
 import type { PdfLink } from "@/components/portfolio/PdfLinks";
 import PdfMoreWork from "@/components/portfolio/PdfMoreWork";
 import PdfMotion from "@/components/portfolio/PdfMotion";
 import PdfProjectIntro from "@/components/portfolio/PdfProjectIntro";
-import type { PdfScreen } from "@/components/portfolio/PdfScreens";
 import PdfSlide from "@/components/portfolio/PdfSlide";
 
 const pdfSans = localFont({
@@ -65,7 +65,7 @@ function liveDomainOf(project: Project): string | undefined {
 function resolveScreens(
   screens: readonly PortfolioScreen[],
   projects: readonly Project[],
-): readonly PdfScreen[] {
+): readonly PdfFilmStill[] {
   return screens.map((screen) => ({
     image: resolvePortfolioImage(screen.image, projects, screen.caption, screen.frame),
     caption: screen.caption,
@@ -104,7 +104,7 @@ export default async function PortfolioPage() {
     <PdfCover
       label={content.coverLabel}
       name={profile.name}
-      role={profile.title.split(" | ")[0] ?? profile.title}
+      role={content.coverRole}
     />,
     false,
   );
@@ -113,7 +113,6 @@ export default async function PortfolioPage() {
   for (const caseStudy of content.caseStudies) {
     projectIndex += 1;
     const project = requireProject(projects, caseStudy.projectId);
-    const screens = resolveScreens(caseStudy.screens, projects);
     const caseLink: readonly PdfLink[] = caseStudy.caseStudyId
       ? [
           {
@@ -122,12 +121,10 @@ export default async function PortfolioPage() {
           },
         ]
       : [];
-    const isSpread = caseStudy.layout === "spread";
     const domain = liveDomainOf(project);
     const roleLabel = ui.roleLabels[project.role];
     const links = projectLinks(project, caseLink);
-    const hero = resolvePortfolioImage(caseStudy.hero, projects, project.title, "browser");
-    if (isSpread) {
+    if (caseStudy.layout === "spread") {
       addSlide(
         `${project.id}-intro`,
         <PdfProjectIntro
@@ -136,9 +133,8 @@ export default async function PortfolioPage() {
           eraLabel={ui.eraLabels[project.era]}
           roleLabel={roleLabel}
           links={links}
-          hero={hero}
+          stage={caseStudy.intro}
           domain={domain}
-          confirm={caseStudy.confirm}
         />,
       );
     }
@@ -149,20 +145,21 @@ export default async function PortfolioPage() {
         index={projectIndex}
         caseStudy={caseStudy}
         labels={labels}
-        screens={screens}
-        compact={isSpread ? undefined : { roleLabel, links, hero, domain }}
+        stage={caseStudy.layout === "spread" ? caseStudy.detail : caseStudy.intro}
+        compact={caseStudy.layout === "spread" ? undefined : { roleLabel, links, domain }}
       />,
     );
-    const designSection = caseStudy.caseStudyId
-      ? caseStudyFor(locale, caseStudy.caseStudyId)?.content.sections.find((section) =>
-          section.blocks.some((block) => block.kind === "topics"),
-        )
-      : undefined;
-    if (designSection) {
+    if (caseStudy.board) {
+      const topics = caseStudy.caseStudyId
+        ? (caseStudyFor(locale, caseStudy.caseStudyId)?.content.sections ?? []).flatMap((section) =>
+            section.blocks.flatMap((block) => (block.kind === "topics" ? block.topics : [])),
+          )
+        : [];
       addSlide(
-        `${project.id}-design`,
+        `${project.id}-board`,
         <PdfDesignBoard
-          section={designSection}
+          board={caseStudy.board}
+          topics={topics}
           accentClassName={accentTextClasses[disciplineAccent[project.discipline]]}
         />,
       );
@@ -213,9 +210,15 @@ export default async function PortfolioPage() {
     "more-work",
     <PdfMoreWork
       title={content.moreWorkTitle}
-      items={content.moreWorkIds.map((id) => {
-        const project = requireProject(projects, id);
-        return { project, image: coverImageOf(project), roleLabel: ui.roleLabels[project.role] };
+      items={content.moreWork.map(({ projectId, visual }) => {
+        const project = requireProject(projects, projectId);
+        return {
+          project,
+          image: visual
+            ? { ...portfolioVisuals[visual], frame: "none" }
+            : coverImageOf(project),
+          roleLabel: ui.roleLabels[project.role],
+        };
       })}
     />,
   );

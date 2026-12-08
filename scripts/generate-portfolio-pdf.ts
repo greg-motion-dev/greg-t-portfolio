@@ -49,14 +49,25 @@ const overflowScript = `(() => {
   const problems = [];
   slides.forEach((slide, index) => {
     const box = slide.getBoundingClientRect();
-    const texts = slide.querySelectorAll("p, h1, h2, h3, li, a, span");
-    for (const element of texts) {
+    const footer = slide.querySelector("footer");
+    const floor = footer ? footer.getBoundingClientRect().top : box.bottom;
+    const elements = slide.querySelectorAll("p, h1, h2, h3, li, a, span, figcaption, [data-frame]");
+    for (const element of elements) {
+      if (footer && footer.contains(element)) continue;
       const rect = element.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
-      const outside = rect.bottom > box.bottom + 1 || rect.right > box.right + 1;
-      const clipped = element.scrollHeight > element.clientHeight + 2 && getComputedStyle(element).overflow === "hidden";
+      const outside =
+        rect.bottom > floor + 1 ||
+        rect.right > box.right + 1 ||
+        rect.left < box.left - 1 ||
+        rect.top < box.top - 1;
+      const hidden = getComputedStyle(element).overflow === "hidden";
+      const clipped =
+        hidden &&
+        (element.scrollHeight > element.clientHeight + 2 || element.scrollWidth > element.clientWidth + 2);
       if (outside || clipped) {
-        problems.push("page " + (index + 1) + ": " + (element.textContent || "").trim().slice(0, 60));
+        const label = (element.textContent || "").trim() || element.querySelector("img")?.alt || "frame";
+        problems.push("page " + (index + 1) + ": " + label.slice(0, 60));
         break;
       }
     }
