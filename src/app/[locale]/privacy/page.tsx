@@ -18,7 +18,7 @@ export default async function PrivacyPage() {
   return (
     <>
       <NavBar />
-      <main className="flex-1 pt-nav">
+      <main id="main" className="flex-1 pt-nav">
         <section aria-labelledby="privacy-title" className="mx-auto max-w-3xl px-5 py-24 md:px-10">
           <SectionHeading id="privacy-title" title={ui.privacy.title} />
           <p className="mt-8 font-mono text-xs tracking-wider text-ink-muted uppercase">

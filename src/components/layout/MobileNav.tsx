@@ -7,12 +7,15 @@ import {
   profile,
   profileLinkLabels,
   type MobileNavLabels,
+  sectionIdFromLink,
+  trackedSectionIds,
   type NavContent,
 } from "@/constants";
 import CloseIcon from "@/components/icons/CloseIcon";
 import MenuIcon from "@/components/icons/MenuIcon";
 import SocialIcon from "@/components/icons/SocialIcon";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { localizeHref, type Locale } from "@/i18n/config";
 
@@ -35,6 +38,7 @@ export default function MobileNav({ locale, nav, labels }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 64rem)");
   const navItems = [...nav.links, nav.contact];
+  const activeId = useActiveSection(trackedSectionIds);
 
   useEffect(() => {
     if (isDesktop) {
@@ -102,20 +106,26 @@ export default function MobileNav({ locale, nav, labels }: MobileNavProps) {
 
           <nav aria-label={nav.ariaLabel} className="flex-1 overflow-y-auto">
             <ul className="mx-auto max-w-frame px-5 py-8 md:px-10">
-              {navItems.map(({ name, link }, index) => (
-                <li key={name} className="border-b border-white/10">
-                  <Link
-                    href={localizeHref(locale, link)}
-                    onClick={closeMenu}
-                    className="focus-ring group flex items-baseline gap-4 py-5"
-                  >
-                    <span className="font-mono text-sm text-ink-muted">{formatIndex(index)}</span>
-                    <span className="text-heading font-extrabold text-ink transition-colors group-hover:text-brand-yellow">
-                      {name}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+              {navItems.map(({ name, link }, index) => {
+                const active = sectionIdFromLink(link) === activeId;
+                return (
+                  <li key={name} className="border-b border-white/10">
+                    <Link
+                      href={localizeHref(locale, link)}
+                      onClick={closeMenu}
+                      aria-current={active ? "true" : undefined}
+                      className="focus-ring group flex items-baseline gap-4 py-5"
+                    >
+                      <span className="font-mono text-sm text-ink-muted">{formatIndex(index)}</span>
+                      <span
+                        className={`text-heading font-extrabold transition-colors group-hover:text-brand-yellow ${active ? "text-brand-yellow" : "text-ink"}`}
+                      >
+                        {name}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

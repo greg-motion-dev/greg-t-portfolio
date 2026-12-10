@@ -162,7 +162,7 @@ export default function ProjectGallery({
                     </a>
                   ) : null}
                   {current.kind === "page" ? (
-                    <span className="mt-1 block font-mono text-xs tracking-wider text-ink-muted/70 uppercase">
+                    <span className="mt-1 block font-mono text-xs tracking-wider text-ink-muted uppercase">
                       {labels.galleryScrollHint}
                     </span>
                   ) : null}

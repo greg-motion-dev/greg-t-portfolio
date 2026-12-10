@@ -1348,7 +1348,7 @@ export const projects = [
     era: "engineering",
     discipline: "motion",
     title: "Nova Book 3D Showcase",
-    context: "Learning project (tutorial-based)",
+    context: "Learning project",
     role: "built",
     year: "2026",
     summary:

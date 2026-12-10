@@ -38,3 +38,9 @@ export const mobileNavLabels = {
   closeMenu: "Close menu",
   menu: "Menu",
 } as const satisfies MobileNavLabels;
+
+export const sectionIdFromLink = (link: string): string => link.slice(link.indexOf("#") + 1);
+
+export const trackedSectionIds = [...navLinks.slice(1), navContact].map(({ link }) =>
+  sectionIdFromLink(link),
+);

@@ -371,7 +371,7 @@ export const projectsDe = {
     ],
   },
   "nova-book": {
-    context: "Lernprojekt (nach Tutorial)",
+    context: "Lernprojekt",
     summary:
       "Eine Produktseite für das Nova Book, einen fiktiven Laptop. Ein interaktives 3D-Modell lässt sich drehen, umfärben und in der Größe ändern, während GSAP Abschnitte pinnt und Videos mit dem Scrollen synchronisiert. Gebaut, um GSAP, Three.js und React Three Fiber zu erkunden.",
     links: [liveSite, github],

@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <NavBar />
-      <main>
+      <main id="main">
         <Hero />
         <ClientStrip />
         <ProjectLineup />
