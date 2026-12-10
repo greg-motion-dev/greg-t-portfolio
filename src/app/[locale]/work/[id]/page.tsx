@@ -51,7 +51,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
   return (
     <>
       <NavBar />
-      <main className="flex-1 pt-nav">
+      <main id="main" className="flex-1 pt-nav">
         <article>
           <CaseStudyHeader
             content={caseStudy.content}

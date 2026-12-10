@@ -46,6 +46,7 @@ export interface NavContent {
   readonly ariaLabel: string;
   readonly languageSwitchLabel: string;
   readonly profileLinkAriaTemplate: string;
+  readonly skipToContent: string;
 }
 
 export interface HeroContent {
@@ -110,6 +111,7 @@ export const uiContentEn = {
     ariaLabel: "Primary",
     languageSwitchLabel: "Language",
     profileLinkAriaTemplate: "{name} profile",
+    skipToContent: "Skip to content",
   },
   mobileNav: mobileNavLabels,
   footer: footerContent,

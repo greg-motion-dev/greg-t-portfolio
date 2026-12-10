@@ -36,6 +36,7 @@ export const uiContentDe = {
     ariaLabel: "Hauptnavigation",
     languageSwitchLabel: "Sprache",
     profileLinkAriaTemplate: "{name}-Profil",
+    skipToContent: "Zum Inhalt springen",
   },
   mobileNav: {
     openMenu: "Menü öffnen",

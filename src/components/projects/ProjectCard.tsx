@@ -108,7 +108,7 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
                 ))}
               </ul>
             ) : (
-              <p className="font-mono text-sm tracking-widest text-ink-muted/60 uppercase">
+              <p className="font-mono text-sm tracking-widest text-ink-muted uppercase">
                 {ui.lineup.linkPendingLabel}
               </p>
             )}
