@@ -9,7 +9,7 @@ export default function ClientCell({ client, decorative = false }: ClientCellPro
   const { logo } = client;
 
   return (
-    <li className="group/client flex h-24 w-48 shrink-0 items-center justify-center border-r border-white/10 px-6 md:h-28 md:w-56">
+    <li className="group/client relative flex h-24 w-48 shrink-0 items-center justify-center border-r border-white/10 px-6 md:h-28 md:w-56">
       {logo ? (
         <>
           <span

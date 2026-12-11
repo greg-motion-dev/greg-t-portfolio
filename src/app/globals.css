@@ -7,7 +7,6 @@
 @layer base {
   html,
   body {
-    width: 100dvw;
     overflow-x: hidden;
     background-color: var(--color-canvas);
     color: var(--color-ink);
@@ -16,7 +15,6 @@
   }
 
   section {
-    width: 100dvw;
     scroll-margin-top: var(--spacing-nav);
   }
 
