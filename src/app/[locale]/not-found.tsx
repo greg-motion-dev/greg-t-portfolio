@@ -21,7 +21,7 @@ export default async function NotFound() {
       <main id="main" className="flex flex-1 items-center pt-nav">
         <section
           aria-labelledby="not-found-title"
-          className="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center md:px-10"
+          className="mx-auto flex w-full max-w-3xl flex-col items-center px-5 py-24 text-center md:px-10"
         >
           <p className="font-mono text-sm text-brand-yellow md:text-base">{ui.notFound.code}</p>
           <h1
