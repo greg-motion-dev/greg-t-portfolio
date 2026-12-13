@@ -73,13 +73,14 @@ We need to merge my extensive background as a Senior UI/UX Strategist (10+ years
 - **Aesthetic:** Late-80s / early-90s future nostalgia (1987 birth-year homage: early Silicon Graphics / Memphis-inspired 3D primitives and luminous orbital paths) merged with `getartcraft.com`'s dark, precision-engineered product lineup aesthetic.
 - **Mode:** Strictly Dark Mode only (no light-mode toggle on the website). The downloadable PDF CV remains light-mode while sharing the same brand accents and typography.
 - **Palette Tokens (`@theme` in `globals.css`):**
-  - `--color-canvas: #070709` (deep obsidian canvas → `bg-canvas`)
-  - `--color-surface: #0e0e12` (card/row fill → `bg-surface` with `border-white/10` hairlines)
-  - `--color-ink: #f4f4f6` (primary text → `text-ink`)
-  - `--color-ink-muted: #9ca3af` (secondary/metadata text → `text-ink-muted`)
-  - `--color-brand-yellow: #f3b43f` (primary focus, portrait backdrop, highlight states → `text-brand-yellow`, `bg-brand-yellow`)
-  - `--color-brand-pink: #e0368f` (3D/motion accents, secondary highlights → `text-brand-pink`, `bg-brand-pink`)
-  - `--color-brand-teal: #00cab7` (UI/UX & architecture accents, orbital paths → `text-brand-teal`, `bg-brand-teal`)
+  - `--color-canvas: oklch(12.97% 0.005 285.67)` (`#070709`, deep obsidian canvas → `bg-canvas`)
+  - `--color-surface: oklch(16.57% 0.0083 285.46)` (`#0e0e12`, card/row fill → `bg-surface` with `border-white/10` hairlines)
+  - `--color-ink: oklch(96.77% 0.0027 286.35)` (`#f4f4f6`, primary text → `text-ink`)
+  - `--color-ink-muted: oklch(71.37% 0.0192 261.32)` (`#9ca3af`, secondary/metadata text → `text-ink-muted`)
+  - `--color-brand-yellow: oklch(80.9% 0.1467 78.91)` (`#f3b43f`, primary focus, portrait backdrop, highlight states → `text-brand-yellow`, `bg-brand-yellow`)
+  - `--color-brand-pink: oklch(61.81% 0.2176 353.76)` (`#e0368f`, 3D/motion accents, secondary highlights → `text-brand-pink`, `bg-brand-pink`)
+  - `--color-brand-teal: oklch(75.34% 0.1341 183.05)` (`#00cab7`, UI/UX & architecture accents, orbital paths → `text-brand-teal`, `bg-brand-teal`)
+  - Website colours are defined in `oklch` in `globals.css`. Client and project colours, `icon.svg`, the fluid animation and the 3D meshes stay hex; `useBrandColors` converts the brand tokens to hex for WebGL.
 - **Typography:** `Plus Jakarta Sans` for headings and body copy paired with `JetBrains Mono` for the hero greeting, section indices (`01`, `02`), and technical tags. Both are loaded via `next/font/google`, which self-hosts them at build time (no requests to Google at runtime).
 - **Shape System (shared by website and PDF CV):** Four primitives; shape and colour always travel together.
   - ● circle / sphere → **Greg (identity)**: the portrait frame. Not a discipline, no discipline colour.

@@ -33,13 +33,13 @@
 
 @theme {
   --container-wide: 120rem;
-  --color-canvas: #070709;
-  --color-surface: #0e0e12;
-  --color-ink: #f4f4f6;
-  --color-ink-muted: #9ca3af;
-  --color-brand-yellow: #f3b43f;
-  --color-brand-pink: #e0368f;
-  --color-brand-teal: #00cab7;
+  --color-canvas: oklch(12.97% 0.005 285.67);
+  --color-surface: oklch(16.57% 0.0083 285.46);
+  --color-ink: oklch(96.77% 0.0027 286.35);
+  --color-ink-muted: oklch(71.37% 0.0192 261.32);
+  --color-brand-yellow: oklch(80.9% 0.1467 78.91);
+  --color-brand-pink: oklch(61.81% 0.2176 353.76);
+  --color-brand-teal: oklch(75.34% 0.1341 183.05);
 
   --text-heading: 2.05rem;
   --text-heading--line-height: 1.1;
@@ -50,10 +50,10 @@
   --text-hero-lg: 2.5rem;
   --text-hero-lg--line-height: 1.25;
 
-  --color-paper: #ffffff;
-  --color-paper-ink: #111114;
-  --color-paper-muted: #5b5f68;
-  --color-paper-line: #e2e2e6;
+  --color-paper: oklch(100% 0 0);
+  --color-paper-ink: oklch(17.9% 0.0061 285.77);
+  --color-paper-muted: oklch(48.51% 0.0152 266.58);
+  --color-paper-line: oklch(91.39% 0.0054 286.29);
 
   --text-cv: 0.75rem;
   --text-cv--line-height: 1.45;
