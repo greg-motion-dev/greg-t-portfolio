@@ -9,7 +9,7 @@ import { previewImageSize, type UiContent } from "./ui";
 const [workCta, resumeCta] = heroCtas;
 
 const heroIntroDe =
-  "Design Engineer mit 13 Jahren Erfahrung in Digital Design, UI/UX und Web, darunter die Leitung von Design und Entwicklung für über 25 Klima- und Energie-Websites. Ich gestalte und baue Interfaces mit React, Next.js und TypeScript; Motion und 3D sind meine Stärken.";
+  "13 Jahre Erfahrung in Digital Design, UI/UX und Web, darunter die Leitung von Design und Entwicklung für über 25 Klima- und Energie-Websites. Ich gestalte und baue Interfaces mit React, Next.js und TypeScript; Motion und 3D sind meine Stärken.";
 
 const heroMetaDescriptionDe =
   "Design Engineer mit 13 Jahren Erfahrung in Digital Design, UI/UX und Web. Ich baue Interfaces mit React, Next.js und TypeScript, mit Motion und 3D als Stärken.";
@@ -91,6 +91,8 @@ export const uiContentDe = {
     alsoTitle: "Weiteres",
     freelanceLabel: "Freiberuflich",
     earlyWorkLabel: "Projection Mapping",
+    showMoreTemplate: "{count} weitere anzeigen",
+    showLessLabel: "Weniger anzeigen",
   },
   publicationKindLabels: {
     "master-thesis": "Masterarbeit",

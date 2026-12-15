@@ -1,5 +1,6 @@
 import { type TimelineEntry } from "@/constants";
 import { getUi } from "@/i18n/getUi";
+import TimelineHighlights from "@/components/experience/TimelineHighlights";
 import { timelineRailClasses } from "@/components/experience/timelineRail";
 import { formatDateRange, formatDuration } from "@/lib/formatDates";
 import { getLocale } from "@/i18n/getLocale";
@@ -56,19 +57,7 @@ export default async function TimelineItem({
           {entry.location}
         </p>
 
-        <ul className="mt-6 flex max-w-3xl flex-col gap-3 text-base text-ink-muted">
-          {entry.highlights.map((highlight) => (
-            <li key={highlight} className="relative pl-6">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 text-white/30"
-              >
-                –
-              </span>
-              {highlight}
-            </li>
-          ))}
-        </ul>
+        <TimelineHighlights highlights={entry.highlights} roleTitle={entry.title} />
       </article>
     </li>
   );

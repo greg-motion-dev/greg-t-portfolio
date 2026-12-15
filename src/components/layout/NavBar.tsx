@@ -4,6 +4,7 @@ import Link from "next/link";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
 import MobileNav from "@/components/layout/MobileNav";
 import NavSectionLinks from "@/components/layout/NavSectionLinks";
+import NavShell from "@/components/layout/NavShell";
 import { localizeHref } from "@/i18n/config";
 import { getLocale } from "@/i18n/getLocale";
 
@@ -20,7 +21,7 @@ export default async function NavBar() {
       >
         {ui.nav.skipToContent}
       </a>
-      <header className="glass fixed inset-x-0 top-0 z-50 border-b border-white/10">
+      <NavShell>
         <div className="mx-auto flex h-nav max-w-frame items-center justify-between gap-3 px-5 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
           <Link
             href={localizeHref(locale, "/#about")}
@@ -40,7 +41,7 @@ export default async function NavBar() {
             </div>
           </div>
         </div>
-      </header>
+      </NavShell>
     </>
   );
 }

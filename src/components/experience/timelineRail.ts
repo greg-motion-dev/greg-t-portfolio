@@ -2,5 +2,5 @@ export const timelineRailClasses = {
   item: "relative pl-10 md:grid md:grid-cols-[12rem_1fr] md:gap-x-16 md:pl-0",
   track: "absolute top-2 bottom-0 left-[5.5px] w-px bg-white/10 md:left-[calc(14rem-0.5px)]",
   node: "absolute top-1.5 left-0 size-3 rounded-full border border-white/30 bg-canvas md:left-[calc(14rem-6px)]",
-  date: "flex flex-col gap-1 font-mono text-xs tracking-wider text-ink-muted uppercase md:pt-1 md:text-right",
+  date: "flex flex-col gap-1 font-mono text-xs text-ink-muted md:pt-1 md:text-right",
 } as const;

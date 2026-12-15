@@ -13,7 +13,11 @@ export default function HairlineGrid({
 }: HairlineGridProps) {
   return (
     <div className={`border-y border-white/10 ${className}`}>
-      <ul className={`mx-auto grid max-w-wide gap-px bg-white/10 ${gridClassName}`}>{children}</ul>
+      <div className="mx-auto max-w-frame md:px-10">
+        <ul className={`grid gap-px border-white/10 bg-white/10 md:border-x ${gridClassName}`}>
+          {children}
+        </ul>
+      </div>
     </div>
   );
 }

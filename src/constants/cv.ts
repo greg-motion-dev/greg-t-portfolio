@@ -464,6 +464,8 @@ export interface ExperienceContent {
   readonly alsoTitle: string;
   readonly freelanceLabel: string;
   readonly earlyWorkLabel: string;
+  readonly showMoreTemplate: string;
+  readonly showLessLabel: string;
 }
 
 export const experienceContent = {
@@ -474,6 +476,8 @@ export const experienceContent = {
   alsoTitle: "Also",
   freelanceLabel: "Freelance",
   earlyWorkLabel: "Projection mapping",
+  showMoreTemplate: "Show {count} more",
+  showLessLabel: "Show less",
 } as const satisfies ExperienceContent;
 
 export const publicationKindLabels = {

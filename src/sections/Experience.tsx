@@ -14,7 +14,7 @@ import HairlineGrid from "@/components/ui/HairlineGrid";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 const columnTitleClasses = "font-mono text-xs tracking-widest text-ink uppercase";
-const columnClasses = "flex flex-col bg-canvas px-6 py-10 md:px-10";
+const columnClasses = "flex flex-col bg-canvas px-5 py-10 md:px-6";
 const columnBodyClasses = "mt-8 flex flex-1 flex-col *:flex-1";
 
 function isWork(item: TimelineItemData): item is TimelineEntry {
@@ -37,12 +37,12 @@ export default async function Experience() {
   const items = allItems.filter(isWork);
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="py-24 md:py-32">
+    <section id="experience" aria-labelledby="experience-title" className="py-16 md:py-20">
       <div className="mx-auto max-w-frame px-5 md:px-10">
         <SectionHeading id="experience-title" title={ui.experience.title} count={items.length} />
       </div>
 
-      <div className="mx-auto mt-16 max-w-frame px-5 md:mt-24 md:px-10">
+      <div className="mx-auto mt-12 max-w-frame px-5 md:mt-16 md:px-10">
         <TimelineScroll>
           <ol className="flex flex-col gap-16 md:gap-20">
             {items.map((item) => (
@@ -52,7 +52,7 @@ export default async function Experience() {
         </TimelineScroll>
       </div>
 
-      <HairlineGrid className="mt-24 md:mt-32" gridClassName="md:grid-cols-3">
+      <HairlineGrid className="mt-16 md:mt-24" gridClassName="md:grid-cols-3">
         <li className={columnClasses}>
           <h3 className={columnTitleClasses}>{ui.experience.educationTitle}</h3>
           <div className={columnBodyClasses}>
