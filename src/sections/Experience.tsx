@@ -12,7 +12,6 @@ import TimelineItem from "@/components/experience/TimelineItem";
 import TimelineScroll from "@/components/experience/TimelineScroll";
 import HairlineGrid from "@/components/ui/HairlineGrid";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { timelineAccentAt } from "@/components/experience/timelineRail";
 
 const columnTitleClasses = "font-mono text-xs tracking-widest text-ink uppercase";
 const columnClasses = "flex flex-col bg-canvas px-6 py-10 md:px-10";
@@ -46,12 +45,8 @@ export default async function Experience() {
       <div className="mx-auto mt-16 max-w-frame px-5 md:mt-24 md:px-10">
         <TimelineScroll>
           <ol className="flex flex-col gap-16 md:gap-20">
-            {items.map((item, index) => (
-              <TimelineItem
-                key={item.id}
-                entry={item}
-                accent={timelineAccentAt(index, items.length)}
-              />
+            {items.map((item) => (
+              <TimelineItem key={item.id} entry={item} />
             ))}
           </ol>
         </TimelineScroll>

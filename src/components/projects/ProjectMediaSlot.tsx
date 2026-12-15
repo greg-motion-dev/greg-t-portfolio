@@ -22,7 +22,7 @@ export interface ProjectMediaSlotProps {
 }
 
 const coverClasses =
-  "object-cover object-top brightness-[0.85] transition-[filter] duration-500 group-focus-within/card:brightness-100 group-hover/card:brightness-100 motion-reduce:transition-none";
+  "object-cover object-top brightness-[0.85] transition-[filter] duration-500 group-focus-within/card:brightness-100 group-hover/card:brightness-100 pointer-coarse:brightness-100 motion-reduce:transition-none";
 
 function coverSlides(items: readonly ProjectGalleryMedia[]): readonly CoverSlide[] {
   return items.flatMap((item, galleryIndex) => {

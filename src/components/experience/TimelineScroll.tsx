@@ -80,7 +80,7 @@ export default function TimelineScroll({ children }: TimelineScrollProps) {
       <div aria-hidden="true" className={timelineRailClasses.track}>
         <div
           data-timeline-progress
-          className="size-full bg-linear-to-b from-brand-yellow via-brand-teal to-brand-pink"
+          className="size-full bg-brand-yellow"
         />
       </div>
       {children}

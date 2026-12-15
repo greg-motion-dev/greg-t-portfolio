@@ -1,18 +1,15 @@
-import { type AccentColor, type TimelineEntry } from "@/constants";
+import { type TimelineEntry } from "@/constants";
 import { getUi } from "@/i18n/getUi";
-import { accentBgClasses } from "@/components/ui/accentClasses";
 import { timelineRailClasses } from "@/components/experience/timelineRail";
 import { formatDateRange, formatDuration } from "@/lib/formatDates";
 import { getLocale } from "@/i18n/getLocale";
 
 export interface TimelineItemProps {
   readonly entry: TimelineEntry;
-  readonly accent: AccentColor;
 }
 
 export default async function TimelineItem({
   entry,
-  accent,
 }: TimelineItemProps) {
   const ui = await getUi();
   const locale = await getLocale();
@@ -24,7 +21,7 @@ export default async function TimelineItem({
       <span aria-hidden="true" className={timelineRailClasses.node}>
         <span
           data-timeline-node
-          className={`absolute inset-0.5 rounded-full ${accentBgClasses[accent]}`}
+          className="absolute inset-0.5 rounded-full bg-brand-yellow"
         />
       </span>
 

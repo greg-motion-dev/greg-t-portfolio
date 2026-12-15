@@ -89,7 +89,7 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
                       className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink uppercase"
                     >
                       {ui.caseStudy.readLabel}
-                      <ProjectLinkArrow trigger="card" />
+                      <ProjectLinkArrow trigger="card" destination="internal" />
                     </Link>
                   </li>
                 )}
@@ -99,7 +99,7 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink uppercase"
+                      className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink-muted uppercase transition-colors hover:text-ink motion-reduce:transition-none"
                     >
                       {link.label}
                       <ProjectLinkArrow trigger="card" />
