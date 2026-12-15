@@ -14,7 +14,7 @@ export default async function Hero() {
     <section
       id="about"
       aria-labelledby="hero-title"
-      className="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10 md:pt-40"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10 md:pt-45"
     >
       <OrbitStateProvider>
         <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
@@ -29,7 +29,7 @@ export default async function Hero() {
 
           <h1
             id="hero-title"
-            className="pointer-events-auto mt-4 text-hero font-extrabold text-ink md:text-hero-lg hero-xl:mt-5 hero-xl:text-[3.25rem]"
+            className="pointer-events-auto mt-4 text-[1.75rem] leading-tight font-extrabold text-ink md:text-[2.875rem] md:leading-[1.15] hero-xl:mt-5 hero-xl:text-[3.25rem]"
           >
             <span className="sr-only">{profile.name}, </span>
             {titleLines.map((line) => (
@@ -39,11 +39,11 @@ export default async function Hero() {
             ))}
           </h1>
 
-          <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-ink-muted max-md:text-balance md:mt-8 md:text-base hero-xl:mt-10 hero-xl:max-w-[52.5rem] hero-xl:text-xl">
+          <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-ink-muted max-md:text-balance md:mt-6 md:text-base hero-xl:mt-10 hero-xl:max-w-[52.5rem] hero-xl:text-xl">
             {ui.hero.intro}
           </p>
 
-          <div className="pointer-events-auto mt-6 flex flex-col gap-4 sm:flex-row md:mt-10 hero-xl:mt-13">
+          <div className="pointer-events-auto mt-6 flex flex-col gap-4 sm:flex-row md:mt-8 hero-xl:mt-13">
             {ui.hero.ctas.map((cta) => (
               <HeroCtaButton key={cta.id} cta={cta} />
             ))}

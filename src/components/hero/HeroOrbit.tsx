@@ -38,6 +38,7 @@ export default function HeroOrbit() {
   return (
     <div
       ref={containerRef}
+      data-live-canvas
       aria-hidden="true"
       className={`absolute top-1/2 left-1/2 -z-10 size-[60.8rem] -translate-x-1/2 -translate-y-1/2 md:size-[91rem] hero-xl:size-[118.3rem] ${pointerClasses[interactive ? "interactive" : "passive"]}`}
     >

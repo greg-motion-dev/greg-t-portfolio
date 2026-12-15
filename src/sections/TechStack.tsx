@@ -8,7 +8,7 @@ export default async function TechStack() {
   const ui = await getUi();
   const skillGroups = await getSkillGroups();
   return (
-    <section id="techstack" aria-labelledby="techstack-title" className="pt-24 md:pt-32">
+    <section id="techstack" aria-labelledby="techstack-title" className="pt-16 md:pt-20">
       <div className="mx-auto max-w-frame px-5 md:px-10">
         <SectionHeading id="techstack-title" title={ui.techStack.title} />
       </div>

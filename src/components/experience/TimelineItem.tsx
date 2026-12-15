@@ -1,18 +1,16 @@
-import { type AccentColor, type TimelineEntry } from "@/constants";
+import { type TimelineEntry } from "@/constants";
 import { getUi } from "@/i18n/getUi";
-import { accentBgClasses } from "@/components/ui/accentClasses";
+import TimelineHighlights from "@/components/experience/TimelineHighlights";
 import { timelineRailClasses } from "@/components/experience/timelineRail";
 import { formatDateRange, formatDuration } from "@/lib/formatDates";
 import { getLocale } from "@/i18n/getLocale";
 
 export interface TimelineItemProps {
   readonly entry: TimelineEntry;
-  readonly accent: AccentColor;
 }
 
 export default async function TimelineItem({
   entry,
-  accent,
 }: TimelineItemProps) {
   const ui = await getUi();
   const locale = await getLocale();
@@ -24,7 +22,7 @@ export default async function TimelineItem({
       <span aria-hidden="true" className={timelineRailClasses.node}>
         <span
           data-timeline-node
-          className={`absolute inset-0.5 rounded-full ${accentBgClasses[accent]}`}
+          className="absolute inset-0.5 rounded-full bg-brand-yellow"
         />
       </span>
 
@@ -59,19 +57,7 @@ export default async function TimelineItem({
           {entry.location}
         </p>
 
-        <ul className="mt-6 flex max-w-3xl flex-col gap-3 text-base text-ink-muted">
-          {entry.highlights.map((highlight) => (
-            <li key={highlight} className="relative pl-6">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 text-white/30"
-              >
-                –
-              </span>
-              {highlight}
-            </li>
-          ))}
-        </ul>
+        <TimelineHighlights highlights={entry.highlights} roleTitle={entry.title} />
       </article>
     </li>
   );

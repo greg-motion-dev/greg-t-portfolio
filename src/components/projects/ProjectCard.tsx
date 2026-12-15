@@ -36,10 +36,8 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
         className={`absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none ${accentBgClasses[accent]}`}
       />
       <article aria-labelledby={titleId} className="flex w-full flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-5">
-          <span
-            className={`px-2.5 py-1 font-mono text-sm font-bold text-canvas tabular-nums before:content-[counter(work,decimal-leading-zero)] ${accentBgClasses[accent]}`}
-          />
+        <header className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-5 md:px-6">
+          <span className="font-mono text-sm font-bold text-ink tabular-nums before:content-[counter(work,decimal-leading-zero)]" />
           <DisciplinePill discipline={project.discipline} />
         </header>
 
@@ -53,8 +51,8 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
           />
         </div>
 
-        <div className="flex flex-1 flex-col px-6 pt-6 pb-8">
-          <p className="font-mono text-xs tracking-wider text-ink-muted uppercase">
+        <div className="flex flex-1 flex-col px-5 pt-6 pb-8 md:px-6">
+          <p className="font-mono text-xs text-ink-muted">
             {ui.eraLabels[project.era]} · {project.year}
             {project.context === undefined ? null : ` · ${project.context}`}
           </p>
@@ -68,7 +66,7 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
 
           <p className="mt-4 text-base text-ink-muted">{project.summary}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-2 font-mono text-xs tracking-wider uppercase">
+          <ul className="mt-6 flex flex-wrap gap-2 font-mono text-xs">
             <li className={`border border-current px-2.5 py-1 ${accentTextClasses[accent]}`}>
               {ui.roleLabels[project.role]}
             </li>
@@ -89,7 +87,7 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
                       className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink uppercase"
                     >
                       {ui.caseStudy.readLabel}
-                      <ProjectLinkArrow trigger="card" />
+                      <ProjectLinkArrow trigger="card" destination="internal" />
                     </Link>
                   </li>
                 )}
@@ -99,7 +97,7 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink uppercase"
+                      className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink-muted uppercase transition-colors hover:text-ink motion-reduce:transition-none"
                     >
                       {link.label}
                       <ProjectLinkArrow trigger="card" />

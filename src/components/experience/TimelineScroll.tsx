@@ -70,6 +70,14 @@ export default function TimelineScroll({ children }: TimelineScrollProps) {
             },
           });
         });
+
+        const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
+        const resizeObserver = new ResizeObserver(() => refresh.restart(true));
+        resizeObserver.observe(container);
+        return () => {
+          resizeObserver.disconnect();
+          refresh.kill();
+        };
       });
     },
     { scope: containerRef },
@@ -80,7 +88,7 @@ export default function TimelineScroll({ children }: TimelineScrollProps) {
       <div aria-hidden="true" className={timelineRailClasses.track}>
         <div
           data-timeline-progress
-          className="size-full bg-linear-to-b from-brand-yellow via-brand-teal to-brand-pink"
+          className="size-full bg-brand-yellow"
         />
       </div>
       {children}

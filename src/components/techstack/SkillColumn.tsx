@@ -11,7 +11,7 @@ export default function SkillColumn({ group }: SkillColumnProps) {
   const titleId = `skills-${group.id}`;
 
   return (
-    <li className="relative bg-canvas px-6 pt-10 pb-12 md:px-8">
+    <li className="relative bg-canvas px-5 pt-10 pb-12 md:px-6">
       <span
         aria-hidden="true"
         className={`absolute inset-x-0 top-0 h-0.5 ${discipline ? accentBgClasses[disciplineAccent[discipline]] : "bg-ink"}`}
@@ -65,7 +65,7 @@ export default function SkillColumn({ group }: SkillColumnProps) {
           {group.skills.map((skill) => (
             <li
               key={skill}
-              className="border border-white/10 px-2.5 py-1 font-mono text-xs tracking-wider text-ink-muted uppercase"
+              className="border border-white/10 px-2.5 py-1 font-mono text-xs text-ink-muted"
             >
               {skill}
             </li>

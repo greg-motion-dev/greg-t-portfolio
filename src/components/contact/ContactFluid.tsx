@@ -25,6 +25,7 @@ export default function ContactFluid() {
   return (
     <div
       ref={containerRef}
+      data-live-canvas
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_4rem,black_80%,transparent)]"
     >

@@ -1,9 +1,7 @@
-import { languageProficiencyAccent } from "@/constants";
 import { getLanguages } from "@/i18n/content";
-import { accentTextClasses } from "@/components/ui/accentClasses";
 
 const rowClasses =
-  "grid grid-cols-[1fr_auto_3rem] items-baseline gap-x-3 max-[384px]:grid-cols-[1fr_3rem] max-[384px]:gap-y-1 md:max-lg:grid-cols-[1fr_3rem] md:max-lg:gap-y-1";
+  "grid grid-cols-[1fr_auto_auto] items-baseline gap-x-3 max-[384px]:grid-cols-[1fr_auto] max-[384px]:gap-y-1 md:max-lg:grid-cols-[1fr_auto] md:max-lg:gap-y-1";
 
 const proficiencyClasses =
   "text-right text-sm text-ink-muted max-[384px]:col-start-1 max-[384px]:row-start-2 max-[384px]:text-left md:max-lg:col-start-1 md:max-lg:row-start-2 md:max-lg:text-left";
@@ -24,7 +22,7 @@ export default async function LanguageList() {
             <span className="text-ink">{language.name}</span>
             <span className={proficiencyClasses}>{language.proficiencyLabel}</span>
             <span
-              className={`${cefrClasses} ${accentTextClasses[languageProficiencyAccent[language.proficiency]]}`}
+              className={`${cefrClasses} ${language.cefr === "C2" ? "text-brand-yellow" : "text-ink"}`}
             >
               {language.cefr}
             </span>

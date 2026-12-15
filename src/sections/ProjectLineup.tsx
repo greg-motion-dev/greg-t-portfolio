@@ -47,7 +47,7 @@ export default async function ProjectLineup() {
   }));
 
   return (
-    <section id="work" aria-labelledby="work-title" className="py-24 md:py-32">
+    <section id="work" aria-labelledby="work-title" className="py-16 md:py-20">
       <WorkLineup
         headingId="work-title"
         title={ui.lineup.title}
@@ -56,7 +56,7 @@ export default async function ProjectLineup() {
         views={views}
       >
         <HairlineGrid
-          className="mt-7.5 md:mt-16"
+          className="mt-8 md:mt-16"
           gridClassName="[counter-reset:work] md:grid-cols-2 xl:grid-cols-3"
         >
           {featured.map((project) => (

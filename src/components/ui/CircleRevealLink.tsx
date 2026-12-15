@@ -15,7 +15,6 @@ const linkClasses = [
   easing,
   "hover:border-ink hover:text-ink",
   "focus-visible:border-ink focus-visible:text-ink",
-  "pointer-coarse:border-ink pointer-coarse:text-ink",
 ].join(" ");
 
 const circleClasses = [
@@ -25,13 +24,12 @@ const circleClasses = [
   easing,
   "group-hover:scale-100 group-hover:bg-brand-yellow",
   "group-focus-visible:scale-100 group-focus-visible:bg-brand-yellow",
-  "pointer-coarse:scale-100 pointer-coarse:bg-brand-yellow",
 ].join(" ");
 
 const labelClasses = [
   "relative transition-transform",
   easing,
-  "group-hover:-translate-x-2 group-focus-visible:-translate-x-2 pointer-coarse:-translate-x-2",
+  "group-hover:-translate-x-2 group-focus-visible:-translate-x-2",
 ].join(" ");
 
 const arrowClasses = "size-4 group-hover:motion-safe:animate-bounce";

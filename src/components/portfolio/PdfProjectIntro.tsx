@@ -4,7 +4,7 @@ import PdfLinks, { type PdfLink } from "@/components/portfolio/PdfLinks";
 import PdfProjectTitle from "@/components/portfolio/PdfProjectTitle";
 import PdfScreens from "@/components/portfolio/PdfScreens";
 import PdfText from "@/components/portfolio/PdfText";
-import { accentBgClasses, accentTextClasses } from "@/components/ui/accentClasses";
+import { accentTextClasses } from "@/components/ui/accentClasses";
 
 export interface PdfProjectIntroProps {
   readonly project: Project;
@@ -29,16 +29,14 @@ export default function PdfProjectIntro({
   return (
     <>
       <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-        <span
-          className={`px-2.5 py-1 font-mono text-[14px] font-bold text-canvas tabular-nums ${accentBgClasses[accent]}`}
-        >
+        <span className="font-mono text-[14px] font-bold text-ink tabular-nums">
           {String(index).padStart(2, "0")}
         </span>
         <DisciplinePill discipline={project.discipline} />
       </div>
       <div className="mt-5 flex min-h-0 flex-1 items-center justify-between">
         <div className="flex w-[296px] flex-col">
-          <p className="font-mono text-[12px] tracking-wider text-ink-muted uppercase">
+          <p className="font-mono text-[12px] text-ink-muted">
             {eraLabel} · {project.year}
           </p>
           <PdfProjectTitle title={project.title} className="mt-3 text-[34px]" />
@@ -46,7 +44,7 @@ export default function PdfProjectIntro({
             text={project.summary}
             className="mt-5 text-[15px] leading-[1.55] text-ink-muted"
           />
-          <ul className="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] tracking-wider uppercase">
+          <ul className="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px]">
             <li className={`border border-current px-2 py-0.5 ${accentTextClasses[accent]}`}>
               {roleLabel}
             </li>

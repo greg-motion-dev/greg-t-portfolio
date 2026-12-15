@@ -81,6 +81,18 @@
     }
   }
 
+  --animate-arrow-through: arrow-through 500ms cubic-bezier(0.65, 0, 0.35, 1);
+
+  @keyframes arrow-through {
+    49% {
+      translate: var(--arrow-x) var(--arrow-y);
+    }
+
+    50% {
+      translate: calc(var(--arrow-x) * -1) calc(var(--arrow-y) * -1);
+    }
+  }
+
   @keyframes marquee {
     to {
       transform: translateX(-50%);
@@ -97,8 +109,30 @@
   background-color: color-mix(in oklab, var(--color-canvas) 90%, transparent);
 
   @supports (backdrop-filter: blur(0)) {
-    background-color: color-mix(in oklab, var(--color-canvas) 55%, transparent);
+    background-color: color-mix(in oklab, var(--color-canvas) 78%, transparent);
     backdrop-filter: blur(var(--blur-lg)) saturate(140%);
+  }
+}
+
+@utility disclosure {
+  @media (prefers-reduced-motion: no-preference) {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      height: 0;
+      min-height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 600ms cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 600ms cubic-bezier(0.65, 0, 0.35, 1),
+        content-visibility 600ms allow-discrete;
+    }
+
+    &[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
   }
 }
 
@@ -138,6 +172,10 @@ html:has(dialog[open]) {
 [data-work-filter="design"] [data-work]:not([data-work~="design"]),
 [data-work-filter="motion"] [data-work]:not([data-work~="motion"]) {
   display: none;
+}
+
+::view-transition-group(site-nav) {
+  backdrop-filter: blur(var(--blur-lg)) saturate(140%);
 }
 
 ::view-transition-group(.work-card) {

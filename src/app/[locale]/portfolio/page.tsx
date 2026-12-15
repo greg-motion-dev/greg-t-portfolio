@@ -118,6 +118,7 @@ export default async function PortfolioPage() {
           {
             label: content.caseStudyLinkLabel,
             href: siteUrl(locale, `/work/${caseStudy.caseStudyId}`),
+            destination: "internal",
           },
         ]
       : [];
