@@ -31,7 +31,7 @@ export default function PdfMoreWork({ title, items }: PdfMoreWorkProps) {
               width={cardWidth}
             />
             <p
-              className={`mt-2.5 font-mono text-[11px] tracking-widest uppercase ${accentTextClasses[disciplineAccent[item.project.discipline]]}`}
+              className={`mt-2.5 font-mono text-[11px] ${accentTextClasses[disciplineAccent[item.project.discipline]]}`}
             >
               {[item.roleLabel, item.project.year, item.project.context].filter(Boolean).join(" · ")}
             </p>

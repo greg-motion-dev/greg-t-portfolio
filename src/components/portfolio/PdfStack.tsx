@@ -4,7 +4,7 @@ export interface PdfStackProps {
 
 export default function PdfStack({ stack }: PdfStackProps) {
   return (
-    <ul className="flex flex-wrap gap-1.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+    <ul className="flex flex-wrap gap-1.5 font-mono text-[11px] text-ink-muted">
       {stack.map((technology) => (
         <li key={technology} className="border border-white/10 px-2 py-0.5">
           {technology}

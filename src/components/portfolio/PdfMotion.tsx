@@ -46,7 +46,7 @@ export default function PdfMotion({ title, intro, items }: PdfMotionProps) {
               <PdfDevice visual={item.image} device="plain" width={imageWidth} />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-[11px] tracking-wider text-brand-pink uppercase">
+              <p className="font-mono text-[11px] text-brand-pink">
                 {item.meta}
               </p>
               <h3 className="mt-1 text-[16px] leading-snug font-bold text-balance text-ink">
