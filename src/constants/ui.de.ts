@@ -91,8 +91,6 @@ export const uiContentDe = {
     alsoTitle: "Weiteres",
     freelanceLabel: "Freiberuflich",
     earlyWorkLabel: "Projection Mapping",
-    showMoreTemplate: "{count} weitere anzeigen",
-    showLessLabel: "Weniger anzeigen",
   },
   publicationKindLabels: {
     "master-thesis": "Masterarbeit",
@@ -131,7 +129,8 @@ export const uiContentDe = {
   cvPage: {
     documentTitle: "Lebenslauf | Greg Telakis",
     profileSummary:
-      "Design Engineer mit 13 Jahren Erfahrung in Digital Design, UI/UX und Web. Ich gestalte und baue Interfaces mit React, Next.js und TypeScript; Motion und 3D sind meine Stärken.",
+      "Ich gestalte, code & will wissen, ob es wirkt. Produktaktivierungen in 45 Skyscanner-Artikeln um 81 % gesteigert & allein eine Website gebaut: Platz 1 bei Backlinks unter ECF-unterstützten Digitalprogrammen. Heute mit React, Next.js, TypeScript, Motion & 3D.",
+    trainingDetail: "Jun – Sep 2026, 720 Stunden",
     experienceTitle: "Berufserfahrung",
     skillsTitle: "Kenntnisse",
     backEndTitle: "Back-end (Grundkenntnisse)",

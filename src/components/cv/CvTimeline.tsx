@@ -5,7 +5,7 @@ import { formatDateRange } from "@/lib/formatDates";
 import { getLocale } from "@/i18n/getLocale";
 
 function isEntry(item: TimelineItem): item is TimelineEntry {
-  return item.kind === "work" || item.kind === "training";
+  return item.kind === "work";
 }
 
 function selectedHighlights(id: string, highlights: readonly string[]): readonly string[] {

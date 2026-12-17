@@ -1,4 +1,4 @@
-import { education, timeline, type TimelineMilestone } from "@/constants";
+import { education, timeline, type TimelineEntry, type TimelineMilestone } from "@/constants";
 import { getUi } from "@/i18n/getUi";
 import { abbreviate } from "@/lib/abbreviate";
 import { formatYearMonth, formatYearSpan } from "@/lib/formatDates";
@@ -12,11 +12,24 @@ const certifications = timeline.filter(
     item.kind === "certification",
 );
 
+const trainings = timeline.filter(
+  (item): item is Extract<(typeof timeline)[number], TimelineEntry & { kind: "training" }> =>
+    item.kind === "training",
+);
+
 export default async function CvEducation() {
   const ui = await getUi();
   const locale = await getLocale();
   return (
     <ul className="space-y-1.5 text-cv-sm">
+      {trainings.map((entry) => (
+        <li key={entry.id} className="break-inside-avoid">
+          <p className="font-bold text-paper-ink">{entry.title}</p>
+          <p className={metaClasses}>
+            {entry.organisation}, {ui.cvPage.trainingDetail}
+          </p>
+        </li>
+      ))}
       {education.map((entry) => (
         <li key={entry.id} className="break-inside-avoid">
           <p className="font-bold text-paper-ink">{abbreviate(entry.degree)}</p>

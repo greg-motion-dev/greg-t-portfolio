@@ -3,6 +3,7 @@ import type { AccentColor } from "./projects";
 export interface CvPageContent {
   readonly documentTitle: string;
   readonly profileSummary: string;
+  readonly trainingDetail: string;
   readonly experienceTitle: string;
   readonly skillsTitle: string;
   readonly backEndTitle: string;
@@ -23,7 +24,8 @@ export interface CvPageContent {
 export const cvPageContent = {
   documentTitle: "CV | Greg Telakis",
   profileSummary:
-    "Design Engineer with 13 years in digital design, UI/UX and the web. I design and build interfaces in React, Next.js and TypeScript, with motion and 3D as my strengths.",
+    "I design, code and care whether it worked. Raised product activation 81% across 45 Skyscanner articles and solo-built a site ranked No. 1 for backlinks among ECF-backed digital programmes. Now in React, Next.js and TypeScript, with motion and 3D.",
+  trainingDetail: "Jun – Sep 2026, 720 hours",
   experienceTitle: "Experience",
   skillsTitle: "Skills",
   backEndTitle: "Back-end (working knowledge)",
@@ -42,12 +44,10 @@ export const cvPageContent = {
 } as const satisfies CvPageContent;
 
 export const cvHighlightIndexes: Readonly<Record<string, readonly number[]>> = {
-  orryana: [0, 1, 2],
-  "spiced-academy": [0],
-  "meliore-foundation": [0, 1],
-  "european-climate-foundation": [0],
-  skyscanner: [0],
-  bigpoint: [0, 1, 2, 4],
+  "meliore-foundation": [0, 1, 2],
+  "european-climate-foundation": [0, 1, 2],
+  skyscanner: [0, 1, 2],
+  bigpoint: [0, 1],
 };
 
 export const cvAbbreviations = [

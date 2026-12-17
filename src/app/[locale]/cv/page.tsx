@@ -39,30 +39,32 @@ export default async function CvPage() {
   return (
     <main className="flex-1 bg-canvas py-10 print:bg-paper print:py-0">
       <article
-        className={`${cvSans.variable} ${cvMono.variable} mx-auto font-sans text-pretty flex h-[297mm] w-[210mm] max-w-full flex-col overflow-hidden bg-paper text-paper-ink shadow-2xl ring-1 ring-white/10 [print-color-adjust:exact] print:shadow-none print:ring-0`}
+        className={`${cvSans.variable} ${cvMono.variable} mx-auto font-sans text-pretty flex [font-variant-ligatures:none] h-[297mm] w-[210mm] max-w-full flex-col overflow-hidden bg-paper text-paper-ink shadow-2xl ring-1 ring-white/10 [print-color-adjust:exact] print:shadow-none print:ring-0`}
       >
         <CvHeader />
 
         <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_63mm] gap-[10mm] px-[14mm] py-[8mm]">
-          <CvSection
-            index={1}
-            title={ui.cvPage.experienceTitle}
-            accent={cvSectionAccents.experience}
-            fill
-          >
-            <CvTimeline />
-          </CvSection>
-
-          <div className="flex flex-col justify-between">
-            <CvSection index={2} title={ui.cvPage.skillsTitle} accent={cvSectionAccents.skills}>
-              <CvSkills />
+          <div className="flex flex-col gap-[6mm] *:first:flex-1">
+            <CvSection
+              index={1}
+              title={ui.cvPage.experienceTitle}
+              accent={cvSectionAccents.experience}
+              fill
+            >
+              <CvTimeline />
             </CvSection>
             <CvSection
-              index={3}
+              index={2}
               title={ui.cvPage.languagesTitle}
               accent={cvSectionAccents.languages}
             >
               <CvLanguages />
+            </CvSection>
+          </div>
+
+          <div className="flex flex-col justify-between">
+            <CvSection index={3} title={ui.cvPage.skillsTitle} accent={cvSectionAccents.skills}>
+              <CvSkills />
             </CvSection>
             <CvSection
               index={4}

@@ -179,7 +179,7 @@ export const projectsDe = {
   },
   "zero-carbon-analytics-rebrand": {
     summary:
-      "Vier Jahre nach dem Launch bekam Zero Carbon Analytics ein komplettes Redesign. Als Mitgestalter des Originals habe ich das Projekt geleitet, die Design- und Entwicklungsagenturen koordiniert und die technische Umsetzung unterstützt.",
+      "Vier Jahre nach dem Launch bekam Zero Carbon Analytics ein komplettes Redesign. Das Original hatte ich allein gestaltet und gebaut, dieses Projekt habe ich als Co-Creator geleitet. Als die erste Agentur vor der Umsetzung ausstieg, habe ich mit Le Silk eine neue gefunden und die Umsetzung bis zum Launch geleitet.",
     links: [liveSite],
     media: [
       {
@@ -198,7 +198,7 @@ export const projectsDe = {
   },
   gasoutlook: {
     summary:
-      "Ausführlicher Journalismus über die globalen Gasmärkte. Beim ursprünglichen Aufbau habe ich UI-Design und Entwicklung angeleitet später den Sprachumschalter und die Infografiken gestaltet und die funktionierenden Prototypen selbst gebaut. Die finalen Versionen entstanden extern unter meiner engen Betreuung.",
+      "Ausführlicher Journalismus über die globalen Gasmärkte. Die ersten zwei Versionen habe ich gestaltet und geleitet, beim Redesign dann Grafikdesign und Entwicklung. Auch den Sprachumschalter und die Infografiken habe ich gestaltet und die funktionierenden Prototypen selbst gebaut. Die finalen Versionen entstanden extern unter meiner engen Betreuung.",
     links: [liveSite],
     media: [
       { alt: "Gas-Outlook-Karte des Schiffsverkehrs im Blue Corridor des Golfs von Kalifornien" },
@@ -362,7 +362,7 @@ export const projectsDe = {
   },
   orryana: {
     summary:
-      "Orryana, ein Finanz-Creator mit über 30.000 Followern, zieht von WordPress auf eine Headless-React-Plattform um. Ich gestalte und entwickle sie, von Finanzratgebern bis zu Rechnern. Eine Live-Vorschau ist online. Der Soft Launch ist für Dezember 2026 geplant, der volle Launch für Q1 2027.",
+      "Orryana, Finanz-Creatorin mit über 30.000 Followern, zieht von WordPress auf eine Headless-React-Plattform um. Ich gestalte und entwickle sie, von Finanzratgebern bis zu Rechnern. Eine Live-Vorschau ist online. Der Soft Launch ist für Januar 2027 geplant, der volle Launch für Q1 2027.",
     links: [livePreview, github],
     media: [
       { alt: "Hero der Orryana-Startseite mit Porträt und Rechner-Shortcuts" },

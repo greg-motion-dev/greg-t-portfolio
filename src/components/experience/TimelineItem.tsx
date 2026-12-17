@@ -1,6 +1,7 @@
 import { type TimelineEntry } from "@/constants";
 import { getUi } from "@/i18n/getUi";
 import TimelineHighlights from "@/components/experience/TimelineHighlights";
+import TimelineText from "@/components/experience/TimelineText";
 import { timelineRailClasses } from "@/components/experience/timelineRail";
 import { formatDateRange, formatDuration } from "@/lib/formatDates";
 import { getLocale } from "@/i18n/getLocale";
@@ -53,11 +54,13 @@ export default async function TimelineItem({
         </div>
 
         <p className="mt-2 text-base text-ink-muted">
-          <span className="text-ink">{entry.organisation}</span> ·{" "}
+          <span className="text-ink">
+            <TimelineText text={entry.organisation} entry={entry} />
+          </span> ·{" "}
           {entry.location}
         </p>
 
-        <TimelineHighlights highlights={entry.highlights} roleTitle={entry.title} />
+        <TimelineHighlights entry={entry} />
       </article>
     </li>
   );

@@ -70,14 +70,6 @@ export default function TimelineScroll({ children }: TimelineScrollProps) {
             },
           });
         });
-
-        const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause();
-        const resizeObserver = new ResizeObserver(() => refresh.restart(true));
-        resizeObserver.observe(container);
-        return () => {
-          resizeObserver.disconnect();
-          refresh.kill();
-        };
       });
     },
     { scope: containerRef },
