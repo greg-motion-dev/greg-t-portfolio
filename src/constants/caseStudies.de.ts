@@ -253,7 +253,7 @@ const orryanaDe = {
     { label: "Kundin", value: "Orryana, Finanz-Creatorin mit über 30.000 Followern" },
     { label: "Rolle", value: "Marke, UI-Design und Frontend-Entwicklung" },
     { label: "Seit", value: "März 2026" },
-    { label: "Launch", value: "Soft Launch Dezember 2026, voller Launch Q1 2027" },
+    { label: "Launch", value: "Soft Launch Januar 2027, voller Launch Q1 2027" },
     {
       label: "Stack",
       value: "Next.js, React, TypeScript, Tailwind CSS v4, Motion, GSAP, Recharts",
@@ -267,7 +267,7 @@ const orryanaDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Orryana ist Finanz-Creatorin mit über 30.000 Followern. Ihre Website lief auf einem WordPress-Setup von der Stange: altmodisch, nicht individuell und langsam.",
+            "Orryana ist Finanz-Creatorin mit über 30.000 Followern, bekannt für ihre Videos über Aktien, Investieren und Finanzen. Mit orryana.com baut sie eine Marke für Finanzberatung auf. Ihre Website lief auf einem WordPress-Setup von der Stange: altmodisch, nicht individuell und langsam.",
             "Die neue Plattform ersetzt es durch ein eigenes Next.js-Frontend, gebaut um interaktive Tools: Rechner, einen Broker-Vergleich und Finanzratgeber.",
           ],
         },
@@ -498,7 +498,7 @@ const orryanaDe = {
         {
           kind: "stats",
           stats: [
-            { value: "12/2026", label: "Soft Launch" },
+            { value: "01/2027", label: "Soft Launch" },
             { value: "Q1 2027", label: "Voller Launch auf orryana.com" },
           ],
         },
@@ -520,7 +520,7 @@ const steelwatchGreysDe = [
 
 const zeroCarbonAnalyticsRebrandDe = {
   title: "Zero Carbon Analytics (2025 Rebrand)",
-  lead: "Vier Jahre nach dem Launch habe ich das Redesign der Forschungsplattform geleitet, die ich ursprünglich selbst gestaltet und gebaut hatte: die Website in Module zerlegt, eine Design- und eine Entwicklungsagentur koordiniert und die Umsetzung technisch begleitet.",
+  lead: "Vier Jahre nach dem Launch habe ich das Redesign der Forschungsplattform geleitet, die ich ursprünglich selbst gestaltet und gebaut hatte: die Website in Module zerlegt, eine neue Agentur gefunden, als die erste vor der Umsetzung ausstieg, und die Umsetzung bis zum Launch geleitet.",
   metaDescription:
     "Case Study: wie ich das Redesign von Zero Carbon Analytics geleitet habe, von der Modul-Analyse der alten Website über ein kleineres Modulset und einen 48-seitigen Styleguide bis zum neuen WordPress-Theme.",
   cover: {
@@ -529,8 +529,8 @@ const zeroCarbonAnalyticsRebrandDe = {
   },
   facts: [
     { label: "Kunde", value: "Zero Carbon Analytics, unabhängige Klima-Forschungsgruppe" },
-    { label: "Rolle", value: "Projektleitung, Mitgestalter der ursprünglichen Website" },
-    { label: "Team", value: "Eine Designagentur und eine Entwicklungsagentur" },
+    { label: "Rolle", value: "Projektleitung und Co-Creator, alleiniger Creator der ursprünglichen Website" },
+    { label: "Team", value: "Erste Agentur für Logo, Farben und UI, danach Le Silk für die Umsetzung" },
     { label: "Relaunch", value: "Ende 2025" },
     { label: "Stack", value: "WordPress, PHP, ACF, Gutenberg, JavaScript" },
   ],
@@ -555,7 +555,7 @@ const zeroCarbonAnalyticsRebrandDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Ich habe das Projekt geleitet: eine Designagentur und eine Entwicklungsagentur koordiniert, die Entwicklung gesteuert und bei der technischen Umsetzung mitgearbeitet. Weil ich das ursprüngliche Theme gebaut hatte, wusste ich, wo seine Komplexität steckte.",
+            "Ich habe das Projekt geleitet. Die erste Agentur hat Logo, Farben und UI neu gestaltet und sollte die Website auch bauen, stieg aber im Dezember 2024 vor der Umsetzung aus. Über mein Netzwerk habe ich Le Silk dazugeholt. Die Agentur hat die Umsetzung unter meiner Leitung übernommen, und ich habe bei der Technik mitgearbeitet. Weil ich das ursprüngliche Theme gebaut hatte, wusste ich, wo seine Komplexität steckte.",
           ],
         },
       ],
@@ -568,7 +568,7 @@ const zeroCarbonAnalyticsRebrandDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Gemeinsam mit den Agenturen und dem ZCA-Team haben wir die Live-Website Seite für Seite erfasst und jede Seite in Module zerlegt. Jedes Modul bekam eine Markierung, wie aufwendig es ist, gemessen an Designdetails, QA, Backend und Entwicklung. Die Website nutzte über 14 verschiedene Module, 6 davon aufwendig.",
+            "Gemeinsam mit der ersten Agentur und dem ZCA-Team haben wir die Live-Website Seite für Seite erfasst und jede Seite in Module zerlegt. Jedes Modul bekam eine Markierung, wie aufwendig es ist, gemessen an Designdetails, QA, Backend und Entwicklung. Die Website nutzte über 14 verschiedene Module, 6 davon aufwendig.",
           ],
         },
         {
@@ -644,7 +644,7 @@ const zeroCarbonAnalyticsRebrandDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Die Designagentur hat die Marke in einen 48-seitigen digitalen Styleguide übersetzt. Weil die Module vorher feststanden, konnte der Guide jedes Element als etwas Baubares beschreiben: Farben mit Kontrastregeln, eine Typo-Skala in DM Sans für Desktop und Mobil, Layout-Raster und UI-Elemente von Buttons und Tags bis zu Karten und Akkordeons.",
+            "Die erste Agentur hat die Marke in einen 48-seitigen digitalen Styleguide übersetzt. Weil die Module vorher feststanden, konnte der Guide jedes Element als etwas Baubares beschreiben: Farben mit Kontrastregeln, eine Typo-Skala in DM Sans für Desktop und Mobil, Layout-Raster und UI-Elemente von Buttons und Tags bis zu Karten und Akkordeons.",
           ],
         },
         { kind: "subheading", text: "Farbe mit Kontrastregeln" },
@@ -706,7 +706,7 @@ const zeroCarbonAnalyticsRebrandDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Die Entwicklungsagentur hat ein neues, individuelles WordPress-Theme gebaut. Die Redaktion setzt Seiten im Block-Editor aus den vereinbarten Modulen zusammen, mit Custom Fields (ACF) für strukturierte Inhalte. Die Modulliste wurde so zur Oberfläche der Redaktion.",
+            "Le Silk hat ein neues, individuelles WordPress-Theme gebaut. Die Redaktion setzt Seiten im Block-Editor aus den vereinbarten Modulen zusammen, mit Custom Fields (ACF) für strukturierte Inhalte. Die Modulliste wurde so zur Oberfläche der Redaktion.",
             "Meine Aufgabe war, Design und Entwicklung im Takt zu halten: die Entwicklung steuern und bei der technischen Umsetzung helfen, wo Inhalte aus dem alten Theme übernommen werden mussten.",
           ],
         },
@@ -954,7 +954,7 @@ const gasoutlookDe = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Beim ursprünglichen Build der Website hatte ich UI-Design und Entwicklung betreut. Beim Umschalter habe ich das UI in Adobe XD gestaltet und danach den Prototyp selbst gebaut, eine funktionierende Beta-Version. Dazu habe ich die technische Spezifikation geschrieben. Die finale Version entstand extern unter meiner engen Betreuung.",
+            "Die ersten zwei Versionen der Website hatte ich gestaltet und geleitet, beim Redesign dann Grafikdesign und Entwicklung. Beim Umschalter habe ich das UI in Adobe XD gestaltet und danach den Prototyp selbst gebaut, eine funktionierende Beta-Version. Dazu habe ich die technische Spezifikation geschrieben. Die finale Version entstand extern unter meiner engen Betreuung.",
           ],
         },
       ],

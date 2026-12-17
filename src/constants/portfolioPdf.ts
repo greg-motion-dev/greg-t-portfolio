@@ -124,7 +124,7 @@ export const portfolioPdfContent = {
         "Motion that supports reading, not decoration.",
         "AI-assisted workflow: I build with Claude Code under a written rulebook covering plan-before-code, strict TypeScript, a definition of done and git writes reserved for me.",
       ],
-      result: "A live preview is online. Soft launch in December 2026, full launch in Q1 2027.",
+      result: "A live preview is online. Soft launch in January 2027, full launch in Q1 2027.",
       intro: {
         width: 690,
         height: 590,
@@ -198,7 +198,7 @@ export const portfolioPdfContent = {
         "A searchable archive of 170+ reports, filtered by category, tag and date.",
         "Layout concepts for an emissions calculator and a company tracker. Both were built after I left, so the final tools differ from my handover.",
       ],
-      result: "170+ successful publications.",
+      result: "170+ reports in a searchable archive.",
       intro: {
         width: 690,
         height: 590,

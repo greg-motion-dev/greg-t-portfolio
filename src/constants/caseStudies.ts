@@ -564,7 +564,7 @@ const orryana = {
     { label: "Client", value: "Orryana, personal-finance creator with 30k+ followers" },
     { label: "Role", value: "Brand, UI design and front-end development" },
     { label: "Since", value: "March 2026" },
-    { label: "Launch", value: "Soft launch December 2026, full launch Q1 2027" },
+    { label: "Launch", value: "Soft launch January 2027, full launch Q1 2027" },
     {
       label: "Stack",
       value: "Next.js, React, TypeScript, Tailwind CSS v4, Motion, GSAP, Recharts",
@@ -578,7 +578,7 @@ const orryana = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Orryana is a personal-finance creator with more than 30,000 followers. Her website ran on an off-the-shelf WordPress setup: old-school, not custom and slow.",
+            "Orryana is a personal-finance creator with more than 30,000 followers, known for her videos about stocks, investing and finance. With orryana.com, she is building a finance consulting brand. Her website ran on an off-the-shelf WordPress setup: old-school, not custom and slow.",
             "The new platform replaces it with a custom Next.js front end built around interactive tools: calculators, a broker comparison and finance guides.",
           ],
         },
@@ -809,7 +809,7 @@ const orryana = {
         {
           kind: "stats",
           stats: [
-            { value: "Dec 2026", label: "Soft launch" },
+            { value: "Jan 2027", label: "Soft launch" },
             { value: "Q1 2027", label: "Full launch on orryana.com" },
           ],
         },
@@ -824,7 +824,7 @@ const orryana = {
 
 const zeroCarbonAnalyticsRebrand = {
   title: "Zero Carbon Analytics (2025 Rebrand)",
-  lead: "Four years after launch, I led the redesign of the research platform I had first designed and built: scoping it as a set of modules, coordinating a design agency and a development agency, and supporting the build.",
+  lead: "Four years after launch, I led the redesign of the research platform I had first designed and built: scoping it as a set of modules, finding a new agency when the first one left before the build, and leading the build through to launch.",
   metaDescription:
     "Case study: how I led the Zero Carbon Analytics redesign, from mapping every module on the live site to a smaller module set, a 48-page style guide and the relaunched WordPress theme.",
   cover: {
@@ -833,8 +833,8 @@ const zeroCarbonAnalyticsRebrand = {
   },
   facts: [
     { label: "Client", value: "Zero Carbon Analytics, independent climate researchers" },
-    { label: "Role", value: "Project lead, co-creator of the original site" },
-    { label: "Team", value: "A design agency and a development agency" },
+    { label: "Role", value: "Project lead and co-creator, sole creator of the original site" },
+    { label: "Team", value: "A first agency for logo, colours and UI, then Le Silk for the build" },
     { label: "Relaunch", value: "End of 2025" },
     { label: "Stack", value: "WordPress, PHP, ACF, Gutenberg, JavaScript" },
   ],
@@ -859,7 +859,7 @@ const zeroCarbonAnalyticsRebrand = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "I led the project. I coordinated a design agency and a development agency, managed the developers and helped with the technical implementation. Having built the original theme, I knew where its complexity sat.",
+            "I led the project. The first agency designed the new logo, colours and UI and was also meant to build the site, but left in December 2024, before the build started. Through my network I brought in a new agency, Le Silk. They took over the build under my lead, and I helped with the technical implementation. Having built the original theme, I knew where its complexity sat.",
           ],
         },
       ],
@@ -872,7 +872,7 @@ const zeroCarbonAnalyticsRebrand = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "Together with the agencies and the ZCA team, we mapped the live site page by page and broke each page into modules. Every module got a tag for how complex it is, counting design detail, QA, back-end work and development. The live site used 14+ different modules, and 6 of them were complex.",
+            "Together with the first agency and the ZCA team, we mapped the live site page by page and broke each page into modules. Every module got a tag for how complex it is, counting design detail, QA, back-end work and development. The live site used 14+ different modules, and 6 of them were complex.",
           ],
         },
         {
@@ -948,7 +948,7 @@ const zeroCarbonAnalyticsRebrand = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "The design agency turned the brand into a 48-page digital style guide. Because the modules were settled first, the guide could describe each part as something to build: colours with contrast rules, a DM Sans type scale for desktop and mobile, layout grids, and UI elements from buttons and tags to cards and accordions.",
+            "The first agency turned the brand into a 48-page digital style guide. Because the modules were settled first, the guide could describe each part as something to build: colours with contrast rules, a DM Sans type scale for desktop and mobile, layout grids, and UI elements from buttons and tags to cards and accordions.",
           ],
         },
         { kind: "subheading", text: "Colour with contrast rules" },
@@ -1010,7 +1010,7 @@ const zeroCarbonAnalyticsRebrand = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "The development agency built a new custom WordPress theme. Editors assemble pages from the agreed modules in the block editor, with custom fields (ACF) for structured content, so the module list became the editing interface.",
+            "Le Silk built a new custom WordPress theme. Editors assemble pages from the agreed modules in the block editor, with custom fields (ACF) for structured content, so the module list became the editing interface.",
             "My part was keeping design and build in step: managing the developers, and helping with the technical implementation where the old theme’s content had to carry over.",
           ],
         },
@@ -1265,7 +1265,7 @@ const gasoutlook = {
         {
           kind: "paragraphs",
           paragraphs: [
-            "I had supervised the UI designer and the developer on the site’s original build. For the switcher, I designed the UI in Adobe XD and then built the prototype myself, a working beta version. I wrote the technical spec, and an external developer built the final version under my close supervision.",
+            "I had designed and led the first two versions of the site, then led a graphic designer and a developer on its redesign. For the switcher, I designed the UI in Adobe XD and then built the prototype myself, a working beta version. I wrote the technical spec, and an external developer built the final version under my close supervision.",
           ],
         },
       ],

@@ -363,7 +363,7 @@ export const projects = [
     role: "designed-and-built",
     year: "2026",
     summary:
-      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online. The soft launch is planned for December 2026, the full launch for Q1 2027.",
+      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online. The soft launch is planned for January 2027, the full launch for Q1 2027.",
     stack: ["Next.js", "TypeScript", "GSAP", "Motion", "Tailwind CSS"],
     tags: [],
     links: [
@@ -695,7 +695,7 @@ export const projects = [
     role: "led",
     year: "2025",
     summary:
-      "Four years after launch, Zero Carbon Analytics got a full redesign. As co-creator of the original, I led the project, coordinating the design and development agencies and supporting the technical implementation.",
+      "Four years after launch, Zero Carbon Analytics got a full redesign. I had created the original alone and led this project as co-creator. When the first agency left before the build, I brought in a new one, Le Silk, and led the build through to launch.",
     stack: ["WordPress", "PHP", "ACF", "Gutenberg", "JavaScript"],
     tags: [],
     links: [
@@ -763,7 +763,7 @@ export const projects = [
     role: "led",
     year: "2025",
     summary:
-      "Long-form journalism on global gas markets. I supervised the UI designer and developer on the original build, then designed its language switcher and infographics and built the working prototypes myself. An external developer built the final versions under my close supervision.",
+      "Long-form journalism on global gas markets. I designed and led the first two versions, then led a graphic designer and a developer on the redesign. I also designed its language switcher and infographics and built the working prototypes myself. An external developer built the final versions under my close supervision.",
     stack: ["WordPress", "PHP", "Custom theme", "JavaScript"],
     tags: [],
     links: [
