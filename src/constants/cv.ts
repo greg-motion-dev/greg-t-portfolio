@@ -1,3 +1,4 @@
+import type { CaseStudyId } from "./caseStudies";
 import type { AccentColor, ProjectDiscipline } from "./projects";
 
 type CalendarMonth =
@@ -43,6 +44,11 @@ export interface Profile {
   readonly links: readonly ProfileLink[];
 }
 
+export interface TimelineCaseStudy {
+  readonly label: string;
+  readonly id: CaseStudyId;
+}
+
 export interface TimelineEntry {
   readonly id: string;
   readonly kind: TimelineEntryKind;
@@ -52,6 +58,8 @@ export interface TimelineEntry {
   readonly start: YearMonth;
   readonly end: YearMonth | "present";
   readonly highlights: readonly string[];
+  readonly keyResults?: readonly string[];
+  readonly caseStudies?: readonly TimelineCaseStudy[];
 }
 
 export interface TimelineMilestoneLink {
@@ -163,16 +171,16 @@ export const timeline = [
     id: "orryana",
     kind: "work",
     title: "Design Engineer (Freelance)",
-    organisation: "orryana.com",
+    organisation: "Orryana (orryana.com)",
     location: "Berlin (DE) · Remote",
     start: "2026-03",
     end: "present",
     highlights: [
-      "Designing and building a headless React platform for Orryana, a finance creator with 30k+ followers, moving the brand off WordPress.",
-      "Next.js, TypeScript and Tailwind CSS with Motion and GSAP, plus Recharts for interactive calculators; the calculation logic sits in its own module, separate from the UI.",
-      "Building with Claude Code under a written agent rulebook: plan before code, strict TypeScript, and a definition of done covering tsc, lint, build, responsive layout and reduced motion.",
-      "Live preview online; soft launch December 2026, full launch Q1 2027. Sanity CMS is planned.",
+      "Moving a finance brand with 30k+ followers off WordPress by designing and building its headless platform in Next.js and TypeScript.",
+      "Turned financial formulas into interactive Recharts calculators, with calculation logic kept separate from the UI.",
+      "Hold AI-written code to 5 checks before it counts as done: tsc, lint, build, responsive layout and reduced motion.",
     ],
+    caseStudies: [{ label: "Orryana", id: "orryana" }],
   },
   {
     id: "sanity-certified-content-operator",
@@ -194,12 +202,16 @@ export const timeline = [
     start: "2023-06",
     end: "2025-12",
     highlights: [
-      "Led design and web development of 25+ climate and energy sites from 2020 to 2025, for audiences in 8+ countries from Japan and Korea to South Africa and Colombia.",
-      "Designed and built around 10 of them end to end myself, from brand and UI to a custom WordPress theme and launch.",
-      "Led Gas Outlook, a journalism outlet on global gas markets, from its original build to launch, then designed its language switcher and interactive elements.",
-      "Led cross-functional workflows between visual designers and engineering teams, establishing design system guidelines and component handoff protocols.",
-      "Taught HTML, CSS and basic JavaScript for 2 years to graphic designers at the European Climate Foundation, the Meliore Foundation and partner organisations, so they could work more effectively with in-house and external developers.",
+      "Designed the search, filters and data tables for a hydrogen tracker now covering 192 projects.",
+      "Led the Zero Carbon Analytics rebrand to launch after an agency dropped out, cutting 19 planned modules to 16.",
+      "Led 25+ climate and energy sites for audiences in 8+ countries (2020–2025, across both foundations), designing and building about 10 end to end myself.",
+      "Designed and prototyped Gas Outlook’s language switcher, with support for right-to-left scripts, and its interactive elements.",
       "Wrote 20+ technical handoff specs for external developers and agencies, covering typography in rem, multilingual and RTL/Cyrillic/CJK font fallbacks, component states and gaps between prototype and live site.",
+    ],
+    keyResults: ["192 projects", "25+ climate and energy sites"],
+    caseStudies: [
+      { label: "Zero Carbon Analytics", id: "zero-carbon-analytics-rebrand" },
+      { label: "Gas Outlook", id: "gasoutlook" },
     ],
   },
   {
@@ -211,10 +223,17 @@ export const timeline = [
     start: "2020-01",
     end: "2023-06",
     highlights: [
-      "Designed SteelWatch from concept to launch in 2023 and led its external developer: a three-language platform (English, Japanese, Korean) with a searchable archive of 170+ reports.",
-      "Designed the layout concepts for SteelWatch’s emissions calculator and corporate transformation tracker, which were built after my handover.",
-      "Created the Zero Carbon Analytics brand and UI from scratch and built its custom WordPress theme, launching a research hub for climate science.",
-      "Directed digital identity, web layouts and interactive motion assets with Adobe Creative Suite (Photoshop, Illustrator, After Effects) and web technologies.",
+      "Designed and built the original Zero Carbon Analytics site alone. It ranked No. 1 for backlinks and shares among ECF-backed digital programmes.",
+      "Enabled researchers to release 200+ publications without writing code, through topic-based templates and structured editing (2021–2025).",
+      "Launched SteelWatch in 3 languages by designing the brand and UI, writing the technical spec and leading its external developer.",
+      "Led Gas Outlook, a journalism outlet on global gas markets, from its original build to launch.",
+      "Taught HTML, CSS and basic JavaScript for 2 years to graphic designers at the European Climate Foundation, the Meliore Foundation and partner organisations, so they could work more effectively with in-house and external developers.",
+    ],
+    keyResults: ["No. 1 for backlinks and shares"],
+    caseStudies: [
+      { label: "Zero Carbon Analytics", id: "zero-carbon-analytics" },
+      { label: "SteelWatch", id: "steelwatch" },
+      { label: "Gas Outlook", id: "gasoutlook" },
     ],
   },
   {
@@ -226,27 +245,27 @@ export const timeline = [
     start: "2016-07",
     end: "2020-01",
     highlights: [
-      "Managed the WordPress blogs for Germany, Austria, Switzerland, Greece and Cyprus; my components gave the German-speaking blog the second-highest user activations of 30+ markets, after the UK.",
-      "Oversaw visual direction and content strategy across articles, videos, and images, creating part of the visual assets personally.",
+      "Raised product activation 81% across 45 articles on near-flat traffic by redesigning them with interactive buttons, tables and highlight boxes.",
+      "Ranked the German-language blog 2nd of 30+ markets for user activations.",
+      "Managed the development of travel blog pages for 5 countries and led 10+ freelancers.",
       "Applied SQL-driven data analysis to uncover traveler trends, translating insights into targeted visual communication and UI component tests.",
-      "Managed an international team of 10+ freelancers across global market expansion initiatives.",
     ],
+    keyResults: ["81%"],
   },
   {
     id: "bigpoint",
     kind: "work",
-    title: "Associate Community Manager / Digital Media Creative",
+    title: "Digital Media Creative",
     organisation: "Bigpoint GmbH",
     location: "Berlin (DE)",
     start: "2013-04",
     end: "2016-07",
     highlights: [
-      "Created video teasers and media assets for marketing campaigns; my teasers drew the highest view counts of Bigpoint's 2015 campaigns.",
+      "Prototyped in-game interfaces and produced the most-viewed teasers of the company’s 2015 campaigns.",
+      "Coordinated 150 volunteers across 22 language teams.",
       "Produced 3D-based social ads for Facebook, Twitch and other channels, new for the company at the time: rendered the game's existing monster and item models, adjusted them to each scene and animated the results in After Effects.",
-      "Designed UX/UI prototypes for in-game interfaces.",
-      "Created guidelines, walkthroughs, infographics, and podcasts for the player community.",
-      "Coordinated a team of 150 external volunteers across 22 language teams.",
     ],
+    keyResults: ["most-viewed teasers"],
   },
   {
     id: "spiced-academy",
@@ -464,8 +483,6 @@ export interface ExperienceContent {
   readonly alsoTitle: string;
   readonly freelanceLabel: string;
   readonly earlyWorkLabel: string;
-  readonly showMoreTemplate: string;
-  readonly showLessLabel: string;
 }
 
 export const experienceContent = {
@@ -476,8 +493,6 @@ export const experienceContent = {
   alsoTitle: "Also",
   freelanceLabel: "Freelance",
   earlyWorkLabel: "Projection mapping",
-  showMoreTemplate: "Show {count} more",
-  showLessLabel: "Show less",
 } as const satisfies ExperienceContent;
 
 export const publicationKindLabels = {

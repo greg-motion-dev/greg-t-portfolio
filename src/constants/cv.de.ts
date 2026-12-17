@@ -3,7 +3,12 @@ import type { LanguageProficiency, SkillName, languages, timeline } from "./cv";
 type TimelineData = (typeof timeline)[number];
 
 type TimelineTextOf<Item> = Item extends { readonly highlights: infer Highlights }
-  ? { readonly highlights: { readonly [Index in keyof Highlights]: string } }
+  ? {
+      readonly highlights: { readonly [Index in keyof Highlights]: string };
+      readonly organisation?: string;
+    } & (Item extends { readonly keyResults: infer Results }
+      ? { readonly keyResults: { readonly [Index in keyof Results]: string } }
+      : object)
   : { readonly subtitle: string };
 
 export type TimelineTranslation = {
@@ -25,46 +30,48 @@ export const timelineDe = {
   },
   orryana: {
     highlights: [
-      "Gestaltung & Entwicklung einer Headless-React-Plattform für Orryana (Finanz-Creator, 30.000+ Follower) als Nachfolger der WordPress-Website.",
-      "Next.js, TypeScript & Tailwind CSS mit Motion & GSAP, dazu Recharts für interaktive Rechner; die Rechenlogik liegt in einem eigenen Modul, getrennt vom UI.",
-      "Entwickelt mit Claude Code nach einem schriftlichen Regelwerk: erst planen, dann coden, striktes TypeScript & eine Definition of Done mit tsc, Lint, Build, Responsive Layout & Reduced Motion.",
-      "Live-Vorschau online; Soft Launch im Dezember 2026, voller Launch in Q1 2027. Sanity als CMS ist geplant.",
+      "Gestalte & baue die Headless-Plattform einer Finanzmarke mit über 30.000 Followern in Next.js & TypeScript, als Ersatz für WordPress.",
+      "Finanzformeln in interaktive Recharts-Rechner übersetzt, mit der Rechenlogik getrennt vom UI.",
+      "KI-geschriebener Code gilt erst nach 5 Prüfungen als fertig: tsc, Lint, Build, Responsive Layout & Reduced Motion.",
     ],
+    organisation: "Orryana (orryana.de)",
   },
   "meliore-foundation": {
     highlights: [
-      "Design & Webentwicklung von über 25 Klima- & Energie-Websites von 2020 bis 2025 geleitet, für Zielgruppen in über 8 Ländern, von Japan & Korea bis Südafrika & Kolumbien.",
-      "Rund 10 davon selbst komplett gestaltet & gebaut, von Marke & UI über ein individuelles WordPress-Theme bis zum Launch.",
-      "Gas Outlook, ein journalistisches Portal zu globalen Gasmärkten, vom ersten Build bis zum Launch geleitet, danach Sprachumschalter & interaktive Elemente gestaltet.",
-      "Abläufe zwischen visuellem Design & Entwicklung geleitet & Richtlinien für das Design System sowie die Übergabe von Komponenten etabliert.",
-      "Zwei Jahre lang Grafikdesign-Teams der European Climate Foundation, der Meliore Foundation & von Partnerorganisationen in HTML, CSS & JavaScript-Grundlagen geschult, für eine bessere Zusammenarbeit mit Entwicklungsteams.",
+      "Suche, Filter & Datentabellen für einen Wasserstoff-Tracker gestaltet, der heute 192 Projekte umfasst.",
+      "Den Rebrand von Zero Carbon Analytics nach dem Ausstieg einer Agentur bis zum Launch geleitet & 19 geplante Module auf 16 reduziert.",
+      "Über 25 Klima- & Energie-Websites für Zielgruppen in über 8 Ländern geleitet (2020–2025, beide Stiftungen), rund 10 komplett selbst gestaltet & gebaut.",
+      "Sprachumschalter mit Unterstützung für Rechts-nach-links-Schriften & interaktive Elemente für Gas Outlook gestaltet & als Prototyp gebaut.",
       "Über 20 technische Übergabe-Specs für externe Entwicklungsteams & Agenturen geschrieben: Typografie in rem, Font-Fallbacks für RTL, Kyrillisch & CJK, Komponentenzustände & Abweichungen zwischen Prototyp & Live-Site.",
     ],
+    keyResults: ["192 Projekte", "Über 25 Klima- & Energie-Websites"],
   },
   "european-climate-foundation": {
     highlights: [
-      "SteelWatch 2023 vom Konzept bis zum Launch gestaltet & den externen Entwickler geführt: eine dreisprachige Plattform (Englisch, Japanisch, Koreanisch) mit einem durchsuchbaren Archiv von über 170 Berichten.",
-      "Layoutkonzepte für den Emissionsrechner & den Tracker zur Transformation von Unternehmen bei SteelWatch gestaltet, die nach meiner Übergabe gebaut wurden.",
-      "Marke & UI von Zero Carbon Analytics von Grund auf gestaltet & das individuelle WordPress-Theme gebaut, als Plattform für Klimaforschung.",
-      "Digitale Identität, Web-Layouts & interaktive Motion-Assets verantwortet, mit Adobe Creative Suite (Photoshop, Illustrator, After Effects) & Webtechnologien.",
+      "Die ursprüngliche Website von Zero Carbon Analytics allein gestaltet & gebaut. Platz 1 bei Backlinks & Shares unter ECF-unterstützten Digitalprogrammen.",
+      "Dem Forschungsteam über 200 Publikationen ohne Code ermöglicht, mit themenbasierten Templates & strukturierter Bearbeitung (2021–2025).",
+      "SteelWatch in 3 Sprachen gelauncht: Marke & UI gestaltet, die technische Spezifikation geschrieben & den externen Entwickler geführt.",
+      "Gas Outlook, ein journalistisches Portal zu globalen Gasmärkten, vom ersten Build bis zum Launch geleitet.",
+      "Zwei Jahre lang Grafikdesign-Teams der European Climate Foundation, der Meliore Foundation & von Partnerorganisationen in HTML, CSS & JavaScript-Grundlagen geschult, für eine bessere Zusammenarbeit mit Entwicklungsteams.",
     ],
+    keyResults: ["Platz 1 bei Backlinks & Shares"],
   },
   skyscanner: {
     highlights: [
-      "WordPress-Blogs für Deutschland, Österreich, die Schweiz, Griechenland & Zypern betreut; dank meiner Komponenten erreichte der deutschsprachige Blog die zweithöchsten Nutzeraktivierungen von über 30 Märkten, nach Großbritannien.",
-      "Visuelle Ausrichtung & Content-Strategie für Artikel, Videos & Bilder verantwortet & einen Teil der visuellen Assets selbst erstellt.",
+      "Produktaktivierungen in 45 Artikeln bei nahezu gleichem Traffic um 81 % gesteigert, durch ein Redesign mit interaktiven Buttons, Tabellen & Highlight-Boxen.",
+      "Deutschsprachigen Blog bei Nutzeraktivierungen auf Platz 2 von 30+ Märkten gebracht.",
+      "Die Entwicklung von Reiseblog-Seiten für 5 Länder verantwortet & über 10 Freelancer geführt.",
       "Reisetrends mit SQL-gestützter Datenanalyse aufgedeckt & die Erkenntnisse in gezielte visuelle Kommunikation & Tests von UI-Komponenten übertragen.",
-      "Ein internationales Team aus über 10 Freelancern bei der Expansion in neue Märkte geführt.",
     ],
+    keyResults: ["81 %"],
   },
   bigpoint: {
     highlights: [
-      "Video-Teaser & Medieninhalte für Kampagnen erstellt; meine Teaser erzielten die höchsten Aufrufzahlen aller Bigpoint-Kampagnen 2015.",
+      "Prototypen für In-Game-Oberflächen gestaltet & die meistgesehenen Teaser der Bigpoint-Kampagnen 2015 produziert.",
+      "150 Freiwillige in 22 Sprachteams koordiniert.",
       "3D-basierte Social Ads für Facebook, Twitch & weitere Kanäle produziert, damals neu im Unternehmen: vorhandene Monster- & Item-Modelle des Spiels gerendert, an jede Szene angepasst & in After Effects animiert.",
-      "UX/UI-Prototypen für In-Game-Oberflächen gestaltet.",
-      "Leitfäden, Walkthroughs, Infografiken & Podcasts für die Spieler-Community erstellt.",
-      "Ein Team aus 150 externen Freiwilligen in 22 Sprachteams koordiniert.",
     ],
+    keyResults: ["meistgesehenen Teaser"],
   },
 } as const satisfies TimelineTranslation;
 

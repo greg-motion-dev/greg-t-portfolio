@@ -34,10 +34,10 @@ export interface CvAtsContent {
 
 export const cvAtsHighlightIndexes: Readonly<Record<string, readonly number[]>> = {
   orryana: [0, 1, 2],
-  "meliore-foundation": [0, 1, 4, 5],
-  "european-climate-foundation": [0],
+  "meliore-foundation": [0, 1, 4],
+  "european-climate-foundation": [0, 4],
   skyscanner: [0],
-  bigpoint: [1],
+  bigpoint: [2],
 };
 
 const atsHeadline = "Design Engineer | Frontend Developer (React, Next.js, TypeScript)";
