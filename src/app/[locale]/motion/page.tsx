@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   motionPortfolioContent,
-  profile,
   type MotionCategory,
   type MotionCategoryId,
 } from "@/constants";
-import { localizeHref } from "@/i18n/config";
 import { getLocale } from "@/i18n/getLocale";
 import { getUi } from "@/i18n/getUi";
 import LanguageList from "@/components/experience/LanguageList";
@@ -14,6 +12,7 @@ import HeroOrbit from "@/components/hero/HeroOrbit";
 import OrbitHint from "@/components/hero/OrbitHint";
 import OrbitStateProvider from "@/components/hero/OrbitStateProvider";
 import Footer from "@/components/layout/Footer";
+import NavBar from "@/components/layout/NavBar";
 import MotionHeroLoop from "@/components/motion/MotionHeroLoop";
 import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
 import MotionProjectSection from "@/components/motion/MotionProjectSection";
@@ -22,6 +21,8 @@ import { accentTextClasses } from "@/components/ui/accentClasses";
 import CircleRevealLink from "@/components/ui/CircleRevealLink";
 import ShapeMarker from "@/components/ui/ShapeMarker";
 import Contact from "@/sections/Contact";
+
+const motionTrackedSectionIds = ["work", "formats", "method", "contact"];
 
 const labelClasses = "font-mono text-xs tracking-widest text-ink-muted uppercase";
 const sectionTitleClasses =
@@ -55,27 +56,23 @@ export default async function MotionPage() {
   const content = motionPortfolioContent;
   const ui = await getUi();
   const facts = [
-    { title: content.formatsTitle, items: content.formats },
-    { title: content.toolsTitle, items: content.tools },
+    { id: "formats", title: content.formatsTitle, items: content.formats },
+    { id: "tools", title: content.toolsTitle, items: content.tools },
   ];
 
   return (
     <>
-      <header id="top" className="border-b border-white/10">
-        <div className="mx-auto flex max-w-frame items-center px-5 py-5 md:px-10">
-          <a
-            href={localizeHref("en", "/")}
-            className="focus-ring font-mono text-sm tracking-widest text-ink uppercase"
-          >
-            {profile.name}
-          </a>
-        </div>
-      </header>
+      <NavBar
+        items={content.nav}
+        trackedIds={motionTrackedSectionIds}
+        homeHref="/"
+        languageSwitch={false}
+      />
 
       <main id="main" className="flex-1">
         <section
           aria-labelledby="motion-title"
-          className="relative flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden px-5 py-16 md:px-10"
+          className="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10"
         >
           <OrbitStateProvider>
             <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
@@ -113,7 +110,7 @@ export default async function MotionPage() {
           </OrbitStateProvider>
         </section>
 
-        <div id="work">
+        <div id="work" className="scroll-mt-nav">
           {content.projects.map((project, index) => (
             <MotionProjectSection key={project.id} project={project} index={index + 1} content={content} />
           ))}
@@ -146,7 +143,32 @@ export default async function MotionPage() {
           </div>
         </section>
 
-        <section aria-labelledby="principles-title" className="border-t border-white/10 py-16 md:py-24">
+        <section id="formats" aria-label={`${content.formatsTitle}, ${content.toolsTitle}`} className="border-t border-white/10 py-16 md:py-24">
+          <div className="mx-auto max-w-frame px-5 md:px-10">
+            <dl className="grid grid-cols-2 gap-10 md:grid-cols-3">
+              {facts.map((fact) => (
+                <div key={fact.id} id={fact.id === "formats" ? undefined : fact.id} className="scroll-mt-nav">
+                  <dt className={labelClasses}>{fact.title}</dt>
+                  <dd className="mt-4">
+                    <ul className="flex flex-col gap-2 text-ink">
+                      {fact.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+              <div className="col-span-2 md:col-span-1">
+                <dt className={labelClasses}>{content.languagesTitle}</dt>
+                <dd className="mt-4">
+                  <LanguageList />
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="method" aria-labelledby="principles-title" className="border-t border-white/10 py-16 md:py-24">
           <div className="mx-auto max-w-frame px-5 md:px-10">
             <h2 id="principles-title" className={sectionTitleClasses}>
               {content.principlesTitle}
@@ -160,26 +182,6 @@ export default async function MotionPage() {
                 </li>
               ))}
             </ol>
-            <dl className="mt-16 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-3">
-              {facts.map((fact) => (
-                <div key={fact.title}>
-                  <dt className={labelClasses}>{fact.title}</dt>
-                  <dd className="mt-4">
-                    <ul className="flex flex-col gap-2 text-ink">
-                      {fact.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              ))}
-              <div>
-                <dt className={labelClasses}>{content.languagesTitle}</dt>
-                <dd className="mt-4">
-                  <LanguageList />
-                </dd>
-              </div>
-            </dl>
           </div>
         </section>
 
