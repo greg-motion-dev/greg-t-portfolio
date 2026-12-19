@@ -1,0 +1,121 @@
+import type { MotionPortfolioContent, MotionProject } from "@/constants";
+import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
+import MotionMediaTile from "@/components/motion/MotionMediaTile";
+import PdfLinks from "@/components/portfolio/PdfLinks";
+import { accentTextClasses } from "@/components/ui/accentClasses";
+import ShapeMarker from "@/components/ui/ShapeMarker";
+
+export interface MotionProjectSectionProps {
+  readonly project: MotionProject;
+  readonly index: number;
+  readonly content: MotionPortfolioContent;
+}
+
+const labelClasses = "font-mono text-xs tracking-widest text-ink-muted uppercase";
+
+interface MediaLayoutProps {
+  readonly project: MotionProject;
+  readonly soundLabel: string;
+}
+
+function MediaLayout({ project, soundLabel }: MediaLayoutProps) {
+  const [lead, ...rest] = project.media;
+  if (project.layout === "grid" || lead === undefined) {
+    return (
+      <div className="mt-12">
+        <MotionMediaGrid media={project.media} columns={project.columns} soundLabel={soundLabel} />
+      </div>
+    );
+  }
+  if (project.layout === "lead") {
+    return (
+      <div className="mt-12 flex flex-col gap-6">
+        <MotionMediaTile media={lead} soundLabel={soundLabel} />
+        <MotionMediaGrid media={rest} columns={project.columns} soundLabel={soundLabel} />
+      </div>
+    );
+  }
+  return (
+    <div className="mt-12 grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <MotionMediaTile media={lead} soundLabel={soundLabel} />
+      <MotionMediaGrid media={rest} columns={project.columns} soundLabel={soundLabel} />
+    </div>
+  );
+}
+
+export default function MotionProjectSection({ project, index, content }: MotionProjectSectionProps) {
+  const titleId = `${project.id}-title`;
+  const { story } = project;
+  const category = content.categories.find((item) => item.id === project.category);
+  const accent = category ? accentTextClasses[category.accent] : "text-ink";
+  return (
+    <section aria-labelledby={titleId} className="border-t border-white/10 py-16 md:py-24">
+      <div className="mx-auto max-w-frame px-5 md:px-10">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div>
+            <p className="flex items-baseline gap-4 font-mono text-sm tracking-widest uppercase">
+              <span className={accent}>{String(index).padStart(2, "0")}</span>
+              <span className="text-ink-muted">
+                {project.client} · {project.year}
+              </span>
+            </p>
+            <h2
+              id={titleId}
+              className="mt-6 text-hero font-black tracking-tight [word-spacing:0.15em] text-balance text-ink uppercase md:text-hero-lg"
+            >
+              {project.title}
+            </h2>
+            <p className="mt-6 flex items-center gap-3 font-mono text-xs tracking-widest text-ink uppercase">
+              {category ? (
+                <ShapeMarker shape={category.shape} className={`size-2.5 ${accent}`} />
+              ) : null}
+              {project.role}
+            </p>
+            <p className={`mt-3 ${labelClasses}`}>{project.channels}</p>
+          </div>
+
+          <div className="flex flex-col gap-8">
+            <p className="text-lg leading-relaxed text-pretty text-ink">{project.summary}</p>
+            {project.result ? (
+              <div>
+                <p className={labelClasses}>{content.storyLabels.result}</p>
+                <p className="mt-3 leading-relaxed text-pretty text-ink-muted">{project.result}</p>
+              </div>
+            ) : null}
+            {story ? (
+              <dl className="grid gap-8 sm:grid-cols-2">
+                {(
+                  [
+                    ["01", content.storyLabels.problem, [story.problem]],
+                    ["02", content.storyLabels.role, [story.role]],
+                    ["03", content.storyLabels.decisions, story.decisions],
+                    ["04", content.storyLabels.result, [story.result]],
+                  ] as const
+                ).map(([number, label, paragraphs]) => (
+                  <div key={number}>
+                    <dt className={labelClasses}>
+                      <span className={accent}>{number}</span> {label}
+                    </dt>
+                    {paragraphs.map((paragraph) => (
+                      <dd key={paragraph} className="mt-3 leading-relaxed text-pretty text-ink-muted">
+                        {paragraph}
+                      </dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            <p className={labelClasses}>
+              {content.toolsLabel}: <span className="text-ink">{project.tools.join(" · ")}</span>
+            </p>
+            {project.links.length > 0 ? (
+              <PdfLinks links={project.links.map((link) => ({ ...link, destination: "external" }))} />
+            ) : null}
+          </div>
+        </div>
+
+        <MediaLayout project={project} soundLabel={content.soundLabel} />
+      </div>
+    </section>
+  );
+}
