@@ -1,6 +1,7 @@
 import type { MotionPortfolioContent, MotionProject } from "@/constants";
 import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
 import MotionMediaTile from "@/components/motion/MotionMediaTile";
+import MotionVideoSequence from "@/components/motion/MotionVideoSequence";
 import PdfLinks from "@/components/portfolio/PdfLinks";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import ShapeMarker from "@/components/ui/ShapeMarker";
@@ -56,7 +57,7 @@ export default function MotionProjectSection({ project, index, content }: Motion
             <p className="flex items-baseline gap-4 font-mono text-sm tracking-widest uppercase">
               <span className={accent}>{String(index).padStart(2, "0")}</span>
               <span className="text-ink-muted">
-                {project.client} · {project.year}
+                {project.client} · <span className="whitespace-nowrap">{project.year}</span>
               </span>
             </p>
             <h2
@@ -114,7 +115,9 @@ export default function MotionProjectSection({ project, index, content }: Motion
           </div>
         </div>
 
-        <MediaLayout project={project} soundLabel={content.soundLabel} />
+        <MotionVideoSequence>
+          <MediaLayout project={project} soundLabel={content.soundLabel} />
+        </MotionVideoSequence>
       </div>
     </section>
   );

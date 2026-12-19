@@ -14,8 +14,10 @@ import HeroOrbit from "@/components/hero/HeroOrbit";
 import OrbitHint from "@/components/hero/OrbitHint";
 import OrbitStateProvider from "@/components/hero/OrbitStateProvider";
 import Footer from "@/components/layout/Footer";
+import MotionHeroLoop from "@/components/motion/MotionHeroLoop";
 import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
 import MotionProjectSection from "@/components/motion/MotionProjectSection";
+import MotionVideoSequence from "@/components/motion/MotionVideoSequence";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import CircleRevealLink from "@/components/ui/CircleRevealLink";
 import ShapeMarker from "@/components/ui/ShapeMarker";
@@ -79,7 +81,9 @@ export default async function MotionPage() {
             <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
               <div className="relative">
                 <HeroOrbit />
-                <div className="relative -z-20 size-33 shrink-0 rounded-full bg-surface md:size-49.5 hero-xl:size-[16.0875rem]" />
+                <div className="relative -z-20 size-33 shrink-0 rounded-full bg-surface md:size-49.5 hero-xl:size-[16.0875rem]">
+                  {content.heroLoop ? <MotionHeroLoop /> : null}
+                </div>
               </div>
               <p className="pointer-events-auto mt-12 font-mono text-sm tracking-widest text-brand-pink uppercase md:mt-20">
                 {content.label}
@@ -122,16 +126,20 @@ export default async function MotionPage() {
             </h2>
             <div className="mt-12 flex flex-col gap-16">
               {content.smallPieces.map((piece) => (
-                <div key={piece.id} className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-                  <div>
-                    <h3 className="flex items-center gap-3 text-xl font-bold text-ink">
-                      <PieceMarker categoryId={piece.category} categories={content.categories} />
-                      {piece.title}
-                    </h3>
-                    <p className={`mt-2 ${labelClasses}`}>{piece.meta}</p>
-                    <p className="mt-4 leading-relaxed text-pretty text-ink-muted">{piece.text}</p>
+                <div key={piece.id} className="flex flex-col gap-8">
+                  <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+                    <div>
+                      <h3 className="flex items-center gap-3 text-xl font-bold text-ink">
+                        <PieceMarker categoryId={piece.category} categories={content.categories} />
+                        {piece.title}
+                      </h3>
+                      <p className={`mt-2 ${labelClasses}`}>{piece.meta}</p>
+                    </div>
+                    <p className="leading-relaxed text-pretty text-ink-muted">{piece.text}</p>
                   </div>
-                  <MotionMediaGrid media={piece.media} columns={piece.columns} soundLabel={content.soundLabel} />
+                  <MotionVideoSequence>
+                    <MotionMediaGrid media={piece.media} columns={piece.columns} soundLabel={content.soundLabel} />
+                  </MotionVideoSequence>
                 </div>
               ))}
             </div>

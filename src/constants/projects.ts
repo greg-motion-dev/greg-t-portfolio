@@ -133,6 +133,7 @@ export interface LineupContent {
   readonly linkPendingLabel: string;
   readonly githubCtaLabel: string;
   readonly githubAlsoLabel: string;
+  readonly motionLinkLabel: string;
   readonly galleryImagesLabel: string;
   readonly galleryOpenLabel: string;
   readonly galleryCloseLabel: string;
@@ -150,6 +151,7 @@ export const lineupContent = {
   linkPendingLabel: "Link soon",
   githubCtaLabel: "More on GitHub",
   githubAlsoLabel: "Also on GitHub",
+  motionLinkLabel: "Motion & campaign work",
   galleryImagesLabel: "images",
   galleryOpenLabel: "Open gallery",
   galleryCloseLabel: "Close gallery",
@@ -485,6 +487,67 @@ export const projects = [
         width: 1600,
         height: 896,
         frame: "none",
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: "zukunft-sichern",
+    era: "professional",
+    discipline: "motion",
+    title: "Zukunft Sichern",
+    role: "designed-and-animated",
+    year: "2020",
+    context: "European Climate Foundation · Die Zeit",
+    summary:
+      "Brand, reusable After Effects ad template and landing page for German Facebook ads in 9:16, aimed at conservative audiences across four two-week flights from August to December 2020. It worked like a component system: one fixed template produced every test variant. The results are confidential and were not shared with me.",
+    stack: ["After Effects", "Illustrator", "Photoshop"],
+    tags: ["motion", "branding"],
+    links: [
+      {
+        kind: "film",
+        label: "Watch the ads",
+        href: "/motion#zukunft-sichern-title",
+      },
+    ],
+    media: [
+      {
+        kind: "video",
+        src: "/videos/projects/zukunft-sichern/loop.mp4",
+        poster: "/images/projects/zukunft-sichern/poster.jpg",
+        alt: "Three 9:16 ads side by side asking how machine builders profit from climate protection, with a hiker on a misty mountain",
+      },
+      {
+        kind: "image",
+        src: "/images/projects/zukunft-sichern/still-01.jpg",
+        alt: "Ad for ZEIT ONLINE’s Zeit für Europa: how machine builders profit from climate protection, with a hiker on a misty mountain",
+        width: 720,
+        height: 1280,
+        frame: "phone",
+      },
+      {
+        kind: "image",
+        src: "/images/projects/zukunft-sichern/still-02.jpg",
+        alt: "The same ad with the ZEIT ONLINE logo moved into the centre",
+        width: 720,
+        height: 1280,
+        frame: "phone",
+      },
+      {
+        kind: "image",
+        src: "/images/projects/zukunft-sichern/still-03.jpg",
+        alt: "Five-second cut with the Zeit für Europa badge",
+        width: 720,
+        height: 1280,
+        frame: "phone",
+      },
+      {
+        kind: "image",
+        src: "/images/projects/zukunft-sichern/still-04.jpg",
+        alt: "Five-second cut with a smaller ZEIT ONLINE logo",
+        width: 720,
+        height: 1280,
+        frame: "phone",
       },
     ],
     featured: true,

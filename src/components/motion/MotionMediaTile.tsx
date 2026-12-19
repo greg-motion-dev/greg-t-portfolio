@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { MotionMedia, MotionVideoVariant } from "@/constants";
-import SoundIcon from "@/components/icons/SoundIcon";
+import MotionSoundButton from "./MotionSoundButton";
 
 export interface MotionMediaTileProps {
   readonly media: MotionMedia;
@@ -11,14 +11,20 @@ interface VideoFrameProps {
   readonly variant: MotionVideoVariant;
   readonly alt: string;
   readonly soundLabel: string | undefined;
+  readonly seconds: number;
+  readonly fullscreenOnMobileOnly: boolean;
   readonly className?: string;
 }
 
 const mediaRoot = "/media/motion";
 
-function VideoFrame({ variant, alt, soundLabel, className }: VideoFrameProps) {
+const fullscreenOnMobileClasses =
+  "sm:[&::-webkit-media-controls-fullscreen-button]:hidden";
+
+function VideoFrame({ variant, alt, soundLabel, seconds, fullscreenOnMobileOnly, className }: VideoFrameProps) {
   return (
     <div
+      data-video-frame
       className={`relative overflow-hidden border border-white/10 bg-surface ${className ?? ""}`}
       style={{ aspectRatio: `${variant.width} / ${variant.height}` }}
     >
@@ -28,15 +34,11 @@ function VideoFrame({ variant, alt, soundLabel, className }: VideoFrameProps) {
         preload="none"
         controls
         playsInline
+        data-seconds={seconds}
         aria-label={alt}
-        className="size-full object-cover"
+        className={`size-full object-cover ${fullscreenOnMobileOnly ? fullscreenOnMobileClasses : ""}`}
       />
-      {soundLabel === undefined ? null : (
-        <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-2 bg-canvas/80 px-2.5 py-1.5 font-mono text-[11px] tracking-widest text-ink uppercase">
-          <SoundIcon className="size-3.5 text-brand-pink" />
-          {soundLabel}
-        </span>
-      )}
+      {soundLabel === undefined ? null : <MotionSoundButton label={soundLabel} />}
     </div>
   );
 }
@@ -50,6 +52,8 @@ export default function MotionMediaTile({ media, soundLabel }: MotionMediaTilePr
             variant={media}
             alt={media.alt}
             soundLabel={media.withSound ? soundLabel : undefined}
+            seconds={media.seconds}
+            fullscreenOnMobileOnly={media.fullscreenOnMobileOnly ?? false}
             className={media.mobile ? "max-sm:hidden" : undefined}
           />
           {media.mobile ? (
@@ -57,6 +61,8 @@ export default function MotionMediaTile({ media, soundLabel }: MotionMediaTilePr
               variant={media.mobile}
               alt={media.alt}
               soundLabel={media.withSound ? soundLabel : undefined}
+              seconds={media.seconds}
+              fullscreenOnMobileOnly={media.fullscreenOnMobileOnly ?? false}
               className="sm:hidden"
             />
           ) : null}

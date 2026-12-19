@@ -16,6 +16,7 @@ interface MotionStill {
   readonly id: string;
   readonly source: string;
   readonly at?: number;
+  readonly portraitCrop?: boolean;
 }
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -41,8 +42,8 @@ const clips = [
   { id: "drakensang-bone-dragon", source: "08_Drakensang_Online/videoplayback (4).mp4", poster: 9 },
   { id: "lancet-countdown", source: "04_GSCC_Lancet_Countdown_2020_CHECK_ROLE/Lancet_Countdown_Main_1x1_subs_EN.mp4", poster: 32, edge: 720 },
   { id: "nexr-apr13", source: "05_NEXR_Show_Promos_2021/NEXR_Show_Promo_APR13.mp4", start: 4.4, poster: 3 },
-  { id: "nexr-apr27", source: "05_NEXR_Show_Promos_2021/NEXR_Show_Promo_APR27_1x1.mp4", start: 5, poster: 3 },
   { id: "nexr-apr28", source: "05_NEXR_Show_Promos_2021/APR_28.mp4", poster: 7.5 },
+  { id: "nexr-jun07", source: "05_NEXR_Show_Promos_2021/JUN_07.mp4", poster: 14 },
   { id: "nexr-apr19", source: "05_NEXR_Show_Promos_2021/APR_19.mp4", start: 3.6, poster: 2.5 },
 ] as const satisfies readonly MotionClip[];
 
@@ -53,6 +54,7 @@ const stills = [
   { id: "propriopoly-1", source: "09_Meliore_MONOPOLY/144ppi/SLIDE_1_1080x1350.png" },
   { id: "propriopoly-2", source: "09_Meliore_MONOPOLY/144ppi/SLIDE_4_1080x1350.png" },
   { id: "propriopoly-3", source: "09_Meliore_MONOPOLY/144ppi/Rules_1_1080x1350.png" },
+  { id: "propriopoly-4", source: "09_Meliore_MONOPOLY/144ppi/SLIDE_2.png", portraitCrop: true },
 ] as const satisfies readonly MotionStill[];
 
 const { values: options } = parseArgs({
@@ -108,7 +110,8 @@ function encodeClip(clip: MotionClip): string {
 function extractStill(still: MotionStill): string {
   const seek = still.at === undefined ? [] : ["-ss", String(still.at)];
   const output = join(options.out, `${still.id}.jpg`);
-  run([...seek, "-i", sourcePath(still.source), "-frames:v", "1", "-vf", scaleFilter(), "-q:v", "4", output]);
+  const filters = still.portraitCrop ? `crop=trunc(ih*4/5/2)*2:ih,${scaleFilter()}` : scaleFilter();
+  run([...seek, "-i", sourcePath(still.source), "-frames:v", "1", "-vf", filters, "-q:v", "4", output]);
   return `${still.id}.jpg ${(statSync(output).size / 1024).toFixed(0)} KB`;
 }
 
