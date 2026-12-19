@@ -124,6 +124,19 @@ export const projectsDe = {
       { alt: "Die größten Firmenreise-Budgets 2019 mit den Logos von fünf Tech-Konzernen" },
     ],
   },
+  "zukunft-sichern": {
+    context: "European Climate Foundation · Die Zeit",
+    summary:
+      "Marke, wiederverwendbares After-Effects-Template und Landingpage für deutsche Facebook-Anzeigen in 9:16, gerichtet an ein konservatives Publikum, in vier zweiwöchigen Schaltphasen von August bis Dezember 2020. Das Ganze funktionierte wie ein Komponentensystem: Ein festes Template lieferte jede Testvariante. Die Ergebnisse sind vertraulich und wurden mir nicht mitgeteilt.",
+    links: ["Anzeigen ansehen"],
+    media: [
+      { alt: "Drei 9:16-Anzeigen nebeneinander: Wie Maschinenbauer vom Klimaschutz profitieren, mit Wanderer auf einem nebligen Berg" },
+      { alt: "Anzeige für Zeit für Europa von ZEIT ONLINE: Wie Maschinenbauer vom Klimaschutz profitieren" },
+      { alt: "Dieselbe Anzeige mit dem ZEIT-ONLINE-Logo in der Mitte" },
+      { alt: "Fünf-Sekunden-Schnitt mit dem Zeit-für-Europa-Badge" },
+      { alt: "Fünf-Sekunden-Schnitt mit kleinerem ZEIT-ONLINE-Logo" },
+    ],
+  },
   "hydrogen-science-coalition": {
     summary:
       "Eine Datenbank weltweiter Wasserstoffprojekte, gestrichene eingeschlossen, die zeigt, welche Rolle Wasserstoff in der Energiewende wirklich spielt. Ich habe die UI für das gesamte Tracker-System gestaltet, von Suche und Filtern bis zu den Datentabellen.",

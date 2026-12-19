@@ -15,9 +15,9 @@ export const contactContent = {
     "The best way to reach me is by email.",
   ],
   availability: [
-    "Open to full-time roles",
+    "Open to full-time and contract roles",
     "Based in Germany",
-    "Remote worldwide",
+    "Remote (EU time zones)",
   ],
   email: "gtelakis@duck.com",
   copyLabel: "Copy email",

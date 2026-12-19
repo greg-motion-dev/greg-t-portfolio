@@ -25,7 +25,9 @@ export interface MotionVideoVariant {
 
 export interface MotionVideoMedia extends MotionMediaBase {
   readonly kind: "video";
+  readonly seconds: number;
   readonly withSound?: boolean;
+  readonly fullscreenOnMobileOnly?: boolean;
   readonly mobile?: MotionVideoVariant;
 }
 
@@ -86,6 +88,7 @@ export interface MotionPrinciple {
 }
 
 export interface MotionPortfolioContent {
+  readonly heroLoop: boolean;
   readonly documentTitle: string;
   readonly description: string;
   readonly label: string;
@@ -114,6 +117,7 @@ export interface MotionPortfolioContent {
 }
 
 export const motionPortfolioContent = {
+  heroLoop: true,
   documentTitle: "Motion Portfolio | Greg Telakis",
   description:
     "Ad creative, explainers and motion systems by Greg Telakis, for social and performance channels in multiple languages.",
@@ -149,9 +153,9 @@ export const motionPortfolioContent = {
       tools: ["After Effects", "Illustrator", "Photoshop", "Audacity"],
       links: [],
       media: [
-        { kind: "video", id: "skyscanner-preisalarm", width: 1280, height: 720, label: "Preisalarm · 38 s", alt: "Skyscanner explainer on price alerts, opening with a presenter at a laptop" },
-        { kind: "video", id: "skyscanner-flugsuche", width: 1280, height: 720, label: "Flugsuche · 52 s", alt: "Skyscanner explainer on searching flights in the app" },
-        { kind: "video", id: "skyscanner-alle-orte", width: 1280, height: 720, label: "Alle Orte · 54 s", alt: "Skyscanner explainer on the everywhere search" },
+        { kind: "video", id: "skyscanner-preisalarm", seconds: 38, width: 1280, height: 720, label: "Preisalarm · 38 s", alt: "Skyscanner explainer on price alerts, opening with a presenter at a laptop" },
+        { kind: "video", id: "skyscanner-flugsuche", seconds: 52, width: 1280, height: 720, label: "Flugsuche · 52 s", alt: "Skyscanner explainer on searching flights in the app" },
+        { kind: "video", id: "skyscanner-alle-orte", seconds: 54, width: 1280, height: 720, label: "Alle Orte · 54 s", alt: "Skyscanner explainer on the everywhere search" },
       ],
       layout: "grid",
       columns: 3,
@@ -160,7 +164,7 @@ export const motionPortfolioContent = {
       id: "zukunft-sichern",
       category: "motion-systems",
       title: "Zukunft Sichern",
-      client: "European Climate Foundation",
+      client: "European Climate Foundation · Die Zeit",
       year: "2020",
       channels: "Facebook · 9:16",
       role: "Brand, ad template & landing page",
@@ -180,10 +184,10 @@ export const motionPortfolioContent = {
       tools: ["After Effects", "Illustrator", "Photoshop"],
       links: [],
       media: [
-        { kind: "video", id: "zukunft-sichern-1", width: 720, height: 1280, label: "9:16 · 10 s", alt: "Ad for ZEIT ONLINE’s Zeit für Europa: how machine builders profit from climate protection, with a hiker on a misty mountain" },
-        { kind: "video", id: "zukunft-sichern-2", width: 720, height: 1280, label: "9:16 · 10 s", alt: "The same ad with the ZEIT ONLINE logo moved into the centre" },
-        { kind: "video", id: "zukunft-sichern-3", width: 720, height: 1280, label: "9:16 · 5 s", alt: "Five-second cut with the Zeit für Europa badge" },
-        { kind: "video", id: "zukunft-sichern-4", width: 720, height: 1280, label: "9:16 · 5 s", alt: "Five-second cut with a smaller ZEIT ONLINE logo" },
+        { kind: "video", id: "zukunft-sichern-1", seconds: 10, width: 720, height: 1280, label: "9:16 · 10 s", alt: "Ad for ZEIT ONLINE’s Zeit für Europa: how machine builders profit from climate protection, with a hiker on a misty mountain" },
+        { kind: "video", id: "zukunft-sichern-2", seconds: 10, width: 720, height: 1280, label: "9:16 · 10 s", alt: "The same ad with the ZEIT ONLINE logo moved into the centre" },
+        { kind: "video", id: "zukunft-sichern-3", seconds: 5, width: 720, height: 1280, label: "9:16 · 5 s", alt: "Five-second cut with the Zeit für Europa badge" },
+        { kind: "video", id: "zukunft-sichern-4", seconds: 5, width: 720, height: 1280, label: "9:16 · 5 s", alt: "Five-second cut with a smaller ZEIT ONLINE logo" },
       ],
       layout: "grid",
       columns: 4,
@@ -215,6 +219,7 @@ export const motionPortfolioContent = {
         {
           kind: "video",
           id: "spbf-explainer",
+          seconds: 106,
           width: 1280,
           height: 720,
           label: "Animated explainer · 1:46",
@@ -227,7 +232,7 @@ export const motionPortfolioContent = {
         { kind: "image", id: "spbf-still-03", src: "/images/projects/can-big-tech-stop-flying/still-03.jpg", width: 1600, height: 895, label: "Happier", alt: "Illustrated video call grid with smiling colleagues and the caption and their employees are happier" },
         { kind: "image", id: "spbf-still-04", src: "/images/projects/can-big-tech-stop-flying/still-04.jpg", width: 1600, height: 897, label: "No-brainer", alt: "Pilot cap and sunglasses reading Captain Obvious with the caption it’s really a no-brainer" },
         { kind: "image", id: "spbf-still-05", src: "/images/projects/can-big-tech-stop-flying/still-05.jpg", width: 1600, height: 895, label: "The ask", alt: "Real video call on a laptop with the caption Making video calls the norm for all business meetings" },
-        { kind: "video", id: "spbf-text-ad", width: 1280, height: 720, label: "Text ad · 20 s", alt: "Businessman with his hand over his face in a plane seat" },
+        { kind: "video", id: "spbf-text-ad", seconds: 20, width: 1280, height: 720, label: "Text ad · 20 s", alt: "Businessman with his hand over his face in a plane seat" },
       ],
       layout: "lead",
       columns: 3,
@@ -245,9 +250,9 @@ export const motionPortfolioContent = {
       tools: ["After Effects", "Illustrator", "Photoshop"],
       links: [{ label: "thepolycrisis.org", href: "https://thepolycrisis.org/" }],
       media: [
-        { kind: "video", id: "polycrisis-logo-intro", width: 1200, height: 626, label: "Logo intro · 15 s", alt: "Geopolitics and Climate turns into The Polycrisis wordmark over animated blue line frames" },
-        { kind: "video", id: "polycrisis-brics-2025", width: 1200, height: 626, label: "The BRICS in 2025 · 15 s", alt: "The BRICS in 2025 title in the colours of the member states’ flags above five heads of state" },
-        { kind: "video", id: "polycrisis-the-crisis", width: 1200, height: 626, label: "The Crisis · 10 s", alt: "The Crisis becomes The Polycrisis above three world leaders with labels over their eyes" },
+        { kind: "video", id: "polycrisis-logo-intro", seconds: 15, width: 1200, height: 626, label: "Logo intro · 15 s", alt: "Geopolitics and Climate turns into The Polycrisis wordmark over animated blue line frames" },
+        { kind: "video", id: "polycrisis-brics-2025", seconds: 15, width: 1200, height: 626, label: "The BRICS in 2025 · 15 s", alt: "The BRICS in 2025 title in the colours of the member states’ flags above five heads of state" },
+        { kind: "video", id: "polycrisis-the-crisis", seconds: 10, width: 1200, height: 626, label: "The Crisis · 10 s", alt: "The Crisis becomes The Polycrisis above three world leaders with labels over their eyes" },
       ],
       layout: "grid",
       columns: 3,
@@ -270,9 +275,9 @@ export const motionPortfolioContent = {
         { label: "Teaser on Facebook · 547 shares", href: "https://www.facebook.com/drakensangonline/videos/1024220884291312/" },
       ],
       media: [
-        { kind: "video", id: "drakensang-bone-wings", width: 640, height: 306, label: "Bone Wings · 17 s", alt: "Winged skeleton mount in a torch-lit dungeon" },
-        { kind: "video", id: "drakensang-feathered-wings", width: 640, height: 306, label: "Feathered Wings · 17 s", alt: "Golden knight with feathered wings in a jungle ruin" },
-        { kind: "video", id: "drakensang-bone-dragon", width: 640, height: 306, label: "Bone Dragon · 17 s", alt: "Bone dragon mount rising in a flooded crypt" },
+        { kind: "video", id: "drakensang-bone-wings", seconds: 17, width: 640, height: 306, label: "Bone Wings · 17 s", alt: "Winged skeleton mount in a torch-lit dungeon" },
+        { kind: "video", id: "drakensang-feathered-wings", seconds: 17, width: 640, height: 306, label: "Feathered Wings · 17 s", alt: "Golden knight with feathered wings in a jungle ruin" },
+        { kind: "video", id: "drakensang-bone-dragon", seconds: 17, width: 640, height: 306, label: "Bone Dragon · 17 s", alt: "Bone dragon mount rising in a flooded crypt" },
         { kind: "image", id: "drakensang-fire-gnome", width: 843, height: 403, label: "Horned Fire Gnome", alt: "Item card for the Horned Fire Gnome pet, a small red gnome with a pitchfork" },
         { kind: "image", id: "drakensang-armored-tiger", width: 843, height: 403, label: "Armored Tiger", alt: "Item card for the Armored Tiger mount leaping through a jungle" },
         { kind: "image", id: "drakensang-white-tiger", width: 843, height: 403, label: "Armored White Tiger", alt: "Item card for the Armored White Tiger mount on a mossy tree trunk" },
@@ -293,7 +298,7 @@ export const motionPortfolioContent = {
       tools: ["After Effects", "Premiere Pro", "Audacity"],
       links: [],
       media: [
-        { kind: "video", id: "lancet-countdown", width: 720, height: 720, label: "1:1 · 2:30", alt: "Dr Kim Loo in her practice with the subtitle it increases the risk of my patients becoming sicker", withSound: true },
+        { kind: "video", id: "lancet-countdown", seconds: 150, width: 720, height: 720, label: "1:1 · 2:30", alt: "Dr Kim Loo in her practice with the subtitle it increases the risk of my patients becoming sicker", withSound: true },
         { kind: "image", id: "lancet-still-02", src: "/images/projects/lancet-countdown/still-02.jpg", width: 1600, height: 896, label: "Firefighter", alt: "Firefighter Zac Unger with his lower-third name title" },
         { kind: "image", id: "lancet-still-06", src: "/images/projects/lancet-countdown/still-06.jpg", width: 1600, height: 898, label: "Wildfire", alt: "Firefighter silhouetted against a burning building with a subtitle about growing danger" },
         { kind: "image", id: "lancet-still-04", src: "/images/projects/lancet-countdown/still-04.jpg", width: 1600, height: 895, label: "Medical student", alt: "Medical student Shashank Timalsina in Kathmandu with his lower-third name title" },
@@ -312,10 +317,10 @@ export const motionPortfolioContent = {
       meta: "2021 · 1:1",
       text: "Social promos for the NEXR Show, each ending in a logo reveal.",
       media: [
-        { kind: "video", id: "nexr-apr28", width: 800, height: 800, label: "Virtual live concerts · 11 s", alt: "Virtual live concerts title over a stage, ending in the NEXR Show logo" },
-        { kind: "video", id: "nexr-apr19", width: 800, height: 800, label: "Logo reveal · portal", alt: "A glowing portal in a dark forest opens into the red NEXR Show logo" },
-        { kind: "video", id: "nexr-apr13", width: 800, height: 800, label: "Logo reveal · ink wipe", alt: "NEXR Show logo revealed by an ink wipe on purple" },
-        { kind: "video", id: "nexr-apr27", width: 800, height: 800, label: "Logo reveal · dissolve", alt: "Glowing NEXR Show logo on purple" },
+        { kind: "video", fullscreenOnMobileOnly: true, id: "nexr-apr28", seconds: 11, width: 800, height: 800, label: "Virtual live concerts · 11 s", alt: "Virtual live concerts title over a stage, ending in the NEXR Show logo" },
+        { kind: "video", fullscreenOnMobileOnly: true, id: "nexr-apr19", seconds: 6, width: 800, height: 800, label: "Logo reveal · portal", alt: "A glowing portal in a dark forest opens into the red NEXR Show logo" },
+        { kind: "video", fullscreenOnMobileOnly: true, id: "nexr-apr13", seconds: 5, width: 800, height: 800, label: "Logo reveal · ink wipe", alt: "NEXR Show logo revealed by an ink wipe on purple" },
+        { kind: "video", fullscreenOnMobileOnly: true, id: "nexr-jun07", seconds: 17, width: 800, height: 800, label: "The party is back · 17 s", alt: "Kinetic type spelling The party is back over a virtual concert crowd, ending in the NEXR Show logo" },
       ],
       columns: 4,
     },
@@ -323,14 +328,15 @@ export const motionPortfolioContent = {
       id: "propriopoly",
       category: "ad-creative",
       title: "Propriopoly",
-      meta: "2025 · 4:5",
+      meta: "2025 · 4:5 · Illustrator",
       text: "Carousel ads for a France-based fact-check group: a board-game parody explaining how a housing law change lets landlords of badly insulated flats keep renting them out.",
       media: [
         { kind: "image", id: "propriopoly-1", width: 1024, height: 1280, label: "Cover", alt: "Propriopoly title card with a moustached landlord over a pile of banknotes" },
+        { kind: "image", id: "propriopoly-4", width: 1024, height: 1280, label: "Property card", alt: "Avenue de la Passoire property card listing rent, energy costs, mould and bronchitis" },
         { kind: "image", id: "propriopoly-2", width: 1024, height: 1280, label: "Joker card", alt: "Property card comparing rent, temperature and health in a heat trap and a cold flat" },
         { kind: "image", id: "propriopoly-3", width: 1024, height: 1280, label: "Rules", alt: "Rules card announcing the new rules of Propriopoly" },
       ],
-      columns: 3,
+      columns: 4,
     },
   ],
   principlesTitle: "How I work",
