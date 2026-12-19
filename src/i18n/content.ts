@@ -79,6 +79,7 @@ function localizeMedia(
 function localizeProject(project: Project, text: ProjectText): Project {
   return {
     ...project,
+    year: text.year ?? project.year,
     summary: text.summary,
     note: text.note ?? project.note,
     context: text.context ?? project.context,

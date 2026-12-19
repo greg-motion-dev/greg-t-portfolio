@@ -413,7 +413,7 @@ export const projects = [
     discipline: "motion",
     title: "Can Big Tech Stop Flying So Much?",
     role: "designed-and-animated",
-    year: "2023",
+    year: "2021, re-run 2023",
     summary:
       "Why fly when you can log on? An animated call on big tech to cut unnecessary business flights. I created it from concept to final cut: script, direction, design, edit, motion graphics, voice casting and sound.",
     stack: [

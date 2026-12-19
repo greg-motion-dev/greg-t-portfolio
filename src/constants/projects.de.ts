@@ -19,6 +19,7 @@ type LabelsOf<Links> = { readonly [Index in keyof Links]: string };
 type MediaTextsOf<Media> = { readonly [Index in keyof Media]: MediaTextOf<Media[Index]> };
 
 type ProjectTextOf<Item extends ProjectData> = {
+  readonly year?: string;
   readonly summary: string;
   readonly links: LabelsOf<Item["links"]>;
   readonly media: MediaTextsOf<Item["media"]>;
@@ -35,6 +36,7 @@ export interface ProjectMediaText {
 }
 
 export interface ProjectText {
+  readonly year?: string;
   readonly summary: string;
   readonly note?: string;
   readonly context?: string;
@@ -98,6 +100,7 @@ export const projectsDe = {
     note: "Gestaltet 2023. Der Kunde hat die Live-Website seitdem bearbeitet, sie entspricht daher nicht mehr ganz dem ursprünglichen Design.",
   },
   "can-big-tech-stop-flying": {
+    year: "2021, Neuauflage 2023",
     summary:
       "Warum fliegen, wenn man sich einloggen kann? Ein animierter Appell an Big Tech, unnötige Geschäftsreisen zu streichen. Ich habe ihn von der Idee bis zum finalen Schnitt umgesetzt: Skript, Regie, Design, Schnitt, Motion Graphics, Sprecherauswahl und Sound.",
     links: [watchFilm],
