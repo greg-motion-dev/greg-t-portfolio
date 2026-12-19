@@ -17,6 +17,7 @@ export default function MotionHeroLoop() {
       return;
     }
     if (inView && !reducedMotion) {
+      video.muted = true;
       video.play().catch(() => undefined);
       return;
     }
@@ -35,8 +36,8 @@ export default function MotionHeroLoop() {
       tabIndex={-1}
       className="pointer-events-none absolute inset-0 size-full rounded-full object-cover opacity-50"
     >
-      <source src={`${loopRoot}.webm`} type="video/webm" />
       <source src={`${loopRoot}.mp4`} type="video/mp4" />
+      <source src={`${loopRoot}.webm`} type="video/webm" />
     </video>
   );
 }

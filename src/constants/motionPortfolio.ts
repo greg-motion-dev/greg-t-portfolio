@@ -1,3 +1,4 @@
+import type { NavLink } from "./navigation";
 import type { AccentColor, BrandShape } from "./projects";
 
 export type MotionCategoryId = "ad-creative" | "explainers" | "motion-systems";
@@ -89,6 +90,7 @@ export interface MotionPrinciple {
 
 export interface MotionPortfolioContent {
   readonly heroLoop: boolean;
+  readonly nav: readonly NavLink[];
   readonly documentTitle: string;
   readonly description: string;
   readonly label: string;
@@ -118,10 +120,17 @@ export interface MotionPortfolioContent {
 
 export const motionPortfolioContent = {
   heroLoop: true,
+  nav: [
+    { name: "work", link: "/motion#work" },
+    { name: "format", link: "/motion#formats" },
+    { name: "tools", link: "/motion#tools" },
+    { name: "method", link: "/motion#method" },
+    { name: "contact", link: "/motion#contact" },
+  ],
   documentTitle: "Motion Portfolio | Greg Telakis",
   description:
     "Ad creative, explainers and motion systems by Greg Telakis, for social and performance channels in multiple languages.",
-  label: "Greg Telakis · Motion portfolio 2026",
+  label: "Motion portfolio 2026",
   role: "Motion Designer & Video Editor",
   intro:
     "I make ad video and explainers for social channels in multiple languages, and build templates so one idea can be tested in many variants.",

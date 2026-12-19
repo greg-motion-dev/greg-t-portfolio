@@ -8,10 +8,15 @@ import { localizeHref, type Locale } from "@/i18n/config";
 export interface NavSectionLinksProps {
   readonly locale: Locale;
   readonly items: readonly NavLink[];
+  readonly trackedIds?: readonly string[];
 }
 
-export default function NavSectionLinks({ locale, items }: NavSectionLinksProps) {
-  const activeId = useActiveSection(trackedSectionIds);
+export default function NavSectionLinks({
+  locale,
+  items,
+  trackedIds = trackedSectionIds,
+}: NavSectionLinksProps) {
+  const activeId = useActiveSection(trackedIds);
 
   return (
     <ul className="flex items-center gap-8">

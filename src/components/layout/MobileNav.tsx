@@ -10,6 +10,7 @@ import {
   sectionIdFromLink,
   trackedSectionIds,
   type NavContent,
+  type NavLink,
 } from "@/constants";
 import CloseIcon from "@/components/icons/CloseIcon";
 import MenuIcon from "@/components/icons/MenuIcon";
@@ -31,14 +32,26 @@ export interface MobileNavProps {
   readonly locale: Locale;
   readonly nav: NavContent;
   readonly labels: MobileNavLabels;
+  readonly items?: readonly NavLink[];
+  readonly trackedIds?: readonly string[];
+  readonly homeHref?: string;
+  readonly languageSwitch?: boolean;
 }
 
-export default function MobileNav({ locale, nav, labels }: MobileNavProps) {
+export default function MobileNav({
+  locale,
+  nav,
+  labels,
+  items,
+  trackedIds = trackedSectionIds,
+  homeHref = "/#about",
+  languageSwitch = true,
+}: MobileNavProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 64rem)");
-  const navItems = [...nav.links, nav.contact];
-  const activeId = useActiveSection(trackedSectionIds);
+  const navItems = items ?? [...nav.links, nav.contact];
+  const activeId = useActiveSection(trackedIds);
 
   useEffect(() => {
     if (isDesktop) {
@@ -82,14 +95,16 @@ export default function MobileNav({ locale, nav, labels }: MobileNavProps) {
           <div className="border-b border-white/10">
             <div className="mx-auto flex h-nav max-w-frame items-center justify-between gap-3 px-5 md:px-10">
               <Link
-                href={localizeHref(locale, "/#about")}
+                href={localizeHref(locale, homeHref)}
                 onClick={closeMenu}
                 className="focus-ring font-mono text-sm font-extrabold tracking-widest text-ink uppercase sm:text-base md:text-lg"
               >
                 {profile.name}
               </Link>
               <div className="flex items-center gap-4">
-                <LanguageSwitch locale={locale} label={nav.languageSwitchLabel} />
+                {languageSwitch ? (
+                  <LanguageSwitch locale={locale} label={nav.languageSwitchLabel} />
+                ) : null}
                 <div className="-mr-2">
                   <button
                     type="button"

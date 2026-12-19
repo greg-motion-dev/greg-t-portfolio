@@ -1,4 +1,4 @@
-import { profile } from "@/constants";
+import { profile, type NavLink } from "@/constants";
 import { getUi } from "@/i18n/getUi";
 import Link from "next/link";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
@@ -8,10 +8,22 @@ import NavShell from "@/components/layout/NavShell";
 import { localizeHref } from "@/i18n/config";
 import { getLocale } from "@/i18n/getLocale";
 
-export default async function NavBar() {
+export interface NavBarProps {
+  readonly items?: readonly NavLink[];
+  readonly trackedIds?: readonly string[];
+  readonly homeHref?: string;
+  readonly languageSwitch?: boolean;
+}
+
+export default async function NavBar({
+  items,
+  trackedIds,
+  homeHref = "/#about",
+  languageSwitch = true,
+}: NavBarProps) {
   const ui = await getUi();
   const locale = await getLocale();
-  const navItems = [...ui.nav.links, ui.nav.contact];
+  const navItems = items ?? [...ui.nav.links, ui.nav.contact];
 
   return (
     <>
@@ -24,20 +36,30 @@ export default async function NavBar() {
       <NavShell>
         <div className="mx-auto flex h-nav max-w-frame items-center justify-between gap-3 px-5 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
           <Link
-            href={localizeHref(locale, "/#about")}
+            href={localizeHref(locale, homeHref)}
             className="focus-ring justify-self-start font-mono text-sm font-extrabold tracking-widest text-ink uppercase sm:text-base md:text-lg"
           >
             {profile.name}
           </Link>
 
           <nav aria-label={ui.nav.ariaLabel} className="hidden lg:block">
-            <NavSectionLinks locale={locale} items={navItems} />
+            <NavSectionLinks locale={locale} items={navItems} trackedIds={trackedIds} />
           </nav>
 
           <div className="flex items-center gap-4 justify-self-end">
-            <LanguageSwitch locale={locale} label={ui.nav.languageSwitchLabel} />
+            {languageSwitch ? (
+              <LanguageSwitch locale={locale} label={ui.nav.languageSwitchLabel} />
+            ) : null}
             <div className="-mr-2 lg:hidden">
-              <MobileNav locale={locale} nav={ui.nav} labels={ui.mobileNav} />
+              <MobileNav
+                locale={locale}
+                nav={ui.nav}
+                labels={ui.mobileNav}
+                items={navItems}
+                trackedIds={trackedIds}
+                homeHref={homeHref}
+                languageSwitch={languageSwitch}
+              />
             </div>
           </div>
         </div>
