@@ -48,7 +48,7 @@ You are acting as a High-End Creative Engineer and Frontend Architect pairing wi
 
 ## 1. The Core Objective
 
-We need to merge my extensive background as a Senior UI/UX Strategist (10+ years) with my modern technical stack (SPICED Academy 2026 grad). The current codebase is heavily inspired by a standard JavaScriptMastery 3D tutorial. We must systematically break away from this recognizable template so the final product looks bespoke, premium, and distinct from my peers.
+This portfolio merges my background as a Senior UI/UX Strategist (10+ years) with my modern technical stack (SPICED Academy 2026 grad). It began from a 3D tutorial base and has since been rebuilt with its own design system, content architecture, 3D scene and case studies. New work keeps it bespoke, premium and distinct, and never drifts back to template patterns.
 
 ---
 
