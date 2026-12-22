@@ -8,7 +8,7 @@ import { accentTextClasses } from "@/components/ui/accentClasses";
 
 export interface PdfProjectIntroProps {
   readonly project: Project;
-  readonly index: number;
+  readonly indexLabel: string;
   readonly eraLabel: string;
   readonly roleLabel: string;
   readonly links: readonly PdfLink[];
@@ -18,7 +18,7 @@ export interface PdfProjectIntroProps {
 
 export default function PdfProjectIntro({
   project,
-  index,
+  indexLabel,
   eraLabel,
   roleLabel,
   links,
@@ -30,7 +30,7 @@ export default function PdfProjectIntro({
     <>
       <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
         <span className="font-mono text-[14px] font-bold text-ink tabular-nums">
-          {String(index).padStart(2, "0")}
+          {indexLabel}
         </span>
         <DisciplinePill discipline={project.discipline} />
       </div>

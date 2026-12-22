@@ -130,7 +130,7 @@ export const motionPortfolioContent = {
   documentTitle: "Motion Portfolio | Greg Telakis",
   description:
     "Ad creative, explainers and motion systems by Greg Telakis, for social and performance channels in multiple languages.",
-  label: "Motion portfolio 2026",
+  label: "Motion portfolio",
   role: "Motion Designer & Video Editor",
   intro:
     "I make ad video and explainers for social channels in multiple languages, and build templates so one idea can be tested in many variants.",

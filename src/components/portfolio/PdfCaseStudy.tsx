@@ -28,7 +28,7 @@ export interface PdfCompactHeader {
 
 export interface PdfCaseStudyProps {
   readonly project: Project;
-  readonly index: number;
+  readonly indexLabel: string;
   readonly caseStudy: PortfolioCaseStudy;
   readonly labels: PdfCaseLabels;
   readonly stage: PortfolioStage;
@@ -105,7 +105,7 @@ function StorySections({
 
 export default function PdfCaseStudy({
   project,
-  index,
+  indexLabel,
   caseStudy,
   labels,
   stage,
@@ -120,7 +120,7 @@ export default function PdfCaseStudy({
       <>
         <PdfProjectHeader
           project={project}
-          index={index}
+          indexLabel={indexLabel}
           roleLabel={compact.roleLabel}
           links={compact.links}
         />
