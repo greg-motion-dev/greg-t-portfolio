@@ -469,11 +469,21 @@ export type SkillName = (typeof skillGroups)[number]["skills"][number];
 
 export interface TechStackContent {
   readonly title: string;
+  readonly workingKnowledgeTitle: string;
 }
 
 export const techStackContent = {
   title: "Tech Stack",
+  workingKnowledgeTitle: "Working knowledge",
 } as const satisfies TechStackContent;
+
+export const workingKnowledgeSkills = [
+  "Node.js",
+  "REST APIs",
+  "PHP",
+  "MongoDB",
+  "SQL",
+] as const satisfies readonly string[];
 
 export interface ExperienceContent {
   readonly title: string;

@@ -55,6 +55,7 @@ export default async function ProjectLineup() {
         title={ui.lineup.title}
         filterAriaLabel={ui.lineup.filterAriaLabel}
         resultsLabel={ui.lineup.filterResultsLabel}
+        overlapNote={ui.lineup.filterOverlapNote}
         views={views}
       >
         <HairlineGrid

@@ -18,6 +18,7 @@ export interface WorkLineupProps {
   readonly title: string;
   readonly filterAriaLabel: string;
   readonly resultsLabel: string;
+  readonly overlapNote: string;
   readonly views: readonly WorkFilterView[];
   readonly children: ReactNode;
 }
@@ -84,6 +85,7 @@ export default function WorkLineup({
   title,
   filterAriaLabel,
   resultsLabel,
+  overlapNote,
   views,
   children,
 }: WorkLineupProps) {
@@ -123,6 +125,9 @@ export default function WorkLineup({
           })}
         </div>
       </div>
+      <p className="mx-auto mt-4 max-w-frame px-5 text-right font-mono text-xs text-ink-muted max-md:text-left md:px-10">
+        {overlapNote}
+      </p>
       <p className="sr-only" aria-live="polite">
         {activeCount} {resultsLabel}
       </p>

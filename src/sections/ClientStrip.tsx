@@ -23,13 +23,18 @@ export default async function ClientStrip() {
       <ClientMarquee copies={trackCopies}>
         <ul className={listClasses}>
           {clients.map((client) => (
-            <ClientCell key={client.id} client={client} />
+            <ClientCell key={client.id} client={client} note={ui.clients.notes[client.id]} />
           ))}
         </ul>
         {duplicateKeys.map((copyKey) => (
           <ul key={copyKey} aria-hidden="true" className={`${listClasses} motion-reduce:hidden`}>
             {clients.map((client) => (
-              <ClientCell key={`${copyKey}-${client.id}`} client={client} decorative />
+              <ClientCell
+                key={`${copyKey}-${client.id}`}
+                client={client}
+                note={ui.clients.notes[client.id]}
+                decorative
+              />
             ))}
           </ul>
         ))}

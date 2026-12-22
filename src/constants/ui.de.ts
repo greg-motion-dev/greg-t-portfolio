@@ -79,9 +79,16 @@ export const uiContentDe = {
   },
   clients: {
     title: "Zusammenarbeit mit",
+    notes: {
+      adobe: "UI-Tester für Deutsch · 2022–2025",
+      canva: "Content Writer · 2019–2022",
+      "zeit-online": "Zukunft-Sichern-Anzeigen · 2020",
+      "government-of-alberta": "Website Protect Waters Alberta",
+    },
   },
   techStack: {
     title: "Tech-Stack",
+    workingKnowledgeTitle: "Weitere Kenntnisse",
   },
   experience: {
     title: "Erfahrung",
@@ -111,6 +118,7 @@ export const uiContentDe = {
     featuredFilterLabel: "Highlights",
     allFilterLabel: "Alle",
     filterResultsLabel: "Projekte angezeigt",
+    filterOverlapNote: "Projekte können zu mehreren Disziplinen gehören",
   },
   disciplinesAriaLabel: "Disziplinen",
   eraLabels: {

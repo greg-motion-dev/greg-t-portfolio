@@ -49,8 +49,8 @@ export default function ProjectCoverCarousel({
     return () => window.clearInterval(timer);
   }, [autoplay, count]);
 
-  const openLabel = (index: number): string =>
-    `${labels.galleryOpenLabel}: ${title}, ${total} ${labels.galleryImagesLabel}, ${index + 1} / ${count}`;
+  const openLabel = (galleryIndex: number): string =>
+    `${labels.galleryOpenLabel}: ${title}, ${total} ${labels.galleryImagesLabel}, ${galleryIndex + 1} / ${total}`;
 
   const dots =
     count > 1 ? (
@@ -95,7 +95,7 @@ export default function ProjectCoverCarousel({
         <button
           type="button"
           aria-haspopup="dialog"
-          aria-label={openLabel(active)}
+          aria-label={openLabel(current?.galleryIndex ?? 0)}
           onClick={() => onOpen(current?.galleryIndex ?? 0)}
           className="focus-ring absolute inset-0 cursor-zoom-in"
         />
@@ -115,13 +115,13 @@ export default function ProjectCoverCarousel({
         onScroll={handleScroll}
         className="flex size-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {slides.map((slide, index) => (
+        {slides.map((slide) => (
           <div key={slide.src} className="relative size-full shrink-0 snap-start">
             <Image src={slide.src} alt={slide.alt} fill sizes={imageSizes} className={imageClassName} />
             <button
               type="button"
               aria-haspopup="dialog"
-              aria-label={openLabel(index)}
+              aria-label={openLabel(slide.galleryIndex)}
               onClick={() => onOpen(slide.galleryIndex)}
               className="focus-ring absolute inset-0"
             />

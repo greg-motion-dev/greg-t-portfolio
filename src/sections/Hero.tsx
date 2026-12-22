@@ -7,6 +7,8 @@ import OrbitStateProvider from "@/components/hero/OrbitStateProvider";
 import Portrait from "@/components/hero/Portrait";
 
 const titleLines = profile.title.split(" | ");
+const titleSwapSeconds = 5;
+const titleSwapCycles = 3;
 
 export default async function Hero() {
   const ui = await getUi();
@@ -31,12 +33,23 @@ export default async function Hero() {
             id="hero-title"
             className="pointer-events-auto mt-4 text-[1.75rem] leading-tight font-extrabold text-ink md:text-[2.875rem] md:leading-[1.15] hero-xl:mt-5 hero-xl:text-[3.25rem]"
           >
-            <span className="sr-only">{profile.name}, </span>
-            {titleLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
+            <span className="sr-only">
+              {profile.name}, {titleLines.join(", ")}
+            </span>
+            <span aria-hidden="true" className="grid justify-items-center">
+              {titleLines.map((line, index) => (
+                <span
+                  key={line}
+                  style={{
+                    animationDelay: `${index * -titleSwapSeconds}s`,
+                    animationIterationCount: titleSwapCycles + index / 2,
+                  }}
+                  className={`[grid-area:1/1] animate-title-swap motion-reduce:animate-none ${index > 0 ? "motion-reduce:hidden" : ""}`}
+                >
+                  {line}
+                </span>
+              ))}
+            </span>
           </h1>
 
           <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-ink-muted max-md:text-balance md:mt-6 md:text-base hero-xl:mt-10 hero-xl:max-w-[52.5rem] hero-xl:text-xl">

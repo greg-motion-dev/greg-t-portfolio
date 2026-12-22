@@ -1,12 +1,25 @@
+import { workingKnowledgeSkills, type SkillGroup } from "@/constants";
 import { getSkillGroups } from "@/i18n/content";
 import { getUi } from "@/i18n/getUi";
 import SkillColumn from "@/components/techstack/SkillColumn";
 import HairlineGrid from "@/components/ui/HairlineGrid";
 import SectionHeading from "@/components/ui/SectionHeading";
 
+const workingKnowledge = new Set<string>(workingKnowledgeSkills);
+
+function coreGroupOf({ id, title, discipline, skills }: SkillGroup): SkillGroup {
+  return { id, title, discipline, skills: skills.filter((skill) => !workingKnowledge.has(skill)) };
+}
+
 export default async function TechStack() {
   const ui = await getUi();
-  const skillGroups = await getSkillGroups();
+  const skillGroups = (await getSkillGroups()).map(coreGroupOf);
+  const workingKnowledgeGroup: SkillGroup = {
+    id: "working-knowledge",
+    title: ui.techStack.workingKnowledgeTitle,
+    discipline: null,
+    skills: workingKnowledgeSkills,
+  };
   return (
     <section id="techstack" aria-labelledby="techstack-title" className="pt-16 md:pt-20">
       <div className="mx-auto max-w-frame px-5 md:px-10">
@@ -20,6 +33,7 @@ export default async function TechStack() {
         {skillGroups.map((group) => (
           <SkillColumn key={group.id} group={group} />
         ))}
+        <SkillColumn group={workingKnowledgeGroup} className="md:col-span-2 xl:col-span-4" />
       </HairlineGrid>
     </section>
   );
