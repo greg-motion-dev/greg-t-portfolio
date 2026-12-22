@@ -93,6 +93,30 @@
     }
   }
 
+  --animate-title-swap: title-swap 10s cubic-bezier(0.65, 0, 0.35, 1) both;
+
+  @keyframes title-swap {
+    0%,
+    46%,
+    100% {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    50% {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(-0.35em);
+    }
+
+    96% {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(0.35em);
+    }
+  }
+
   @keyframes marquee {
     to {
       transform: translateX(-50%);

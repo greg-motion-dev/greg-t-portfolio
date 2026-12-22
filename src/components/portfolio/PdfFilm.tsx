@@ -11,7 +11,7 @@ export interface PdfFilmStill {
 
 export interface PdfFilmProps {
   readonly project: Project;
-  readonly index: number;
+  readonly indexLabel: string;
   readonly roleLabel: string;
   readonly stills: readonly PdfFilmStill[];
   readonly links: readonly PdfLink[];
@@ -19,10 +19,10 @@ export interface PdfFilmProps {
 
 const stillWidth = 328;
 
-export default function PdfFilm({ project, index, roleLabel, stills, links }: PdfFilmProps) {
+export default function PdfFilm({ project, indexLabel, roleLabel, stills, links }: PdfFilmProps) {
   return (
     <>
-      <PdfProjectHeader project={project} index={index} roleLabel={roleLabel} links={links} />
+      <PdfProjectHeader project={project} indexLabel={indexLabel} roleLabel={roleLabel} links={links} />
       <div className="mt-5 flex min-h-0 flex-1 items-center justify-between">
         <div className="w-[300px]">
           <h2 className="text-[34px] leading-[1.05] font-black tracking-tight text-balance text-ink uppercase">

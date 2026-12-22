@@ -144,6 +144,7 @@ export interface LineupContent {
   readonly featuredFilterLabel: string;
   readonly allFilterLabel: string;
   readonly filterResultsLabel: string;
+  readonly filterOverlapNote: string;
 }
 
 export const lineupContent = {
@@ -162,6 +163,7 @@ export const lineupContent = {
   featuredFilterLabel: "Featured",
   allFilterLabel: "All",
   filterResultsLabel: "projects shown",
+  filterOverlapNote: "Projects can sit in more than one discipline",
 } as const satisfies LineupContent;
 
 export const eraLabels = {
@@ -181,6 +183,58 @@ export const roleLabels = {
 } as const satisfies Record<ProjectRole, string>;
 
 export const projects = [
+  {
+    id: "orryana",
+    era: "engineering",
+    discipline: "frontend",
+    title: "Orryana",
+    role: "designed-and-built",
+    year: "2026",
+    summary:
+      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online. The soft launch is planned for January 2027, the full launch for Q1 2027.",
+    stack: ["Next.js", "TypeScript", "GSAP", "Motion", "Tailwind CSS"],
+    tags: [],
+    links: [
+      {
+        kind: "live",
+        label: "Live preview",
+        href: "https://orry-consulting-frontend.vercel.app/",
+      },
+      {
+        kind: "repo",
+        label: "GitHub",
+        href: "https://github.com/greg-motion-dev/orry-consulting",
+      },
+    ],
+    media: [
+      {
+        kind: "image",
+        src: "/images/projects/orryana/cover.jpg",
+        alt: "Orryana homepage hero with a portrait and calculator shortcuts",
+        width: 1440,
+        height: 900,
+        frame: "browser",
+      },
+      {
+        kind: "page",
+        src: "/images/projects/orryana/page-01.jpg",
+        preview: "/images/projects/orryana/preview-page-01.jpg",
+        alt: "Full article page explaining a savings challenge, with tips and a chart",
+        width: 1200,
+        height: 6171,
+      },
+      {
+        kind: "page",
+        src: "/images/projects/orryana/page-02.jpg",
+        preview: "/images/projects/orryana/preview-page-02.jpg",
+        alt: "Full finance guides overview with topic filters and article cards",
+        width: 1200,
+        height: 1792,
+      },
+    ],
+    featured: true,
+    alsoIn: ["design"],
+  },
   {
     id: "zero-carbon-analytics-original",
     era: "professional",
@@ -356,58 +410,6 @@ export const projects = [
     ],
     note: "Designed in 2023. The client has since edited the live site, so it no longer fully reflects the original design.",
     featured: true,
-  },
-  {
-    id: "orryana",
-    era: "engineering",
-    discipline: "frontend",
-    title: "Orryana",
-    role: "designed-and-built",
-    year: "2026",
-    summary:
-      "Orryana, a finance creator with 30k+ followers, is moving from WordPress to a headless React platform. I’m designing and building it, from finance guides to calculators. A live preview is online. The soft launch is planned for January 2027, the full launch for Q1 2027.",
-    stack: ["Next.js", "TypeScript", "GSAP", "Motion", "Tailwind CSS"],
-    tags: [],
-    links: [
-      {
-        kind: "live",
-        label: "Live preview",
-        href: "https://orry-consulting-frontend.vercel.app/",
-      },
-      {
-        kind: "repo",
-        label: "GitHub",
-        href: "https://github.com/greg-motion-dev/orry-consulting",
-      },
-    ],
-    media: [
-      {
-        kind: "image",
-        src: "/images/projects/orryana/cover.jpg",
-        alt: "Orryana homepage hero with a portrait and calculator shortcuts",
-        width: 1440,
-        height: 900,
-        frame: "browser",
-      },
-      {
-        kind: "page",
-        src: "/images/projects/orryana/page-01.jpg",
-        preview: "/images/projects/orryana/preview-page-01.jpg",
-        alt: "Full article page explaining a savings challenge, with tips and a chart",
-        width: 1200,
-        height: 6171,
-      },
-      {
-        kind: "page",
-        src: "/images/projects/orryana/page-02.jpg",
-        preview: "/images/projects/orryana/preview-page-02.jpg",
-        alt: "Full finance guides overview with topic filters and article cards",
-        width: 1200,
-        height: 1792,
-      },
-    ],
-    featured: true,
-    alsoIn: ["frontend", "design"],
   },
   {
     id: "can-big-tech-stop-flying",

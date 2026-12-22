@@ -18,7 +18,11 @@ export interface PortfolioTopicPage {
 }
 
 export type PortfolioBoard =
-  | { readonly kind: "stage"; readonly title: string; readonly stage: PortfolioStage }
+  | {
+      readonly kind: "stage";
+      readonly title: string;
+      readonly stage: PortfolioStage;
+    }
   | {
       readonly kind: "topics";
       readonly title: string;
@@ -82,12 +86,23 @@ export interface PortfolioMotion {
 export interface PortfolioMoreWorkItem {
   readonly projectId: string;
   readonly visual?: PortfolioVisualKey;
+  readonly context?: string;
+}
+
+export interface PortfolioProofPoint {
+  readonly value: string;
+  readonly label: string;
 }
 
 export interface PortfolioPdfContent {
   readonly documentTitle: string;
   readonly coverLabel: string;
   readonly coverRole: string;
+  readonly proofPoints: readonly PortfolioProofPoint[];
+  readonly contentsTitle: string;
+  readonly projectNumberLabel: string;
+  readonly pageNumberLabel: string;
+  readonly contactNavLabel: string;
   readonly problemLabel: string;
   readonly roleLabel: string;
   readonly decisionsLabel: string;
@@ -103,9 +118,20 @@ export interface PortfolioPdfContent {
 const project = (src: string): PortfolioImageRef => ({ from: "project", src });
 
 export const portfolioPdfContent = {
-  documentTitle: "Greg Telakis | Portfolio",
-  coverLabel: "Portfolio 2026",
+  documentTitle: "Portfolio | Greg Telakis",
+  coverLabel: "Portfolio",
   coverRole: "Design & Creative UI Engineer",
+  proofPoints: [
+    { value: "13 years", label: "in digital design, UI/UX and the web" },
+    { value: "25+", label: "climate and energy sites, design and development led" },
+    { value: "81%", label: "higher product activation across 45 Skyscanner articles" },
+    { value: "No. 1", label: "for backlinks and shares among ECF-backed digital programmes" },
+    { value: "192", label: "projects in the hydrogen tracker whose UI I designed" },
+  ],
+  contentsTitle: "Contents",
+  projectNumberLabel: "Project",
+  pageNumberLabel: "Page",
+  contactNavLabel: "Contact",
   problemLabel: "Problem",
   roleLabel: "My role",
   decisionsLabel: "Key decisions",
@@ -124,7 +150,8 @@ export const portfolioPdfContent = {
         "Motion that supports reading, not decoration.",
         "AI-assisted workflow: I build with Claude Code under a written rulebook covering plan-before-code, strict TypeScript, a definition of done and git writes reserved for me.",
       ],
-      result: "A live preview is online. Soft launch in January 2027, full launch in Q1 2027.",
+      result:
+        "A live preview is online, with a working compound interest calculator. Soft launch planned for January 2027, full launch for Q1 2027.",
       intro: {
         width: 690,
         height: 590,
@@ -156,7 +183,7 @@ export const portfolioPdfContent = {
         "Later, when a move to a headless stack was discussed, I recommended staying on WordPress: the researchers were fast and confident with it, and a migration would have cost them months for little reader benefit.",
       ],
       result:
-        "200+ publications between launch in 2021 and the end of 2025, with more backlinks and shares than any other ECF-backed digital programme. I later led the 2025 refresh, coordinating the design and development agencies.",
+        "No. 1 for backlinks and shares among ECF-backed digital programmes, with 200+ publications between launch in 2021 and the end of 2025. I later led the 2025 refresh, coordinating the design and development agencies.",
       intro: {
         width: 690,
         height: 590,
@@ -224,8 +251,8 @@ export const portfolioPdfContent = {
         height: 620,
         items: [
           { visual: "steelwatch-logos", device: "plain", x: 0, y: 0, width: 480, caption: "Logo development" },
-          { visual: "steelwatch-charts", device: "plain", x: 501, y: 0, width: 516, caption: "Transformation tracker: my layout concept, built later" },
-          { visual: "steelwatch-calculator", device: "plain", x: 0, y: 274, width: 480, caption: "Emissions calculator: my layout concept, built later" },
+          { visual: "steelwatch-charts", device: "plain", x: 501, y: 0, width: 516, caption: "Concept: transformation tracker, built after I left" },
+          { visual: "steelwatch-calculator", device: "plain", x: 0, y: 274, width: 480, caption: "Concept: emissions calculator, built after I left" },
           { visual: "steelwatch-press", device: "plain", x: 501, y: 440, width: 516, caption: "Press release" },
         ],
       },
@@ -327,7 +354,7 @@ export const portfolioPdfContent = {
         "Hydrogen's real role in the energy transition is hard to see without the full picture, cancelled projects included.",
       role: "I designed the UI for the whole tracker system, from search and filters to data tables.",
       decisions: ["A database of hydrogen projects worldwide, with cancelled ones kept visible."],
-      result: "Over 60 global media mentions.",
+      result: "A tracker now covering 192 projects, with 60+ global media mentions.",
       intro: {
         width: 690,
         height: 590,
@@ -405,6 +432,6 @@ export const portfolioPdfContent = {
     { projectId: "zero-carbon-analytics-rebrand" },
     { projectId: "skyscanner-app", visual: "skyscanner-card" },
     { projectId: "action-fc" },
-    { projectId: "nova-book" },
+    { projectId: "zukunft-sichern", context: "ECF · Die Zeit" },
   ],
 } as const satisfies PortfolioPdfContent;

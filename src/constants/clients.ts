@@ -13,10 +13,17 @@ export interface Client {
 
 export interface ClientsContent {
   readonly title: string;
+  readonly notes: Readonly<Record<string, string>>;
 }
 
 export const clientsContent = {
   title: "Worked with",
+  notes: {
+    adobe: "German UI tester · 2022–2025",
+    canva: "Content writer · 2019–2022",
+    "zeit-online": "Zukunft Sichern ads · 2020",
+    "government-of-alberta": "Protect Waters Alberta website",
+  },
 } as const satisfies ClientsContent;
 
 export const clients = [
@@ -98,6 +105,16 @@ export const clients = [
       width: 400,
       height: 192,
       displayHeight: 3,
+    },
+  },
+  {
+    id: "zeit-online",
+    name: "ZEIT ONLINE",
+    logo: {
+      src: "/images/clients/zeit-online.svg",
+      width: 346,
+      height: 37,
+      displayHeight: 1.125,
     },
   },
   {

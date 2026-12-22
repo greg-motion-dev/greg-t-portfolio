@@ -2,10 +2,11 @@ import type { Client } from "@/constants";
 
 export interface ClientCellProps {
   readonly client: Client;
+  readonly note: string | undefined;
   readonly decorative?: boolean;
 }
 
-export default function ClientCell({ client, decorative = false }: ClientCellProps) {
+export default function ClientCell({ client, note, decorative = false }: ClientCellProps) {
   const { logo } = client;
 
   return (
@@ -22,13 +23,23 @@ export default function ClientCell({ client, decorative = false }: ClientCellPro
             }}
             className="block max-w-full bg-ink-muted transition-colors duration-300 [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] group-hover/client:bg-ink motion-reduce:transition-none"
           />
-          {decorative ? null : <span className="sr-only">{client.name}</span>}
+          {decorative ? null : (
+            <span className="sr-only">{note ? `${client.name}, ${note}` : client.name}</span>
+          )}
         </>
       ) : (
         <span className="text-center font-mono text-xs tracking-widest text-ink-muted uppercase transition-colors duration-300 group-hover/client:text-ink motion-reduce:transition-none">
           {client.name}
         </span>
       )}
+      {note ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-3 bottom-3 text-center font-mono text-[0.6875rem] text-ink-muted opacity-0 transition-opacity duration-300 group-hover/client:opacity-100 motion-reduce:transition-none"
+        >
+          {note}
+        </span>
+      ) : null}
     </li>
   );
 }

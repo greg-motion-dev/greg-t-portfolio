@@ -7,6 +7,7 @@ export interface PdfMoreWorkItem {
   readonly project: Project;
   readonly image: ResolvedPortfolioImage;
   readonly roleLabel: string;
+  readonly context: string | undefined;
 }
 
 export interface PdfMoreWorkProps {
@@ -33,7 +34,7 @@ export default function PdfMoreWork({ title, items }: PdfMoreWorkProps) {
             <p
               className={`mt-2.5 font-mono text-[11px] ${accentTextClasses[disciplineAccent[item.project.discipline]]}`}
             >
-              {[item.roleLabel, item.project.year, item.project.context].filter(Boolean).join(" · ")}
+              {[item.roleLabel, item.project.year, item.context].filter(Boolean).join(" · ")}
             </p>
             <h3 className="mt-0.5 text-[15px] leading-snug font-bold text-ink">
               {item.project.title}

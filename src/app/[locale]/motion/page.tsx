@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   motionPortfolioContent,
@@ -93,6 +94,12 @@ export default async function MotionPage() {
               </h1>
               <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-pretty text-ink-muted md:mt-6 md:text-base">
                 {content.intro}
+              </p>
+              <p className="pointer-events-auto mt-3 max-w-2xl text-sm text-pretty text-ink-muted">
+                {content.designEngineerLink.lead}{" "}
+                <Link href={content.designEngineerLink.homeHref} className="focus-ring text-ink underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-ink">
+                  {content.designEngineerLink.homeLabel}
+                </Link>
               </p>
               <ul className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 {content.categories.map((category) => (

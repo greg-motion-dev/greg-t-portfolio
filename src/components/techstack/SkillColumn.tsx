@@ -4,14 +4,15 @@ import { accentBgClasses, accentTextClasses } from "@/components/ui/accentClasse
 
 export interface SkillColumnProps {
   readonly group: SkillGroup;
+  readonly className?: string;
 }
 
-export default function SkillColumn({ group }: SkillColumnProps) {
+export default function SkillColumn({ group, className = "" }: SkillColumnProps) {
   const { discipline } = group;
   const titleId = `skills-${group.id}`;
 
   return (
-    <li className="relative bg-canvas px-5 pt-10 pb-12 md:px-6">
+    <li className={`relative bg-canvas px-5 pt-10 pb-12 md:px-6 ${className}`}>
       <span
         aria-hidden="true"
         className={`absolute inset-x-0 top-0 h-0.5 ${discipline ? accentBgClasses[disciplineAccent[discipline]] : "bg-ink"}`}

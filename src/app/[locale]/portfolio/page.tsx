@@ -18,6 +18,7 @@ import { displayDomain } from "@/lib/displayDomain";
 import { coverImageOf, requireProject, resolvePortfolioImage } from "@/lib/portfolioImage";
 import PdfCaseStudy from "@/components/portfolio/PdfCaseStudy";
 import PdfContact from "@/components/portfolio/PdfContact";
+import PdfContents, { type PdfContentsEntry } from "@/components/portfolio/PdfContents";
 import PdfCover from "@/components/portfolio/PdfCover";
 import PdfDesignBoard from "@/components/portfolio/PdfDesignBoard";
 import { accentTextClasses } from "@/components/ui/accentClasses";
@@ -85,18 +86,16 @@ export default async function PortfolioPage() {
     result: content.resultLabel,
   };
 
-  const slides: ReactNode[] = [];
+  const padded = (value: number): string => String(value).padStart(2, "0");
+  const projectLabel = (index: number): string =>
+    `${content.projectNumberLabel} ${padded(index)}`;
+  const slides: { key: string; children: ReactNode; showFooter: boolean }[] = [];
+  const contentsEntries: PdfContentsEntry[] = [];
   const addSlide = (key: string, children: ReactNode, showFooter = true): void => {
-    slides.push(
-      <PdfSlide
-        key={key}
-        pageNumber={slides.length + 1}
-        footerLabel={footerLabel}
-        showFooter={showFooter}
-      >
-        {children}
-      </PdfSlide>,
-    );
+    slides.push({ key, children, showFooter });
+  };
+  const addEntry = (entry: Omit<PdfContentsEntry, "page">): void => {
+    contentsEntries.push({ ...entry, page: slides.length + 1 });
   };
 
   addSlide(
@@ -105,9 +104,14 @@ export default async function PortfolioPage() {
       label={content.coverLabel}
       name={profile.name}
       role={content.coverRole}
+      proofPoints={content.proofPoints}
+      email={ui.contact.email}
+      website={{ label: profile.website.label, href: profile.website.href }}
     />,
     false,
   );
+  const contentsIndex = slides.length;
+  addSlide("contents", null);
 
   let projectIndex = 0;
   for (const caseStudy of content.caseStudies) {
@@ -125,12 +129,18 @@ export default async function PortfolioPage() {
     const domain = liveDomainOf(project);
     const roleLabel = ui.roleLabels[project.role];
     const links = projectLinks(project, caseLink);
+    addEntry({
+      key: project.id,
+      title: project.title,
+      number: padded(projectIndex),
+      accentClassName: accentTextClasses[disciplineAccent[project.discipline]],
+    });
     if (caseStudy.layout === "spread") {
       addSlide(
         `${project.id}-intro`,
         <PdfProjectIntro
           project={project}
-          index={projectIndex}
+          indexLabel={projectLabel(projectIndex)}
           eraLabel={ui.eraLabels[project.era]}
           roleLabel={roleLabel}
           links={links}
@@ -143,7 +153,7 @@ export default async function PortfolioPage() {
       `${project.id}-story`,
       <PdfCaseStudy
         project={project}
-        index={projectIndex}
+        indexLabel={projectLabel(projectIndex)}
         caseStudy={caseStudy}
         labels={labels}
         stage={caseStudy.layout === "spread" ? caseStudy.detail : caseStudy.intro}
@@ -169,17 +179,24 @@ export default async function PortfolioPage() {
 
   projectIndex += 1;
   const filmProject = requireProject(projects, content.film.projectId);
+  addEntry({
+    key: filmProject.id,
+    title: filmProject.title,
+    number: padded(projectIndex),
+    accentClassName: accentTextClasses[disciplineAccent[filmProject.discipline]],
+  });
   addSlide(
     "film",
     <PdfFilm
       project={filmProject}
-      index={projectIndex}
+      indexLabel={projectLabel(projectIndex)}
       roleLabel={ui.roleLabels[filmProject.role]}
       stills={resolveScreens(content.film.stills, projects)}
       links={projectLinks(filmProject, [])}
     />,
   );
 
+  addEntry({ key: "motion", title: content.motion.title });
   addSlide(
     "motion",
     <PdfMotion
@@ -207,11 +224,12 @@ export default async function PortfolioPage() {
     />,
   );
 
+  addEntry({ key: "more-work", title: content.moreWorkTitle });
   addSlide(
     "more-work",
     <PdfMoreWork
       title={content.moreWorkTitle}
-      items={content.moreWork.map(({ projectId, visual }) => {
+      items={content.moreWork.map(({ projectId, visual, context }) => {
         const project = requireProject(projects, projectId);
         return {
           project,
@@ -219,11 +237,13 @@ export default async function PortfolioPage() {
             ? { ...portfolioVisuals[visual], frame: "none" }
             : coverImageOf(project),
           roleLabel: ui.roleLabels[project.role],
+          context: context ?? project.context,
         };
       })}
     />,
   );
 
+  addEntry({ key: "contact", title: content.contactNavLabel });
   addSlide(
     "contact",
     <PdfContact
@@ -239,7 +259,25 @@ export default async function PortfolioPage() {
     <main
       className={`${pdfSans.variable} ${pdfMono.variable} flex flex-col items-center gap-10 bg-black py-10 font-sans print:gap-0 print:bg-canvas print:py-0`}
     >
-      {slides}
+      {slides.map((slide, index) => (
+        <PdfSlide
+          key={slide.key}
+          pageLabel={`${content.pageNumberLabel} ${padded(index + 1)}`}
+          footerLabel={footerLabel}
+          showFooter={slide.showFooter}
+        >
+          {index === contentsIndex ? (
+            <PdfContents
+              title={content.contentsTitle}
+              projectNumberLabel={content.projectNumberLabel}
+              pageNumberLabel={content.pageNumberLabel}
+              entries={contentsEntries}
+            />
+          ) : (
+            slide.children
+          )}
+        </PdfSlide>
+      ))}
     </main>
   );
 }
