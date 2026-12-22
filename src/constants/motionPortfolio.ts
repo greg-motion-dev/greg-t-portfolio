@@ -96,6 +96,11 @@ export interface MotionPortfolioContent {
   readonly label: string;
   readonly role: string;
   readonly intro: string;
+  readonly designEngineerLink: {
+    readonly lead: string;
+    readonly homeLabel: string;
+    readonly homeHref: string;
+  };
   readonly categories: readonly MotionCategory[];
   readonly ctaLabel: string;
   readonly storyLabels: {
@@ -134,6 +139,11 @@ export const motionPortfolioContent = {
   role: "Motion Designer & Video Editor",
   intro:
     "I make ad video and explainers for social channels in multiple languages, and build templates so one idea can be tested in many variants.",
+  designEngineerLink: {
+    lead: "Also a Design Engineer,",
+    homeLabel: "see my front-end and UI work",
+    homeHref: "/",
+  },
   categories: [
     { id: "ad-creative", label: "Ad creative", shape: "square", accent: "yellow" },
     { id: "explainers", label: "Explainers", shape: "diamond", accent: "teal" },
@@ -159,6 +169,8 @@ export const motionPortfolioContent = {
       role: "Designed & animated",
       summary:
         "Short German how-to videos for Skyscanner’s German-speaking market, each explaining one app feature, from price alerts to the “everywhere” search. Concept, animation and sound design by me, as part of a series.",
+      result:
+        "In the same role, I raised product activation 81% across 45 articles on near-flat traffic by redesigning them with interactive buttons, tables and highlight boxes.",
       tools: ["After Effects", "Illustrator", "Photoshop", "Audacity"],
       links: [],
       media: [
@@ -188,7 +200,7 @@ export const motionPortfolioContent = {
           "Built every frame around Facebook’s safe zones and its rules for text on images.",
         ],
         result:
-          "The campaign results are confidential and were not shared with me. What carried over is the setup: one fixed template that produced every test variant.",
+          "Delivered the brand, one After Effects template and the landing page for four two-week flights from August to December 2020; every 9:16 test variant came from that one template. The campaign results are confidential and were not shared with me.",
       },
       tools: ["After Effects", "Illustrator", "Photoshop"],
       links: [],
@@ -337,7 +349,7 @@ export const motionPortfolioContent = {
       id: "propriopoly",
       category: "ad-creative",
       title: "Propriopoly",
-      meta: "2025 · 4:5 · Illustrator",
+      meta: "2025 · Static carousel · 4:5 · Illustrator",
       text: "Carousel ads for a France-based fact-check group: a board-game parody explaining how a housing law change lets landlords of badly insulated flats keep renting them out.",
       media: [
         { kind: "image", id: "propriopoly-1", width: 1024, height: 1280, label: "Cover", alt: "Propriopoly title card with a moustached landlord over a pile of banknotes" },
