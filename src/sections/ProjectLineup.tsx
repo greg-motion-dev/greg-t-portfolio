@@ -5,6 +5,7 @@ import {
   topProjectIds,
   workFilterOrder,
   type Project,
+  type RoleProfile,
   type WorkFilter,
 } from "@/constants";
 import { getProjects } from "@/i18n/content";
@@ -18,31 +19,60 @@ import HairlineGrid from "@/components/ui/HairlineGrid";
 const ctaSpanClasses =
   "md:[grid-column:span_var(--work-cta-md)] xl:[grid-column:span_var(--work-cta-xl)]";
 
-function filterTokensOf(project: Project): readonly WorkFilter[] {
+function filterTokensOf(project: Project, topIds: readonly string[]): readonly WorkFilter[] {
   const disciplines = [project.discipline, ...(project.alsoIn ?? [])];
-  return topProjectIds.includes(project.id) ? ["featured", ...disciplines] : disciplines;
+  return topIds.includes(project.id) ? ["featured", ...disciplines] : disciplines;
 }
 
-function matchesFilter(project: Project, filter: WorkFilter): boolean {
-  return filter === "all" || filterTokensOf(project).includes(filter);
+function rankOf(order: readonly string[], id: string): number {
+  const index = order.indexOf(id);
+  return index === -1 ? order.length : index;
 }
 
-export default async function ProjectLineup() {
+function featuredFor(projects: readonly Project[], roleProfile: RoleProfile | undefined): readonly Project[] {
+  const featured = projects.filter((project) => project.featured);
+  if (!roleProfile) return featured;
+  const order = roleProfile.featuredOrder;
+  const overrides: Readonly<Record<string, string>> = roleProfile.summaryOverrides;
+  return featured
+    .map((project, index) => ({ project, index }))
+    .sort((a, b) => rankOf(order, a.project.id) - rankOf(order, b.project.id) || a.index - b.index)
+    .map(({ project }) => {
+      const summary = overrides[project.id];
+      return summary ? { ...project, summary } : project;
+    });
+}
+
+export interface ProjectLineupProps {
+  readonly roleProfile?: RoleProfile;
+}
+
+export default async function ProjectLineup({ roleProfile }: ProjectLineupProps) {
   const ui = await getUi();
-  const projects = await getProjects();
-  const featured: readonly Project[] = projects.filter((project) => project.featured);
+  const projects = (await getProjects()).filter(
+    (project) =>
+      (project.roleProfileId === undefined || project.roleProfileId === roleProfile?.id) &&
+      !(project.mainPageOnly && roleProfile),
+  );
+  const featured = featuredFor(projects, roleProfile);
+  const topIds = roleProfile?.featuredOrder ?? topProjectIds;
+  const matchesFilter = (project: Project, filter: WorkFilter): boolean =>
+    filter === "all" || filterTokensOf(project, topIds).includes(filter);
   const githubLink = profile.links.find((link) => link.kind === "github");
   const githubExtras = projects.flatMap((project) => {
     const repo = project.links.find((link) => link.kind === "repo");
     return !project.featured && repo ? [{ title: project.title, href: repo.href }] : [];
   });
 
+  const filterOrder: readonly WorkFilter[] = roleProfile?.disciplineOrder
+    ? ["featured", "all", ...roleProfile.disciplineOrder]
+    : workFilterOrder;
   const filterLabels: Readonly<Record<WorkFilter, string>> = {
     featured: ui.lineup.featuredFilterLabel,
     all: ui.lineup.allFilterLabel,
     ...disciplineLabels,
   };
-  const views: readonly WorkFilterView[] = workFilterOrder.map((filter) => ({
+  const views: readonly WorkFilterView[] = filterOrder.map((filter) => ({
     filter,
     label: filterLabels[filter],
     count: featured.filter((project) => matchesFilter(project, filter)).length,
@@ -66,7 +96,7 @@ export default async function ProjectLineup() {
             <ProjectCard
               key={project.id}
               project={project}
-              filterTokens={filterTokensOf(project).join(" ")}
+              filterTokens={filterTokensOf(project, topIds).join(" ")}
             />
           ))}
           {githubLink ? (

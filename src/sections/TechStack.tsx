@@ -1,24 +1,28 @@
-import { workingKnowledgeSkills, type SkillGroup } from "@/constants";
+import { workingKnowledgeSkills, type RoleProfile, type SkillGroup } from "@/constants";
 import { getSkillGroups } from "@/i18n/content";
 import { getUi } from "@/i18n/getUi";
 import SkillColumn from "@/components/techstack/SkillColumn";
 import HairlineGrid from "@/components/ui/HairlineGrid";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-const workingKnowledge = new Set<string>(workingKnowledgeSkills);
-
-function coreGroupOf({ id, title, discipline, skills }: SkillGroup): SkillGroup {
-  return { id, title, discipline, skills: skills.filter((skill) => !workingKnowledge.has(skill)) };
+function coreGroupOf({ id, title, discipline, skills }: SkillGroup, secondary: ReadonlySet<string>): SkillGroup {
+  return { id, title, discipline, skills: skills.filter((skill) => !secondary.has(skill)) };
 }
 
-export default async function TechStack() {
+export interface TechStackProps {
+  readonly roleProfile?: RoleProfile;
+}
+
+export default async function TechStack({ roleProfile }: TechStackProps) {
   const ui = await getUi();
-  const skillGroups = (await getSkillGroups()).map(coreGroupOf);
+  const secondarySkills = [...workingKnowledgeSkills, ...(roleProfile?.workingKnowledgeExtras ?? [])];
+  const secondary = new Set<string>(secondarySkills);
+  const skillGroups = (await getSkillGroups()).map((group) => coreGroupOf(group, secondary));
   const workingKnowledgeGroup: SkillGroup = {
     id: "working-knowledge",
     title: ui.techStack.workingKnowledgeTitle,
     discipline: null,
-    skills: workingKnowledgeSkills,
+    skills: secondarySkills,
   };
   return (
     <section id="techstack" aria-labelledby="techstack-title" className="pt-16 md:pt-20">

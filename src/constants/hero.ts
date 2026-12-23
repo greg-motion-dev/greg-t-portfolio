@@ -45,6 +45,7 @@ export const heroCtas = [
 ] as const satisfies readonly HeroCta[];
 
 export interface HeroPortrait {
+  readonly backdrop: string;
   readonly src: string;
   readonly alt: string;
   readonly width: number;
@@ -56,6 +57,7 @@ export const heroPortrait = {
   alt: "Portrait of Greg Telakis",
   width: 832,
   height: 832,
+  backdrop: "#faae06",
 } as const satisfies HeroPortrait;
 
 export const heroGreeting = "Ahoi! My name is Greg.";

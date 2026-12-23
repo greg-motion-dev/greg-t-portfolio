@@ -1,8 +1,10 @@
 "use client";
 
-import { Suspense, useRef, type ReactNode } from "react";
+import { Suspense, useRef, type ReactNode, type RefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import type { Group } from "three";
+import type { AccentColor } from "@/constants";
+import type { PortraitMorph } from "@/components/hero/portraitMorph";
 import { useBrandColors } from "@/hooks/useBrandColors";
 import OrbitInteraction from "./OrbitInteraction";
 import OrbitRing from "./OrbitRing";
@@ -10,10 +12,10 @@ import PortraitOccluder from "./PortraitOccluder";
 import PortraitShadow from "./PortraitShadow";
 import Starfield from "./Starfield";
 import {
-  orbitRings,
   orbitScene,
   layoutRingScale,
   ringRadiusScale,
+  ringsForTint,
   type OrbitLayout,
 } from "./orbitConfig";
 
@@ -22,6 +24,9 @@ export interface OrbitalCanvasProps {
   readonly interactive: boolean;
   readonly active: boolean;
   readonly layout: OrbitLayout;
+  readonly tint: AccentColor;
+  readonly tintSeconds: number;
+  readonly portraitMorph: RefObject<PortraitMorph>;
   readonly onReady: () => void;
   readonly onFirstInteraction: () => void;
 }
@@ -64,6 +69,9 @@ export default function OrbitalCanvas({
   interactive,
   active,
   layout,
+  tint,
+  tintSeconds,
+  portraitMorph,
   onReady,
   onFirstInteraction,
 }: OrbitalCanvasProps) {
@@ -86,14 +94,18 @@ export default function OrbitalCanvas({
     >
       <Suspense fallback={null}>
         <Starfield animate={animate} glintTint={colors.yellow} />
-        <PortraitOccluder />
-        <PortraitShadow colors={colors} animate={animate} />
+        <PortraitOccluder morph={portraitMorph} />
+        <PortraitShadow glowColor={colors[tint]} tintSeconds={tintSeconds} morph={portraitMorph} animate={animate} />
         <group scale={layoutRingScale(layout)}>
           <IntroGroup animate={animate}>
-            {orbitRings.map((ring) => (
-              <group key={ring.discipline} scale={ringRadiusScale(ring, layout)}>
-                <OrbitRing ring={ring} colors={colors} animate={animate} />
-              </group>
+            {ringsForTint(tint).map((ring) => (
+              <OrbitRing
+                key={ring.discipline}
+                ring={ring}
+                radiusScale={ringRadiusScale(ring, layout)}
+                colors={colors}
+                animate={animate}
+              />
             ))}
           </IntroGroup>
         </group>

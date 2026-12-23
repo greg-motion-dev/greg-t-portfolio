@@ -95,12 +95,11 @@ export default async function ProjectCard({ project, filterTokens }: ProjectCard
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(link.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                       className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink-muted uppercase transition-colors hover:text-ink motion-reduce:transition-none"
                     >
                       {link.label}
-                      <ProjectLinkArrow trigger="card" />
+                      <ProjectLinkArrow trigger="card" destination={link.href.startsWith("/") ? "internal" : "external"} />
                     </a>
                   </li>
                 ))}

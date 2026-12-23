@@ -18,7 +18,7 @@ export default async function AlsoList() {
         <ul className="mt-3 flex flex-col gap-3">
           {freelance.map((entry) => (
             <li key={entry.id}>
-              <p className="text-ink">
+              <p className="text-balance text-ink">
                 <span className="font-bold">{entry.client}</span> ·{" "}
                 <span className="text-ink-muted">{entry.role}</span>
               </p>

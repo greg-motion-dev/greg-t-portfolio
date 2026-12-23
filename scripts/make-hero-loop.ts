@@ -14,34 +14,35 @@ interface CropBox {
 interface LoopSegment {
   readonly source: string;
   readonly start: number;
+  readonly seconds?: number;
+  readonly still?: boolean;
   readonly crop?: CropBox;
   readonly invert?: boolean;
   readonly contrast?: number;
   readonly brightness?: number;
 }
 
-interface Rgb {
-  readonly r: number;
-  readonly g: number;
-  readonly b: number;
-}
-
-const segments = [
+const segments: readonly LoopSegment[] = [
   { source: "08_Drakensang_Online/videoplayback (2).mp4", start: 0.2 },
   { source: "10_Meliore_Polycrisis/polycrisis_logo_intro.mp4", start: 5, crop: { width: 220, height: 220, x: 490, y: 0 }, invert: true },
   { source: "03_GSCC_Stop_Pointless_Business_Flights_2021/SPBF_Can_Big_Tech_Stop_Flying_Explainer_1x1.mp4", start: 54.5, crop: { width: 680, height: 680, x: 200, y: 50 }, contrast: 1.8, brightness: -0.1 },
   { source: "04_GSCC_Lancet_Countdown_2020_CHECK_ROLE/GENERICS_OAKLAND.mp4", start: 62 },
   { source: "08_Drakensang_Online/videoplayback (2).mp4", start: 14, crop: { width: 560, height: 306, x: 40, y: 0 } },
   { source: "05_NEXR_Show_Promos_2021/NEXR_Show_Promo_APR27_1x1.mp4", start: 7.2 },
-] as const satisfies readonly LoopSegment[];
+];
 
 const segmentSeconds = 2.4;
+const portrait: LoopSegment = {
+  source: join("public", "images", "profile.jpg"),
+  start: 0,
+  seconds: 3.2,
+  still: true,
+  contrast: 1.7,
+  brightness: 0.22,
+};
+const loopSegments = [...segments, portrait];
 const fadeSeconds = 0.3;
 const edge = 720;
-const posterSegment = 5;
-const posterAt = segmentSeconds * (posterSegment + 0.5);
-const shadow: Rgb = { r: 7, g: 7, b: 9 };
-const highlight: Rgb = { r: 243, g: 180, b: 63 };
 const maxLoopBytes = 2 * 1024 * 1024;
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -50,7 +51,7 @@ const { values: options } = parseArgs({
   options: {
     source: {
       type: "string",
-      default: join(homedir(), "Desktop", "portfolio-content", "Motion_Portfolio_Greg_Telakis"),
+      default: join(homedir(), "Desktop", "portfolio-content", "Profile Motion Designer"),
     },
     out: { type: "string", default: join(projectRoot, "public", "media", "motion") },
   },
@@ -63,16 +64,16 @@ function run(args: readonly string[]): void {
   }
 }
 
-function sourcePath(relative: string): string {
-  const path = join(options.source, relative);
+function secondsOf(segment: LoopSegment): number {
+  return segment.seconds ?? segmentSeconds;
+}
+
+function sourcePath({ source, still }: LoopSegment): string {
+  const path = join(still ? projectRoot : options.source, source);
   if (!existsSync(path)) {
     throw new Error(`Source not found: ${path}`);
   }
   return path;
-}
-
-function channelMap(from: number, to: number): string {
-  return `${from}+val*${to - from}/255`;
 }
 
 function frameFilters(crop: CropBox | undefined): readonly string[] {
@@ -93,18 +94,10 @@ function segmentFilter(segment: LoopSegment, index: number): string {
     ...(segment.invert ? ["negate"] : []),
     `eq=contrast=${segment.contrast ?? 1.15}:brightness=${segment.brightness ?? 0}`,
     `fade=t=in:st=0:d=${fadeSeconds}`,
-    `fade=t=out:st=${segmentSeconds - fadeSeconds}:d=${fadeSeconds}`,
+    `fade=t=out:st=${secondsOf(segment) - fadeSeconds}:d=${fadeSeconds}`,
     "setsar=1",
   ];
   return `[${index}:v]${steps.join(",")}[s${index}]`;
-}
-
-function duotoneFilter(): string {
-  return [
-    "format=rgb24",
-    `lutrgb=r='${channelMap(shadow.r, highlight.r)}':g='${channelMap(shadow.g, highlight.g)}':b='${channelMap(shadow.b, highlight.b)}'`,
-    "format=yuv420p",
-  ].join(",");
 }
 
 function sizeLabel(path: string): string {
@@ -117,14 +110,18 @@ function sizeLabel(path: string): string {
 
 mkdirSync(options.out, { recursive: true });
 
-const inputs = segments.flatMap((segment) => [
-  "-ss", String(segment.start), "-t", String(segmentSeconds), "-i", sourcePath(segment.source),
+const inputs = loopSegments.flatMap((segment) => [
+  ...(segment.still ? ["-loop", "1", "-framerate", "30"] : ["-ss", String(segment.start)]),
+  "-t", String(secondsOf(segment)), "-i", sourcePath(segment),
 ]);
-const labels = segments.map((_, index) => `[s${index}]`).join("");
+const labels = loopSegments.map((_, index) => `[s${index}]`).join("");
 const graph = [
-  ...segments.map(segmentFilter),
-  `${labels}concat=n=${segments.length}:v=1:a=0,${duotoneFilter()}[loop]`,
+  ...loopSegments.map(segmentFilter),
+  `${labels}concat=n=${loopSegments.length}:v=1:a=0,format=yuv420p[loop]`,
 ].join(";");
+
+const portraitStart = segments.reduce((total, segment) => total + secondsOf(segment), 0);
+const posterAt = portraitStart + secondsOf(portrait) / 2;
 
 const mp4 = join(options.out, "hero-loop.mp4");
 const webm = join(options.out, "hero-loop.webm");

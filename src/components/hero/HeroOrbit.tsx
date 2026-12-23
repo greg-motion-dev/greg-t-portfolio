@@ -23,7 +23,11 @@ const canvasVisibilityClasses = {
   hidden: "opacity-0",
 } as const;
 
-export default function HeroOrbit() {
+export interface HeroOrbitProps {
+  readonly tintSeconds?: number;
+}
+
+export default function HeroOrbit({ tintSeconds = 1.5 }: HeroOrbitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef);
   const reducedMotion = useReducedMotion();
@@ -32,7 +36,7 @@ export default function HeroOrbit() {
   const narrowViewport = !useMediaQuery("(min-width: 24rem)");
   const layout: OrbitLayout = wideViewport ? "wide" : narrowViewport ? "narrow" : "compact";
   const webGLSupported = useWebGLSupport();
-  const { ready, markReady, markInteracted } = useOrbitState();
+  const { ready, tint, portraitMorph, markReady, markInteracted } = useOrbitState();
   const interactive = webGLSupported && finePointer;
 
   return (
@@ -52,6 +56,9 @@ export default function HeroOrbit() {
             interactive={interactive}
             active={inView}
             layout={layout}
+            tint={tint}
+            tintSeconds={tintSeconds}
+            portraitMorph={portraitMorph}
             onReady={markReady}
             onFirstInteraction={markInteracted}
           />

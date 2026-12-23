@@ -58,6 +58,12 @@ export const uiContentDe = {
   hero: {
     greeting: "Moin! Ich bin Greg.",
     intro: heroIntroDe,
+    metrics: [
+      { value: "192", label: "Projekte im Wasserstoff-Tracker, dessen UI ich gestaltet habe" },
+      { value: "200+", label: "Publikationen auf Zero Carbon Analytics, ganz ohne Code veröffentlicht" },
+      { value: "81 %", label: "mehr Produktaktivierungen in 45 Skyscanner-Artikeln" },
+      { value: "Platz 1", label: "bei Backlinks & Shares unter ECF-unterstützten Digitalprogrammen" },
+    ],
     ctas: [
       { ...workCta, label: "Projekte ansehen" },
       { ...resumeCta, label: "Lebenslauf", href: "/greg-telakis-cv-de.pdf" },
@@ -84,6 +90,16 @@ export const uiContentDe = {
       canva: "Content Writer · 2019–2022",
       "zeit-online": "Zukunft-Sichern-Anzeigen · 2020",
       "government-of-alberta": "Website Protect Waters Alberta",
+      skyscanner: "Web & Content Lead, Blogs · 2016–2020",
+      bigpoint: "Digital Media Creative · 2013–2016",
+      "edinburgh-international-film-festival": "Projection Mapping Atmosphere:Hellboy · 2012",
+      "lancet-countdown": "Erklärvideos · 2021",
+      "city-of-edinburgh-council": "Projection Mapping Inspiration:Burns · 2012",
+      "european-climate-foundation": "Teamleitung Mediendesign & Web · 2020–2023",
+      "zero-carbon-analytics": "Erste Website gestaltet & gebaut · 2021",
+      steelwatch: "Marke & Website gestaltet · 2023",
+      "gas-outlook": "Vom ersten Build bis zum Redesign geleitet",
+      "hydrogen-science-coalition": "UI des Wasserstoff-Trackers gestaltet · 2025",
     },
   },
   techStack: {
@@ -122,18 +138,21 @@ export const uiContentDe = {
   },
   disciplinesAriaLabel: "Disziplinen",
   eraLabels: {
+    travel: "Reisen",
     professional: "Forschung & Politik",
     product: "Produkt & Marke",
     installation: "3D & Projektion",
     engineering: "Code & Motion",
   },
   roleLabels: {
+    "led-with-team": "Geleitet, im Team",
     built: "Entwickelt",
     "designed-and-built": "Gestaltet & entwickelt",
     designed: "Gestaltet",
     led: "Geleitet",
     "edited-and-animated": "Geschnitten & animiert",
     "designed-and-animated": "Gestaltet & animiert",
+    "designed-and-directed": "Design & Regie",
   },
   cvPage: {
     documentTitle: "Lebenslauf | Greg Telakis",

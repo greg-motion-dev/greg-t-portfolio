@@ -23,6 +23,16 @@ export const clientsContent = {
     canva: "Content writer · 2019–2022",
     "zeit-online": "Zukunft Sichern ads · 2020",
     "government-of-alberta": "Protect Waters Alberta website",
+    skyscanner: "Web & content lead, blogs · 2016–2020",
+    bigpoint: "Digital media creative · 2013–2016",
+    "edinburgh-international-film-festival": "Atmosphere:Hellboy projection mapping · 2012",
+    "lancet-countdown": "Explainer videos · 2021",
+    "city-of-edinburgh-council": "Inspiration:Burns projection mapping · 2012",
+    "european-climate-foundation": "Team lead media design & web · 2020–2023",
+    "zero-carbon-analytics": "Original site designed & built · 2021",
+    steelwatch: "Brand & website designed · 2023",
+    "gas-outlook": "Led from first build to redesign",
+    "hydrogen-science-coalition": "Hydrogen tracker UI designed · 2025",
   },
 } as const satisfies ClientsContent;
 

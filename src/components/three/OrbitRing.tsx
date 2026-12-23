@@ -1,61 +1,92 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useFrame, useThree } from "@react-three/fiber";
 import {
   BoxGeometry,
   OctahedronGeometry,
   TetrahedronGeometry,
   TorusGeometry,
   type BufferGeometry,
+  type Group,
   type Mesh,
   type ShaderMaterial,
 } from "three";
 import { disciplineAccent, disciplineShape, type DisciplineShape } from "@/constants";
 import type { BrandColors } from "@/hooks/useBrandColors";
 import { createFresnelMaterial } from "@/shaders/fresnel";
-import { createOrbitTrail } from "@/shaders/orbitTrail";
+import { createOrbitTrail, orbitTrailMaxBodies } from "@/shaders/orbitTrail";
 import { orbitScene, type OrbitRingConfig } from "./orbitConfig";
 
 export interface OrbitRingProps {
   readonly ring: OrbitRingConfig;
+  readonly radiusScale: number;
   readonly colors: BrandColors;
   readonly animate: boolean;
 }
 
+interface OrbitPlacement {
+  radius: number;
+  tilt: number;
+  roll: number;
+  speed: number;
+  phase: number;
+  bodyCount: number;
+  bodySize: number;
+}
+
 const bodyGeometryFactories = {
-  square: (size: number) => new BoxGeometry(size, size, size),
-  diamond: (size: number) => new OctahedronGeometry(size * 0.72),
-  triangle: (size: number) => new TetrahedronGeometry(size * 0.8),
-} as const satisfies Record<DisciplineShape, (size: number) => BufferGeometry>;
+  square: () => new BoxGeometry(1, 1, 1),
+  diamond: () => new OctahedronGeometry(0.72),
+  triangle: () => new TetrahedronGeometry(0.8),
+} as const satisfies Record<DisciplineShape, () => BufferGeometry>;
 
 const fullTurn = Math.PI * 2;
 const degreesToRadians = (degrees: number): number => (degrees * Math.PI) / 180;
 
-export default function OrbitRing({ ring, colors, animate }: OrbitRingProps) {
+function placementOf(ring: OrbitRingConfig, radiusScale: number): OrbitPlacement {
+  return {
+    radius: ring.radius * radiusScale,
+    tilt: degreesToRadians(ring.tiltDeg),
+    roll: degreesToRadians(ring.rollDeg),
+    speed: ring.speed,
+    phase: ring.phase,
+    bodyCount: ring.bodyCount,
+    bodySize: ring.bodySize * radiusScale,
+  };
+}
+
+export default function OrbitRing({ ring, radiusScale, colors, animate }: OrbitRingProps) {
+  const [initialPlacement] = useState(() => placementOf(ring, radiusScale));
+  const placementRef = useRef<OrbitPlacement>({ ...initialPlacement });
+  const travelRef = useRef(0);
+  const groupRef = useRef<Group>(null);
   const bodyRefs = useRef<(Mesh | null)[]>([]);
   const ringRef = useRef<Mesh<TorusGeometry, ShaderMaterial>>(null);
+  const invalidate = useThree((state) => state.invalidate);
   const color = colors[disciplineAccent[ring.discipline]];
 
   const resources = useMemo(
     () => ({
-      ringGeometry: new TorusGeometry(ring.radius, orbitScene.ringTube, 8, 256),
+      ringGeometry: new TorusGeometry(1, orbitScene.ringTube, 8, 256),
       ringTrail: createOrbitTrail({
         color,
         opacity: orbitScene.ringOpacity,
         pathOpacity: orbitScene.pathOpacity,
-        phase: ring.phase,
-        speed: ring.speed,
-        bodyCount: ring.bodyCount,
+        phase: initialPlacement.phase,
+        speed: initialPlacement.speed,
+        bodyCount: initialPlacement.bodyCount,
         hold: orbitScene.trailHold,
         fade: orbitScene.trailFade,
-        radius: ring.radius,
+        radius: initialPlacement.radius,
         depthFade: orbitScene.pathDepthFade,
       }),
-      bodyGeometry: bodyGeometryFactories[disciplineShape[ring.discipline]](ring.bodySize),
+      bodyGeometry: bodyGeometryFactories[disciplineShape[ring.discipline]](),
       bodyMaterial: createFresnelMaterial(color),
     }),
-    [color, ring.radius, ring.bodySize, ring.discipline, ring.phase, ring.speed, ring.bodyCount],
+    [color, ring.discipline, initialPlacement],
   );
 
   useEffect(
@@ -68,18 +99,43 @@ export default function OrbitRing({ ring, colors, animate }: OrbitRingProps) {
     [resources],
   );
 
-  useFrame((state) => {
+  useGSAP(
+    () => {
+      gsap.to(placementRef.current, {
+        ...placementOf(ring, radiusScale),
+        duration: animate ? orbitScene.ringSwapDuration : 0,
+        ease: "sine.inOut",
+        overwrite: true,
+        onComplete: () => invalidate(),
+      });
+    },
+    { dependencies: [ring.radius, ring.discipline, radiusScale, animate, invalidate] },
+  );
+
+  useFrame((state, delta) => {
+    const placement = placementRef.current;
     const time = animate ? state.clock.elapsedTime : 0;
-    const timeUniform = ringRef.current?.material.uniforms.uTime;
-    if (timeUniform !== undefined) {
-      timeUniform.value = time;
+    if (animate) {
+      travelRef.current += delta * placement.speed;
+    }
+    const leadAngle = placement.phase + travelRef.current;
+    groupRef.current?.rotation.set(placement.tilt, 0, placement.roll);
+    const uniforms = ringRef.current?.material.uniforms;
+    if (uniforms?.uPhase && uniforms.uSpeed && uniforms.uBodyCount && uniforms.uRadius) {
+      uniforms.uPhase.value = leadAngle;
+      uniforms.uSpeed.value = placement.speed;
+      uniforms.uBodyCount.value = placement.bodyCount;
+      uniforms.uRadius.value = placement.radius;
     }
     bodyRefs.current.forEach((body, index) => {
       if (body === null) {
         return;
       }
-      const angle = ring.phase + (index * fullTurn) / ring.bodyCount + time * ring.speed;
-      body.position.set(Math.cos(angle) * ring.radius, Math.sin(angle) * ring.radius, 0);
+      const presence = Math.min(Math.max(placement.bodyCount - index, 0), 1);
+      const angle = leadAngle + (index * fullTurn) / placement.bodyCount;
+      body.visible = presence > 0;
+      body.scale.setScalar(Math.max(placement.bodySize * presence, 0.0001));
+      body.position.set(Math.cos(angle) * placement.radius, Math.sin(angle) * placement.radius, 0);
       body.rotation.set(
         index + time * orbitScene.bodySpin,
         index * 0.5 + time * orbitScene.bodySpin * 0.7,
@@ -89,13 +145,9 @@ export default function OrbitRing({ ring, colors, animate }: OrbitRingProps) {
   });
 
   return (
-    <group
-      rotation={[degreesToRadians(ring.tiltDeg), 0, degreesToRadians(ring.rollDeg), "ZYX"]}
-    >
-      <mesh
-        ref={ringRef}
-        geometry={resources.ringGeometry} material={resources.ringTrail.material} />
-      {Array.from({ length: ring.bodyCount }, (_, index) => (
+    <group ref={groupRef} rotation={[initialPlacement.tilt, 0, initialPlacement.roll, "ZYX"]}>
+      <mesh ref={ringRef} geometry={resources.ringGeometry} material={resources.ringTrail.material} />
+      {Array.from({ length: orbitTrailMaxBodies }, (_, index) => (
         <mesh
           key={index}
           ref={(body) => {

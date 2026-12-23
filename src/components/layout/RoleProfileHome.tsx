@@ -1,0 +1,32 @@
+import { roleProfiles, type RoleProfileId } from "@/constants";
+import Footer from "@/components/layout/Footer";
+import NavBar from "@/components/layout/NavBar";
+import ClientStrip from "@/sections/ClientStrip";
+import Contact from "@/sections/Contact";
+import Experience from "@/sections/Experience";
+import Hero from "@/sections/Hero";
+import ProjectLineup from "@/sections/ProjectLineup";
+import TechStack from "@/sections/TechStack";
+import { roleProfileNavItems } from "@/lib/roleProfilePage";
+
+export interface RoleProfileHomeProps {
+  readonly id: RoleProfileId;
+}
+
+export default function RoleProfileHome({ id }: RoleProfileHomeProps) {
+  const roleProfile = roleProfiles[id];
+  return (
+    <>
+      <NavBar items={roleProfileNavItems(id)} homeHref={`${roleProfile.path}#about`} languageSwitch={false} />
+      <main id="main">
+        <Hero roleProfile={roleProfile} />
+        <ClientStrip />
+        <ProjectLineup roleProfile={roleProfile} />
+        <Experience />
+        <TechStack roleProfile={roleProfile} />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -35,7 +35,7 @@ export default function ClientCell({ client, note, decorative = false }: ClientC
       {note ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-3 bottom-3 text-center font-mono text-[0.6875rem] text-ink-muted opacity-0 transition-opacity duration-300 group-hover/client:opacity-100 motion-reduce:transition-none"
+          className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap bg-canvas px-2 py-0.5 text-center font-mono text-[0.6875rem] text-ink-muted opacity-0 transition-opacity duration-300 group-hover/client:opacity-100 motion-reduce:transition-none"
         >
           {note}
         </span>

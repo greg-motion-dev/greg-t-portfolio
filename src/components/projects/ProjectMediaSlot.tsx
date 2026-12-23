@@ -29,7 +29,7 @@ function coverSlides(items: readonly ProjectGalleryMedia[]): readonly CoverSlide
     if (item.kind === "page") {
       return [{ src: item.preview, alt: item.alt, galleryIndex }];
     }
-    return item.frame === "phone" ? [] : [{ src: item.src, alt: item.alt, galleryIndex }];
+    return item.frame === "phone" ? [] : [{ src: item.preview ?? item.src, alt: item.alt, galleryIndex }];
   });
 }
 

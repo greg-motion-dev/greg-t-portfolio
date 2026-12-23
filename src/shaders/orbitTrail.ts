@@ -5,7 +5,6 @@ export interface OrbitTrailUniforms {
   readonly uColor: IUniform<Color>;
   readonly uOpacity: IUniform<number>;
   readonly uPathOpacity: IUniform<number>;
-  readonly uTime: IUniform<number>;
   readonly uPhase: IUniform<number>;
   readonly uSpeed: IUniform<number>;
   readonly uBodyCount: IUniform<number>;
@@ -33,7 +32,7 @@ export interface OrbitTrail {
   readonly uniforms: OrbitTrailUniforms;
 }
 
-export const orbitTrailMaxBodies = 4;
+export const orbitTrailMaxBodies = 3;
 
 export const orbitTrailVertexShader = `
 uniform float uRadius;
@@ -44,7 +43,8 @@ varying float vDepthFactor;
 
 void main() {
   vRingPosition = position.xy;
-  vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+  vec3 tubeCenter = vec3(normalize(position.xy), 0.0);
+  vec4 viewPosition = modelViewMatrix * vec4(position + tubeCenter * (uRadius - 1.0), 1.0);
   float ringCenterDepth = (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0)).z;
   float relativeDepth = clamp((viewPosition.z - ringCenterDepth) / uRadius, -1.0, 1.0);
   vDepthFactor = mix(uDepthFade, 1.0, smoothstep(-1.0, 1.0, relativeDepth));
@@ -59,10 +59,9 @@ export const orbitTrailFragmentShader = `
 uniform vec3 uColor;
 uniform float uOpacity;
 uniform float uPathOpacity;
-uniform float uTime;
 uniform float uPhase;
 uniform float uSpeed;
-uniform int uBodyCount;
+uniform float uBodyCount;
 uniform float uHold;
 uniform float uFade;
 
@@ -76,14 +75,12 @@ void main() {
   float visibility = 0.0;
 
   for (int index = 0; index < MAX_BODIES; index++) {
-    if (index >= uBodyCount) {
-      break;
-    }
-    float bodyAngle = uPhase + float(index) * TAU / float(uBodyCount) + uTime * uSpeed;
+    float presence = clamp(uBodyCount - float(index), 0.0, 1.0);
+    float bodyAngle = uPhase + float(index) * TAU / uBodyCount;
     float angleBehind = mod((bodyAngle - pointAngle) * direction, TAU);
     float secondsSincePass = angleBehind / angularSpeed;
     float trail = 1.0 - smoothstep(uHold, uHold + uFade, secondsSincePass);
-    visibility = max(visibility, trail);
+    visibility = max(visibility, trail * presence);
   }
 
   vec3 color = mix(vec3(1.0), uColor, visibility);
@@ -100,7 +97,6 @@ export function createOrbitTrail(options: OrbitTrailOptions): OrbitTrail {
     uColor: { value: new Color(options.color) },
     uOpacity: { value: options.opacity },
     uPathOpacity: { value: options.pathOpacity },
-    uTime: { value: 0 },
     uPhase: { value: options.phase },
     uSpeed: { value: options.speed },
     uBodyCount: { value: Math.min(options.bodyCount, orbitTrailMaxBodies) },

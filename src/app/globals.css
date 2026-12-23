@@ -7,7 +7,7 @@
 @layer base {
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     scroll-behavior: smooth;
@@ -21,6 +21,16 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+
+  @media screen {
+    :is(p, li, dt, dd, figcaption) {
+      text-wrap: pretty;
+    }
+
+    :is(h1, h2, h3, h4) {
+      text-wrap: balance;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -67,6 +77,18 @@
   --spacing-nav: 4rem;
 
   --animate-marquee: marquee 120s linear infinite;
+
+  --animate-sound-wave: sound-wave 900ms ease-in-out infinite;
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.15;
+    }
+  }
 
   --animate-scroll-hint: scroll-hint 1.6s ease-in-out infinite;
 
@@ -158,6 +180,27 @@ html:has(dialog[open]) {
   html,
   body {
     background-color: var(--color-paper);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility reveal-on-scroll {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
   }
 }
 

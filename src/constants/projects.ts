@@ -1,13 +1,17 @@
+import type { RoleProfileId } from "./profiles";
+
 export type ProjectEra =
-  "professional" | "product" | "installation" | "engineering";
+  "travel" | "professional" | "product" | "installation" | "engineering";
 export type ProjectDiscipline = "frontend" | "design" | "motion";
 export type ProjectRole =
   | "built"
   | "designed-and-built"
   | "designed"
   | "led"
+  | "led-with-team"
   | "edited-and-animated"
-  | "designed-and-animated";
+  | "designed-and-animated"
+  | "designed-and-directed";
 export type ProjectTag =
   | "ux-ui"
   | "branding"
@@ -41,6 +45,7 @@ export interface ProjectImageMedia {
   readonly width: number;
   readonly height: number;
   readonly frame: ProjectFrame;
+  readonly preview?: string;
   readonly link?: ProjectMediaLink;
 }
 
@@ -80,6 +85,8 @@ export interface Project {
   readonly note?: string;
   readonly context?: string;
   readonly featured: boolean;
+  readonly roleProfileId?: RoleProfileId;
+  readonly mainPageOnly?: boolean;
   readonly alsoIn?: readonly ProjectDiscipline[];
 }
 
@@ -118,6 +125,7 @@ export const topProjectIds: readonly string[] = [
   "steelwatch",
   "orryana",
   "can-big-tech-stop-flying",
+  "propriopoly",
   "hydrogen-science-coalition",
   "interactive-calculator",
 ];
@@ -167,6 +175,7 @@ export const lineupContent = {
 } as const satisfies LineupContent;
 
 export const eraLabels = {
+  travel: "Travel",
   professional: "Research & Policy",
   product: "Product & Brand",
   installation: "3D & Projection",
@@ -178,8 +187,10 @@ export const roleLabels = {
   "designed-and-built": "Designed & built",
   designed: "Designed",
   led: "Led",
+  "led-with-team": "Led, with a team",
   "edited-and-animated": "Edited & animated",
   "designed-and-animated": "Designed & animated",
+  "designed-and-directed": "Designed & directed",
 } as const satisfies Record<ProjectRole, string>;
 
 export const projects = [
@@ -492,6 +503,36 @@ export const projects = [
       },
     ],
     featured: true,
+  },
+  {
+    id: "propriopoly",
+    era: "professional",
+    discipline: "motion",
+    title: "Propriopoly",
+    role: "designed-and-directed",
+    year: "2025, animated 2026",
+    context: "Fact-check group, France",
+    summary:
+      "Two narrated French films based on my board-game parody about a housing law. Designed in Illustrator, animated in code with AI.",
+    stack: ["Illustrator", "Claude"],
+    tags: ["motion"],
+    links: [
+      {
+        kind: "film",
+        label: "Watch the films",
+        href: "/motion#propriopoly-title",
+      },
+    ],
+    media: [
+      {
+        kind: "video",
+        src: "/videos/projects/propriopoly/loop.mp4",
+        poster: "/images/projects/propriopoly/poster.jpg",
+        alt: "The red Propriopoly sign lands in a pile of banknotes and a moustached landlord pops up behind it",
+      },
+    ],
+    featured: true,
+    mainPageOnly: true,
   },
   {
     id: "zukunft-sichern",
@@ -1582,3 +1623,50 @@ export const projects = [
     featured: false,
   },
 ] as const satisfies readonly Project[];
+
+export const englishOnlyProjects: readonly Project[] = [
+  {
+    id: "skyscanner-best-time-to-book",
+    era: "travel",
+    discipline: "design",
+    title: "Skyscanner: Best Time To Book",
+    role: "led-with-team",
+    year: "2016–2020",
+    summary:
+      "When should you book a flight? I designed the interface of Best Time To Book, which answers that question, and designed and coded reusable components for our articles. Product activation rose 81% across 45 articles on near-flat traffic.",
+    stack: ["Google Analytics", "SQL", "User interviews", "A/B testing"],
+    tags: ["ux-ui", "tool"],
+    links: [],
+    media: [
+      {
+        kind: "image",
+        src: "/images/projects/skyscanner-best-time-to-book/weeks.jpg",
+        preview: "/images/projects/skyscanner-best-time-to-book/preview-weeks.jpg",
+        alt: "Best Time To Book for Berlin to Bangkok by weeks ahead: booking in the week of departure is the most expensive, in red, and 16 weeks ahead is the cheapest, in green",
+        width: 1340,
+        height: 1320,
+        frame: "none",
+      },
+      {
+        kind: "image",
+        src: "/images/projects/skyscanner-best-time-to-book/months.jpg",
+        preview: "/images/projects/skyscanner-best-time-to-book/preview-months.jpg",
+        alt: "Best Time To Book for Berlin to Bangkok by month: July and December are the most expensive, in red, and May and June are the cheapest, in green",
+        width: 1340,
+        height: 1320,
+        frame: "none",
+      },
+      {
+        kind: "image",
+        src: "/images/projects/skyscanner-best-time-to-book/destination-card.jpg",
+        preview: "/images/projects/skyscanner-best-time-to-book/preview-destination-card.jpg",
+        alt: "Destination card with a photo of Barcelona, the city name and the German call to action to search for cheap flights to Barcelona",
+        width: 1200,
+        height: 524,
+        frame: "none",
+      },
+    ],
+    featured: true,
+    roleProfileId: "product-design",
+  },
+];

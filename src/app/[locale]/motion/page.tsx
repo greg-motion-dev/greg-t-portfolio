@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  motionCvHref,
+  motionIconHref,
   motionPortfolioContent,
   type MotionCategory,
   type MotionCategoryId,
+  type MotionPortfolioContent,
 } from "@/constants";
 import { getLocale } from "@/i18n/getLocale";
 import { getUi } from "@/i18n/getUi";
 import LanguageList from "@/components/experience/LanguageList";
+import HeroCtaButton from "@/components/hero/HeroCtaButton";
 import HeroOrbit from "@/components/hero/HeroOrbit";
 import OrbitHint from "@/components/hero/OrbitHint";
 import OrbitStateProvider from "@/components/hero/OrbitStateProvider";
@@ -17,6 +21,7 @@ import NavBar from "@/components/layout/NavBar";
 import MotionHeroLoop from "@/components/motion/MotionHeroLoop";
 import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
 import MotionProjectSection from "@/components/motion/MotionProjectSection";
+import PdfLinks from "@/components/portfolio/PdfLinks";
 import MotionVideoSequence from "@/components/motion/MotionVideoSequence";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import CircleRevealLink from "@/components/ui/CircleRevealLink";
@@ -49,12 +54,16 @@ async function requireEnglish(): Promise<void> {
 
 export async function generateMetadata(): Promise<Metadata> {
   await requireEnglish();
-  return { title: motionPortfolioContent.documentTitle, description: motionPortfolioContent.description };
+  return {
+    title: motionPortfolioContent.documentTitle,
+    description: motionPortfolioContent.description,
+    icons: { icon: [{ url: motionIconHref, type: "image/svg+xml" }] },
+  };
 }
 
 export default async function MotionPage() {
   await requireEnglish();
-  const content = motionPortfolioContent;
+  const content: MotionPortfolioContent = motionPortfolioContent;
   const ui = await getUi();
   const facts = [
     { id: "formats", title: content.formatsTitle, items: content.formats },
@@ -75,7 +84,7 @@ export default async function MotionPage() {
           aria-labelledby="motion-title"
           className="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10"
         >
-          <OrbitStateProvider>
+          <OrbitStateProvider tints={["pink", "yellow", "teal"]}>
             <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
               <div className="relative">
                 <HeroOrbit />
@@ -95,12 +104,6 @@ export default async function MotionPage() {
               <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-pretty text-ink-muted md:mt-6 md:text-base">
                 {content.intro}
               </p>
-              <p className="pointer-events-auto mt-3 max-w-2xl text-sm text-pretty text-ink-muted">
-                {content.designEngineerLink.lead}{" "}
-                <Link href={content.designEngineerLink.homeHref} className="focus-ring text-ink underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-ink">
-                  {content.designEngineerLink.homeLabel}
-                </Link>
-              </p>
               <ul className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 {content.categories.map((category) => (
                   <li key={category.label} className="flex items-center gap-3 font-mono text-xs tracking-widest text-ink uppercase">
@@ -109,8 +112,13 @@ export default async function MotionPage() {
                   </li>
                 ))}
               </ul>
-              <div className="pointer-events-auto mt-10">
+              <div className="pointer-events-auto mt-10 flex flex-col items-center gap-4 sm:flex-row">
                 <CircleRevealLink href="#work" label={content.ctaLabel} />
+                {ui.hero.ctas.flatMap((cta) =>
+                  cta.id === "resume" && cta.status === "available"
+                    ? [<HeroCtaButton key={cta.id} cta={{ ...cta, href: motionCvHref }} />]
+                    : [],
+                )}
               </div>
             </div>
             <OrbitHint label={ui.hero.orbitHint} />
@@ -139,7 +147,12 @@ export default async function MotionPage() {
                       </h3>
                       <p className={`mt-2 ${labelClasses}`}>{piece.meta}</p>
                     </div>
-                    <p className="leading-relaxed text-pretty text-ink-muted">{piece.text}</p>
+                    <div>
+                      <p className="leading-relaxed text-pretty text-ink-muted">{piece.text}</p>
+                      {piece.links ? (
+                        <PdfLinks links={piece.links.map((link) => ({ ...link, destination: "external" }))} />
+                      ) : null}
+                    </div>
                   </div>
                   <MotionVideoSequence>
                     <MotionMediaGrid media={piece.media} columns={piece.columns} soundLabel={content.soundLabel} />
@@ -189,6 +202,12 @@ export default async function MotionPage() {
                 </li>
               ))}
             </ol>
+            <p className="mt-16 text-ink-muted">
+              {content.designEngineerLink.lead}{" "}
+              <Link href={content.designEngineerLink.homeHref} className="focus-ring text-ink underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-ink">
+                {content.designEngineerLink.homeLabel}
+              </Link>
+            </p>
           </div>
         </section>
 
