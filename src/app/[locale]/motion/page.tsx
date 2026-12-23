@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  motionCvHref,
+  motionIconHref,
   motionPortfolioContent,
   type MotionCategory,
   type MotionCategoryId,
@@ -9,6 +11,7 @@ import {
 import { getLocale } from "@/i18n/getLocale";
 import { getUi } from "@/i18n/getUi";
 import LanguageList from "@/components/experience/LanguageList";
+import HeroCtaButton from "@/components/hero/HeroCtaButton";
 import HeroOrbit from "@/components/hero/HeroOrbit";
 import OrbitHint from "@/components/hero/OrbitHint";
 import OrbitStateProvider from "@/components/hero/OrbitStateProvider";
@@ -49,7 +52,11 @@ async function requireEnglish(): Promise<void> {
 
 export async function generateMetadata(): Promise<Metadata> {
   await requireEnglish();
-  return { title: motionPortfolioContent.documentTitle, description: motionPortfolioContent.description };
+  return {
+    title: motionPortfolioContent.documentTitle,
+    description: motionPortfolioContent.description,
+    icons: { icon: [{ url: motionIconHref, type: "image/svg+xml" }] },
+  };
 }
 
 export default async function MotionPage() {
@@ -109,8 +116,13 @@ export default async function MotionPage() {
                   </li>
                 ))}
               </ul>
-              <div className="pointer-events-auto mt-10">
+              <div className="pointer-events-auto mt-10 flex flex-col items-center gap-4 sm:flex-row">
                 <CircleRevealLink href="#work" label={content.ctaLabel} />
+                {ui.hero.ctas.flatMap((cta) =>
+                  cta.id === "resume" && cta.status === "available"
+                    ? [<HeroCtaButton key={cta.id} cta={{ ...cta, href: motionCvHref }} />]
+                    : [],
+                )}
               </div>
             </div>
             <OrbitHint label={ui.hero.orbitHint} />

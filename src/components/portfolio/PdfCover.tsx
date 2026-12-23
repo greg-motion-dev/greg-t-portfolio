@@ -5,6 +5,7 @@ import PdfUiText from "@/components/portfolio/PdfUiText";
 
 export interface PdfCoverProps {
   readonly label: string;
+  readonly labelClassName?: string;
   readonly name: string;
   readonly role: string;
   readonly proofPoints: readonly PortfolioProofPoint[];
@@ -12,14 +13,14 @@ export interface PdfCoverProps {
   readonly website: { readonly label: string; readonly href: string };
 }
 
-export default function PdfCover({ label, name, role, proofPoints, email, website }: PdfCoverProps) {
+export default function PdfCover({ label, labelClassName = "text-brand-yellow", name, role, proofPoints, email, website }: PdfCoverProps) {
   return (
     <>
       <div className="pointer-events-none absolute top-[30mm] left-[117mm] h-[150mm] w-[190mm]">
         <PdfOrbit />
       </div>
       <div className="relative flex flex-1 flex-col justify-center">
-        <p className="font-mono text-[13px] tracking-widest text-brand-yellow uppercase">{label}</p>
+        <p className={`font-mono text-[13px] tracking-widest uppercase ${labelClassName}`}>{label}</p>
         <h1 className="mt-6 text-[64px] leading-[0.95] font-black tracking-tight text-ink uppercase">
           {name}
         </h1>
@@ -42,7 +43,7 @@ export default function PdfCover({ label, name, role, proofPoints, email, websit
           </a>
         </p>
       </div>
-      <ul className="relative grid grid-cols-5 gap-6 border-t border-white/10 pt-5">
+      <ul className="relative grid auto-cols-fr grid-flow-col gap-6 border-t border-white/10 pt-5">
         {proofPoints.map((point) => (
           <li key={point.value}>
             <p className="text-[22px] leading-none font-black tracking-tight text-ink">{point.value}</p>

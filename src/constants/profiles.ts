@@ -1,0 +1,132 @@
+import type { PortfolioProofPoint } from "./portfolioPdf";
+import type { AccentColor } from "./projects";
+
+export type RoleProfileId = "product-design" | "energy";
+
+export interface RoleProfileDeck {
+  readonly path: string;
+  readonly pdfHref: string;
+  readonly coverLabel?: string;
+  readonly coverRole: string;
+  readonly projectIds: readonly string[];
+  readonly includeMotion: boolean;
+}
+
+export interface RoleProfile {
+  readonly id: RoleProfileId;
+  readonly path: string;
+  readonly title: string;
+  readonly documentTitle: string;
+  readonly description: string;
+  readonly intro: string;
+  readonly accent: AccentColor;
+  readonly iconHref: string;
+  readonly metrics: readonly PortfolioProofPoint[];
+  readonly featuredOrder: readonly string[];
+  readonly workingKnowledgeExtras: readonly string[];
+  readonly summaryOverrides: Readonly<Record<string, string>>;
+  readonly cvHref: string;
+  readonly portfolioLabel: string;
+  readonly deck: RoleProfileDeck;
+}
+
+export const designEngineerIconHref = "/icon.svg";
+export const motionIconHref = "/icons/icon-pink.svg";
+export const motionCvHref = "/Greg-Telakis-CV_Motion.pdf";
+
+const metric = {
+  years: { value: "13 years", label: "in digital design, UI/UX and the web" },
+  sites: { value: "25+", label: "climate and energy sites led, for audiences in 8+ countries" },
+  activation: { value: "81%", label: "higher product activation across 45 Skyscanner articles" },
+  backlinks: { value: "No. 1", label: "for backlinks and shares among ECF-backed digital programmes" },
+  tracker: { value: "192", label: "projects in the hydrogen tracker whose UI I designed" },
+  mentions: { value: "60+", label: "global media mentions of the hydrogen tracker" },
+  publications: { value: "200+", label: "publications released on Zero Carbon Analytics without code" },
+} as const satisfies Record<string, PortfolioProofPoint>;
+
+export const roleProfiles = {
+  "product-design": {
+    id: "product-design",
+    path: "/product-design",
+    title: "Senior Product Designer",
+    documentTitle: "Greg Telakis | Senior Product Designer",
+    description:
+      "Senior Product Designer with 13 years across design and the web: UX/UI, design systems and product thinking, with code to ship designs as intended.",
+    intro:
+      "UX/UI, design systems and product thinking, with 13 years across design and the web. I also code, so designs ship the way they were meant to.",
+    accent: "teal",
+    iconHref: "/icons/icon-teal.svg",
+    metrics: [metric.years, metric.sites, metric.activation, metric.backlinks, metric.tracker, metric.mentions],
+    featuredOrder: [
+      "orryana",
+      "steelwatch",
+      "zero-carbon-analytics-original",
+      "hydrogen-science-coalition",
+      "interactive-calculator",
+      "can-big-tech-stop-flying",
+    ],
+    workingKnowledgeExtras: ["After Effects", "Lottie", "Blender"],
+    summaryOverrides: {},
+    cvHref: "/Greg-Telakis-CV_Product-Design.pdf",
+    portfolioLabel: "portfolio",
+    deck: {
+      path: "/product-design/portfolio",
+      pdfHref: "/greg-telakis-portfolio-product-design.pdf",
+      coverLabel: "Product Design Portfolio",
+      coverRole: "Senior Product Designer",
+      projectIds: [
+        "orryana",
+        "steelwatch",
+        "zero-carbon-analytics-original",
+        "hydrogen-science-coalition",
+        "interactive-calculator",
+        "can-big-tech-stop-flying",
+      ],
+      includeMotion: false,
+    },
+  },
+  energy: {
+    id: "energy",
+    path: "/energy",
+    title: "Design Engineer for Energy",
+    documentTitle: "Greg Telakis | Design Engineer for Energy",
+    description:
+      "Design Engineer for energy organisations: interfaces, brands and motion, from data trackers to research platforms, designed and built.",
+    intro:
+      "Interfaces, brands and motion for energy organisations, from data trackers to research platforms, designed and built.",
+    accent: "yellow",
+    iconHref: designEngineerIconHref,
+    metrics: [metric.tracker, metric.publications, metric.mentions, metric.sites],
+    featuredOrder: [
+      "steelwatch",
+      "zero-carbon-analytics-original",
+      "hydrogen-science-coalition",
+      "core",
+      "gasoutlook",
+      "can-big-tech-stop-flying",
+      "orryana",
+    ],
+    workingKnowledgeExtras: [],
+    summaryOverrides: {
+      "can-big-tech-stop-flying":
+        "An animated explainer on business-flight emissions in big tech. I created it from concept to final cut: script, direction, design, edit, motion graphics, voice casting and sound.",
+    },
+    cvHref: "/Greg-Telakis-CV_Energy.pdf",
+    portfolioLabel: "portfolio",
+    deck: {
+      path: "/energy/portfolio",
+      pdfHref: "/greg-telakis-portfolio-energy.pdf",
+      coverRole: "Design Engineer for Energy",
+      projectIds: [
+        "steelwatch",
+        "zero-carbon-analytics-original",
+        "hydrogen-science-coalition",
+        "core",
+        "gasoutlook",
+        "can-big-tech-stop-flying",
+        "orryana",
+      ],
+      includeMotion: false,
+    },
+  },
+} as const satisfies Record<RoleProfileId, RoleProfile>;

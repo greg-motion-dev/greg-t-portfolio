@@ -18,3 +18,4 @@ export * from "./caseStudies.de";
 export * from "./motionPortfolio";
 export * from "./portfolioPdf";
 export * from "./portfolioVisuals";
+export * from "./profiles";

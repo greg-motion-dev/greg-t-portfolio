@@ -20,6 +20,10 @@ const portfolioLocales = {
   en: { path: "/portfolio", fileName: "greg-telakis-portfolio.pdf" },
   de: { path: "/de/portfolio", fileName: "greg-telakis-portfolio-de.pdf" },
 } as const;
+const portfolioProfiles = {
+  "product-design": { path: "/product-design/portfolio", fileName: "greg-telakis-portfolio-product-design.pdf" },
+  energy: { path: "/energy/portfolio", fileName: "greg-telakis-portfolio-energy.pdf" },
+} as const;
 const slideWidthPx = 1123;
 const slideHeightPx = 794;
 const jpegOnlyAccept = "text/html,image/jpeg,image/png,*/*;q=0.8";
@@ -27,6 +31,7 @@ const jpegOnlyAccept = "text/html,image/jpeg,image/png,*/*;q=0.8";
 const { values: options } = parseArgs({
   options: {
     locale: { type: "string", default: "en" },
+    profile: { type: "string" },
     url: { type: "string" },
     out: { type: "string" },
     scale: { type: "string", default: "2" },
@@ -75,6 +80,10 @@ const overflowScript = `(() => {
   return JSON.stringify({ count: slides.length, problems });
 })()`;
 
+function isPortfolioProfile(value: string): value is keyof typeof portfolioProfiles {
+  return Object.hasOwn(portfolioProfiles, value);
+}
+
 function isPortfolioLocale(value: string): value is keyof typeof portfolioLocales {
   return Object.hasOwn(portfolioLocales, value);
 }
@@ -83,7 +92,13 @@ async function main(): Promise<void> {
   if (!isPortfolioLocale(options.locale)) {
     fail(`Unknown locale "${options.locale}". Use ${Object.keys(portfolioLocales).join(" or ")}.`);
   }
-  const target = portfolioLocales[options.locale];
+  if (options.profile !== undefined && !isPortfolioProfile(options.profile)) {
+    fail(`Unknown profile "${options.profile}". Use ${Object.keys(portfolioProfiles).join(" or ")}.`);
+  }
+  const target =
+    options.profile !== undefined && isPortfolioProfile(options.profile)
+      ? portfolioProfiles[options.profile]
+      : portfolioLocales[options.locale];
   const url = options.url ?? `${devServerOrigin}${target.path}`;
   const outPath = resolve(options.out ?? join(projectRoot, "public", target.fileName));
   const scale = Number(options.scale);
