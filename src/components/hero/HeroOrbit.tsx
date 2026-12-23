@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useRef } from "react";
-import type { AccentColor } from "@/constants";
 import { useInView } from "@/hooks/useInView";
 import { useFinePointer, useMediaQuery, useReducedMotion } from "@/hooks/useMediaQuery";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
@@ -25,10 +24,10 @@ const canvasVisibilityClasses = {
 } as const;
 
 export interface HeroOrbitProps {
-  readonly accent?: AccentColor;
+  readonly tintSeconds?: number;
 }
 
-export default function HeroOrbit({ accent = "yellow" }: HeroOrbitProps) {
+export default function HeroOrbit({ tintSeconds = 1.5 }: HeroOrbitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef);
   const reducedMotion = useReducedMotion();
@@ -37,7 +36,7 @@ export default function HeroOrbit({ accent = "yellow" }: HeroOrbitProps) {
   const narrowViewport = !useMediaQuery("(min-width: 24rem)");
   const layout: OrbitLayout = wideViewport ? "wide" : narrowViewport ? "narrow" : "compact";
   const webGLSupported = useWebGLSupport();
-  const { ready, tint, markReady, markInteracted } = useOrbitState();
+  const { ready, tint, portraitMorph, markReady, markInteracted } = useOrbitState();
   const interactive = webGLSupported && finePointer;
 
   return (
@@ -57,8 +56,9 @@ export default function HeroOrbit({ accent = "yellow" }: HeroOrbitProps) {
             interactive={interactive}
             active={inView}
             layout={layout}
-            accent={accent}
-            glowAccent={tint}
+            tint={tint}
+            tintSeconds={tintSeconds}
+            portraitMorph={portraitMorph}
             onReady={markReady}
             onFirstInteraction={markInteracted}
           />

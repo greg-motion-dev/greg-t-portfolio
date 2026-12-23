@@ -1,23 +1,26 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Color, PlaneGeometry, type Mesh, type ShaderMaterial } from "three";
+import { portraitPolygons, type PortraitMorph } from "@/components/hero/portraitMorph";
 import { createPortraitShadowMaterial } from "@/shaders/portraitShadow";
 import { orbitScene, portraitEdgeRadius, portraitRadius } from "./orbitConfig";
 
 const shadowRenderOrder = 10;
-const glowTintSeconds = 1.5;
 const restingPulseTime = orbitScene.glowPulsePeriod / 2;
 
 export interface PortraitShadowProps {
   readonly glowColor: string;
+  readonly tintSeconds: number;
+  readonly morph: RefObject<PortraitMorph>;
   readonly animate: boolean;
 }
 
-export default function PortraitShadow({ glowColor, animate }: PortraitShadowProps) {
+export default function PortraitShadow({ glowColor, tintSeconds, morph, animate }: PortraitShadowProps) {
+  const invalidate = useThree((state) => state.invalidate);
   const [initialGlowColor] = useState(glowColor);
   const meshRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
 
@@ -54,9 +57,9 @@ export default function PortraitShadow({ glowColor, animate }: PortraitShadowPro
         return;
       }
       const { r, g, b } = new Color(glowColor);
-      gsap.to(glow, { r, g, b, duration: animate ? glowTintSeconds : 0, ease: "sine.inOut" });
+      gsap.to(glow, { r, g, b, duration: animate ? tintSeconds : 0, ease: "sine.inOut", onComplete: () => invalidate() });
     },
-    { dependencies: [glowColor, animate] },
+    { dependencies: [glowColor, tintSeconds, animate, invalidate] },
   );
 
   useFrame((state) => {
@@ -68,6 +71,15 @@ export default function PortraitShadow({ glowColor, animate }: PortraitShadowPro
     const timeUniform = mesh.material.uniforms.uTime;
     if (timeUniform !== undefined) {
       timeUniform.value = animate ? state.clock.elapsedTime : restingPulseTime;
+    }
+    const { uSides, uTurn, uReach, uMorph } = mesh.material.uniforms;
+    if (uSides && uTurn && uReach && uMorph) {
+      const { shape, progress } = morph.current;
+      const { sides, turn, reach } = portraitPolygons[shape];
+      uSides.value = sides;
+      uTurn.value = turn;
+      uReach.value = reach;
+      uMorph.value = progress;
     }
   });
 

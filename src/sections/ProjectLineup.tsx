@@ -50,7 +50,9 @@ export interface ProjectLineupProps {
 export default async function ProjectLineup({ roleProfile }: ProjectLineupProps) {
   const ui = await getUi();
   const projects = (await getProjects()).filter(
-    (project) => project.roleProfileId === undefined || project.roleProfileId === roleProfile?.id,
+    (project) =>
+      (project.roleProfileId === undefined || project.roleProfileId === roleProfile?.id) &&
+      !(project.mainPageOnly && roleProfile),
   );
   const featured = featuredFor(projects, roleProfile);
   const topIds = roleProfile?.featuredOrder ?? topProjectIds;

@@ -18,6 +18,12 @@ export interface RoleProfileDeck {
   readonly moreWork?: readonly PortfolioMoreWorkItem[];
 }
 
+export interface PortraitTintContent {
+  readonly label: string;
+  readonly disciplines: readonly ProjectDiscipline[];
+  readonly tintLabels: Readonly<Record<AccentColor, string>>;
+}
+
 export interface RoleProfile {
   readonly id: RoleProfileId;
   readonly path: string;
@@ -27,6 +33,7 @@ export interface RoleProfile {
   readonly intro: string;
   readonly accent: AccentColor;
   readonly iconHref: string;
+  readonly portraitTint?: PortraitTintContent;
   readonly metrics: readonly PortfolioProofPoint[];
   readonly featuredOrder: readonly string[];
   readonly disciplineOrder?: readonly ProjectDiscipline[];
@@ -71,6 +78,11 @@ export const roleProfiles = {
       "I turn complicated data and money topics into interfaces people use, then check whether they worked. UX/UI, design systems and research, plus enough React to ship designs the way they were meant.",
     accent: "teal",
     iconHref: "/icons/icon-teal.svg",
+    portraitTint: {
+      label: "Portrait colour",
+      disciplines: ["design", "frontend", "motion"],
+      tintLabels: { teal: "Teal", yellow: "Yellow", pink: "Pink" },
+    },
     metrics: [metric.years, metric.sites, metric.activation, metric.backlinks, metric.tracker, metric.mentions],
     featuredOrder: [
       "orryana",

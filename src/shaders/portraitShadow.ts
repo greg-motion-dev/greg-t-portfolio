@@ -11,6 +11,10 @@ export interface PortraitShadowUniforms {
   readonly uGlowPulseMin: IUniform<number>;
   readonly uGlowPulsePeriod: IUniform<number>;
   readonly uTime: IUniform<number>;
+  readonly uSides: IUniform<number>;
+  readonly uTurn: IUniform<number>;
+  readonly uReach: IUniform<number>;
+  readonly uMorph: IUniform<number>;
 }
 
 export interface PortraitShadowOptions {
@@ -43,11 +47,20 @@ uniform float uGlowStrength;
 uniform float uGlowPulseMin;
 uniform float uGlowPulsePeriod;
 uniform float uTime;
+uniform float uSides;
+uniform float uTurn;
+uniform float uReach;
+uniform float uMorph;
 
 varying vec2 vPlanePosition;
 
 void main() {
-  float distanceFromCenter = length(vPlanePosition);
+  float sector = 6.283185307179586 / uSides;
+  float halfSector = sector * 0.5;
+  float cornerOffset = mod(atan(vPlanePosition.y, vPlanePosition.x) - uTurn, sector);
+  float polygonRadius = uReach * cos(halfSector) / cos(cornerOffset - halfSector);
+  float outline = mix(1.0, polygonRadius, uMorph);
+  float distanceFromCenter = length(vPlanePosition) / outline;
   float outsidePortrait = 1.0 - step(distanceFromCenter, uInnerRadius);
   float distanceFromEdge = max(distanceFromCenter - uInnerRadius, 0.0);
 
@@ -76,6 +89,10 @@ export function createPortraitShadowMaterial(options: PortraitShadowOptions): Sh
     uGlowPulseMin: { value: options.glowPulseMin },
     uGlowPulsePeriod: { value: options.glowPulsePeriod },
     uTime: { value: 0 },
+    uSides: { value: 4 },
+    uTurn: { value: 0 },
+    uReach: { value: 1 },
+    uMorph: { value: 0 },
   };
 
   return new ShaderMaterial({

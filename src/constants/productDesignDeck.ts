@@ -24,7 +24,28 @@ export interface DeckComponentState {
   readonly rule: string;
 }
 
+export interface DeckTableCell {
+  readonly text: string;
+  readonly translation: string;
+}
+
+export interface DeckTableRow {
+  readonly label: string;
+  readonly cells: readonly DeckTableCell[];
+}
+
+export interface DeckTable {
+  readonly columns: readonly string[];
+  readonly rows: readonly DeckTableRow[];
+}
+
+export interface DeckPageHeading {
+  readonly title: string;
+  readonly note: string;
+}
+
 interface DeckPageBase {
+  readonly heading?: DeckPageHeading;
   readonly title: string;
   readonly text?: string;
 }
@@ -41,7 +62,8 @@ export type DeckPage =
       readonly stage: PortfolioStage;
       readonly facts: readonly DeckFact[];
     })
-  | (DeckPageBase & { readonly kind: "steps"; readonly steps: readonly DeckStep[] })
+  | (DeckPageBase & { readonly kind: "steps"; readonly imageWidth?: number; readonly steps: readonly DeckStep[] })
+  | (DeckPageBase & { readonly kind: "comparison"; readonly table: DeckTable; readonly stage: PortfolioStage })
   | (DeckPageBase & {
       readonly kind: "annotated";
       readonly stage: PortfolioStage;
@@ -65,6 +87,11 @@ export interface DeckMethod {
   readonly title: string;
   readonly points: readonly DeckFact[];
 }
+
+const skyscannerReviewHeading: DeckPageHeading = {
+  title: "Skyscanner: testing the booking flow",
+  note: "Usability review, 2018",
+};
 
 export const productDesignMethod: DeckMethod = {
   title: "How I work",
@@ -175,20 +202,95 @@ export const productDesignProjects: readonly DeckProject[] = [
         ],
       },
       {
-        kind: "image",
+        kind: "column",
         title: "Build once, use often",
-        text: "I designed and coded numerous reusable components, such as call-to-action buttons, tables, highlight boxes and destination cards. Price and search data decided which one appeared when, and what its button said.",
+        textWidth: 250,
         stage: {
-          width: 1017,
-          height: 446,
-          items: [{ visual: "skyscanner-destination-card", device: "plain", x: 0, y: 0, width: 1017 }],
+          width: 727,
+          height: 520,
+          items: [
+            { visual: "skyscanner-post-island", device: "plain", x: 0, y: 0, width: 231, caption: "One post layout" },
+            { visual: "skyscanner-post-berlin", device: "plain", x: 248, y: 0, width: 231 },
+            { visual: "skyscanner-post-holiday", device: "plain", x: 496, y: 0, width: 231 },
+            { visual: "skyscanner-destination-card", device: "plain", x: 0, y: 281, width: 463, caption: "Destination card" },
+            { visual: "skyscanner-display-ad", device: "plain", x: 483, y: 281, width: 244, caption: "Display ad" },
+          ],
         },
         facts: [
+          {
+            label: "My role",
+            text: "I designed and coded numerous reusable components, such as call-to-action buttons, tables, highlight boxes and destination cards.",
+          },
+          {
+            label: "Rule",
+            text: "Price and search data decided which one appeared when, and what its button said.",
+          },
           {
             label: "Result",
             text: "Product activation up 81% across 45 articles on near-flat traffic, and 2nd of 30+ markets for user activations.",
           },
         ],
+      },
+      {
+        kind: "steps",
+        heading: skyscannerReviewHeading,
+        title: "Booking a train like a customer",
+        text: "I tested rail booking in the Skyscanner app and compared its journey with Deutsche Bahn’s and GoEuro’s.",
+        imageWidth: 296,
+        steps: [
+          { visual: "skyscanner-rail-station-search", text: "Berlin’s main station appeared several times. I suggested one main entry, because the list would confuse anyone who doesn’t know the city." },
+          { visual: "skyscanner-rail-results", text: "You could only see where to change trains after choosing both journeys." },
+          { visual: "goeuro-rail-results", text: "GoEuro opened those details inside the result. I suggested the same." },
+        ],
+      },
+      {
+        kind: "comparison",
+        heading: skyscannerReviewHeading,
+        title: "One action, many names",
+        text: "I tested hotel booking on web, mobile web and app, in German and English, and mapped the button wording against flights and car hire.",
+        table: {
+          columns: ["German website", "Step 1", "Step 2", "Step 3"],
+          rows: [
+            {
+              label: "Hotels",
+              cells: [
+                { text: "Hotels suchen", translation: "search hotels" },
+                { text: "Details anzeigen", translation: "show details" },
+                { text: "Deal anzeigen", translation: "show deal" },
+              ],
+            },
+            {
+              label: "Flights",
+              cells: [
+                { text: "Suchen", translation: "search" },
+                { text: "Angebot prüfen", translation: "check offer" },
+                { text: "Zum Angebot", translation: "to the offer" },
+              ],
+            },
+            {
+              label: "Car hire",
+              cells: [
+                { text: "Suchen", translation: "search" },
+                { text: "Prüfen", translation: "check" },
+                { text: "Prüfen", translation: "check" },
+              ],
+            },
+          ],
+        },
+        stage: {
+          width: 298,
+          height: 480,
+          items: [
+            {
+              visual: "skyscanner-hotel-rooms",
+              device: "plain",
+              x: 0,
+              y: 0,
+              width: 298,
+              caption: "A search for two people mixed different room types, from €195 to €1,624, in one price list.",
+            },
+          ],
+        },
       },
     ],
   },

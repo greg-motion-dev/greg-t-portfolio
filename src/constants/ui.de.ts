@@ -152,6 +152,7 @@ export const uiContentDe = {
     led: "Geleitet",
     "edited-and-animated": "Geschnitten & animiert",
     "designed-and-animated": "Gestaltet & animiert",
+    "designed-and-directed": "Design & Regie",
   },
   cvPage: {
     documentTitle: "Lebenslauf | Greg Telakis",

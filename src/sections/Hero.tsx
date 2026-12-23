@@ -1,4 +1,4 @@
-import { profile, type HeroCta, type RoleProfile } from "@/constants";
+import { disciplineAccent, profile, type HeroCta, type RoleProfile } from "@/constants";
 import { getUi } from "@/i18n/getUi";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import HeroCtaButton from "@/components/hero/HeroCtaButton";
@@ -6,9 +6,11 @@ import HeroOrbit from "@/components/hero/HeroOrbit";
 import OrbitHint from "@/components/hero/OrbitHint";
 import OrbitStateProvider from "@/components/hero/OrbitStateProvider";
 import Portrait from "@/components/hero/Portrait";
+import PortraitTintPicker from "@/components/hero/PortraitTintPicker";
 
 const titleLines = profile.title.split(" | ");
 const titleSwapSeconds = 5;
+const portraitTintSeconds = 0.4;
 const titleSwapCycles = 3;
 const metricColumns: Readonly<Record<number, string>> = { 4: "md:grid-cols-4" };
 
@@ -36,20 +38,27 @@ export default async function Hero({ roleProfile }: HeroProps) {
   const ctas = roleProfile ? roleProfileCtas(roleProfile, ui.hero.ctas) : ui.hero.ctas;
   const metrics = roleProfile?.metrics ?? ui.hero.metrics;
   const greetingAccent = accentTextClasses[roleProfile?.accent ?? "yellow"];
+  const portraitTint = roleProfile?.portraitTint;
   return (
     <section
       id="about"
       aria-labelledby="hero-title"
       className="relative flex min-h-dvh items-center justify-center overflow-clip px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10 md:pt-45"
     >
-      <OrbitStateProvider>
+      <OrbitStateProvider tints={portraitTint?.disciplines.map((discipline) => disciplineAccent[discipline])}>
         <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
           <div className="relative">
-            <HeroOrbit />
-            <Portrait />
+            <HeroOrbit tintSeconds={portraitTintSeconds} />
+            {portraitTint ? (
+              <PortraitTintPicker {...portraitTint}>
+                <Portrait tintable />
+              </PortraitTintPicker>
+            ) : (
+              <Portrait />
+            )}
           </div>
 
-          <p className={`pointer-events-auto mt-12 font-mono text-sm ${greetingAccent} md:mt-20 md:text-base hero-xl:mt-26 hero-xl:text-xl`}>
+          <p className={`pointer-events-auto font-mono text-sm ${greetingAccent} md:text-base ${portraitTint ? "mt-20 md:mt-26 hero-xl:mt-30" : "mt-12 md:mt-20 hero-xl:mt-26"} hero-xl:text-xl`}>
             {ui.hero.greeting}
           </p>
 

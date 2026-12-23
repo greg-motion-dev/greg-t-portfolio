@@ -362,6 +362,54 @@ export const portfolioVisuals = {
     height: 1006,
     alt: "CORE Data Explorer with filters on the left and a stacked bar chart of 17 countries",
   },
+  "skyscanner-post-island": {
+    src: "/images/portfolio/skyscanner-post-island.jpg",
+    width: 720,
+    height: 720,
+    alt: "Skyscanner post with an aerial photo of the heart-shaped island Tavarua above a blue text panel",
+  },
+  "skyscanner-post-berlin": {
+    src: "/images/portfolio/skyscanner-post-berlin.jpg",
+    width: 720,
+    height: 720,
+    alt: "Skyscanner post with the Bode Museum in Berlin above a blue text panel",
+  },
+  "skyscanner-post-holiday": {
+    src: "/images/portfolio/skyscanner-post-holiday.jpg",
+    width: 720,
+    height: 720,
+    alt: "Skyscanner post with two people running into the sea above a blue text panel",
+  },
+  "skyscanner-display-ad": {
+    src: "/images/portfolio/skyscanner-display-ad.jpg",
+    width: 300,
+    height: 250,
+    alt: "Skyscanner display ad for October trips to Spain with a green search button",
+  },
+  "skyscanner-rail-station-search": {
+    src: "/images/portfolio/skyscanner-rail-station-search.jpg",
+    width: 897,
+    height: 1239,
+    alt: "Skyscanner app station search listing four entries for Berlin’s main station, each marked with a question mark",
+  },
+  "skyscanner-rail-results": {
+    src: "/images/portfolio/skyscanner-rail-results.jpg",
+    width: 891,
+    height: 1239,
+    alt: "Skyscanner app train results with the number of changes underlined in green and the fare name in red",
+  },
+  "goeuro-rail-results": {
+    src: "/images/portfolio/goeuro-rail-results.jpg",
+    width: 888,
+    height: 1239,
+    alt: "GoEuro train results with the expandable 2 Changes button circled in red",
+  },
+  "skyscanner-hotel-rooms": {
+    src: "/images/portfolio/skyscanner-hotel-rooms.jpg",
+    width: 894,
+    height: 1257,
+    alt: "Skyscanner app hotel prices for a room, a double room, a family room and a shared room, with the room names marked",
+  },
 } as const satisfies Record<string, PortfolioVisual>;
 
 export type PortfolioVisualKey = keyof typeof portfolioVisuals;

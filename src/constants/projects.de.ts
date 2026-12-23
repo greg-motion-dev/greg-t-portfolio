@@ -124,6 +124,18 @@ export const projectsDe = {
       { alt: "Die größten Firmenreise-Budgets 2019 mit den Logos von fünf Tech-Konzernen" },
     ],
   },
+  propriopoly: {
+    year: "2025, animiert 2026",
+    context: "Faktencheck-Gruppe, Frankreich",
+    summary:
+      "Zwei französische Filme mit Sprecherstimme, basierend auf meiner Brettspiel-Parodie über ein Wohngesetz. In Illustrator gestaltet, mit KI im Code animiert.",
+    links: ["Filme ansehen"],
+    media: [
+      {
+        alt: "Das rote Propriopoly-Schild landet in einem Haufen Geldscheine, dahinter taucht ein Vermieter mit Schnurrbart auf",
+      },
+    ],
+  },
   "zukunft-sichern": {
     context: "European Climate Foundation · Die Zeit",
     summary:

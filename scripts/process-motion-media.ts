@@ -47,8 +47,8 @@ const clips = [
   { id: "nexr-apr28", source: "05_NEXR_Show_Promos_2021/APR_28.mp4", poster: 7.5 },
   { id: "nexr-jun07", source: "05_NEXR_Show_Promos_2021/JUN_07.mp4", poster: 14 },
   { id: "nexr-apr19", source: "05_NEXR_Show_Promos_2021/APR_19.mp4", start: 3.6, poster: 2.5 },
-  { id: "propriopoly-le-jeu", source: "09_Meliore_MONOPOLY/Propriopoly_1_Le_jeu_son.mp4", poster: 6, edge: 1080, crf: 28 },
-  { id: "propriopoly-les-regles", source: "09_Meliore_MONOPOLY/Propriopoly_2_Les_regles_son.mp4", poster: 88, edge: 1080, crf: 31 },
+  { id: "propriopoly-le-jeu", source: "09_Meliore_MONOPOLY/Propriopoly_1_Le_jeu_son_v2.mp4", poster: 6, edge: 1080, crf: 28 },
+  { id: "propriopoly-les-regles", source: "09_Meliore_MONOPOLY/Propriopoly_2_Les_regles_son_v2.mp4", poster: 6, edge: 1080, crf: 31 },
 ] as const satisfies readonly MotionClip[];
 
 const stills = [

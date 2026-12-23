@@ -10,7 +10,8 @@ export type ProjectRole =
   | "led"
   | "led-with-team"
   | "edited-and-animated"
-  | "designed-and-animated";
+  | "designed-and-animated"
+  | "designed-and-directed";
 export type ProjectTag =
   | "ux-ui"
   | "branding"
@@ -85,6 +86,7 @@ export interface Project {
   readonly context?: string;
   readonly featured: boolean;
   readonly roleProfileId?: RoleProfileId;
+  readonly mainPageOnly?: boolean;
   readonly alsoIn?: readonly ProjectDiscipline[];
 }
 
@@ -123,6 +125,7 @@ export const topProjectIds: readonly string[] = [
   "steelwatch",
   "orryana",
   "can-big-tech-stop-flying",
+  "propriopoly",
   "hydrogen-science-coalition",
   "interactive-calculator",
 ];
@@ -187,6 +190,7 @@ export const roleLabels = {
   "led-with-team": "Led, with a team",
   "edited-and-animated": "Edited & animated",
   "designed-and-animated": "Designed & animated",
+  "designed-and-directed": "Designed & directed",
 } as const satisfies Record<ProjectRole, string>;
 
 export const projects = [
@@ -499,6 +503,36 @@ export const projects = [
       },
     ],
     featured: true,
+  },
+  {
+    id: "propriopoly",
+    era: "professional",
+    discipline: "motion",
+    title: "Propriopoly",
+    role: "designed-and-directed",
+    year: "2025, animated 2026",
+    context: "Fact-check group, France",
+    summary:
+      "Two narrated French films based on my board-game parody about a housing law. Designed in Illustrator, animated in code with AI.",
+    stack: ["Illustrator", "Claude"],
+    tags: ["motion"],
+    links: [
+      {
+        kind: "film",
+        label: "Watch the films",
+        href: "/motion#propriopoly-title",
+      },
+    ],
+    media: [
+      {
+        kind: "video",
+        src: "/videos/projects/propriopoly/loop.mp4",
+        poster: "/images/projects/propriopoly/poster.jpg",
+        alt: "The red Propriopoly sign lands in a pile of banknotes and a moustached landlord pops up behind it",
+      },
+    ],
+    featured: true,
+    mainPageOnly: true,
   },
   {
     id: "zukunft-sichern",

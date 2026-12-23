@@ -1,5 +1,6 @@
 import type { DeckPage } from "@/constants";
 import PdfAnnotatedScreen from "@/components/portfolio/PdfAnnotatedScreen";
+import PdfComparison from "@/components/portfolio/PdfComparison";
 import PdfFacts from "@/components/portfolio/PdfFacts";
 import PdfPageHeader, { type PdfPageHeaderProps } from "@/components/portfolio/PdfPageHeader";
 import PdfScreens from "@/components/portfolio/PdfScreens";
@@ -27,7 +28,9 @@ function PageBody({ page, accentClassName }: Pick<PdfDeckPageProps, "page" | "ac
         </div>
       );
     case "steps":
-      return <PdfSteps steps={page.steps} accentClassName={accentClassName} />;
+      return <PdfSteps steps={page.steps} imageWidth={page.imageWidth} accentClassName={accentClassName} />;
+    case "comparison":
+      return <PdfComparison table={page.table} stage={page.stage} accentClassName={accentClassName} />;
     case "annotated":
       return (
         <PdfAnnotatedScreen

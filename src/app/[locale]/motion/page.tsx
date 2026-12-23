@@ -87,7 +87,7 @@ export default async function MotionPage() {
           <OrbitStateProvider tints={["pink", "yellow", "teal"]}>
             <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
               <div className="relative">
-                <HeroOrbit accent="pink" />
+                <HeroOrbit />
                 <div className="relative -z-20 size-33 shrink-0 rounded-full bg-surface md:size-49.5 hero-xl:size-[16.0875rem]">
                   {content.heroLoop ? <MotionHeroLoop /> : null}
                 </div>
@@ -103,12 +103,6 @@ export default async function MotionPage() {
               </h1>
               <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-pretty text-ink-muted md:mt-6 md:text-base">
                 {content.intro}
-              </p>
-              <p className="pointer-events-auto mt-3 max-w-2xl text-sm text-pretty text-ink-muted">
-                {content.designEngineerLink.lead}{" "}
-                <Link href={content.designEngineerLink.homeHref} className="focus-ring text-ink underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-ink">
-                  {content.designEngineerLink.homeLabel}
-                </Link>
               </p>
               <ul className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 {content.categories.map((category) => (
@@ -208,6 +202,12 @@ export default async function MotionPage() {
                 </li>
               ))}
             </ol>
+            <p className="mt-16 text-ink-muted">
+              {content.designEngineerLink.lead}{" "}
+              <Link href={content.designEngineerLink.homeHref} className="focus-ring text-ink underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-ink">
+                {content.designEngineerLink.homeLabel}
+              </Link>
+            </p>
           </div>
         </section>
 

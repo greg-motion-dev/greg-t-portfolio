@@ -1,4 +1,4 @@
-import { disciplineAccent, type AccentColor, type ProjectDiscipline } from "@/constants";
+import { disciplineOrder, type AccentColor, type ProjectDiscipline } from "@/constants";
 
 export interface OrbitRingConfig {
   readonly discipline: ProjectDiscipline;
@@ -32,6 +32,7 @@ export interface OrbitSceneConfig {
   readonly trailHold: number;
   readonly trailFade: number;
   readonly bodySpin: number;
+  readonly ringSwapDuration: number;
   readonly introDuration: number;
   readonly introStartScale: number;
   readonly nudgeDelay: number;
@@ -62,6 +63,7 @@ export const orbitScene = {
   trailHold: 3,
   trailFade: 2,
   bodySpin: 0.6,
+  ringSwapDuration: 1.5,
   introDuration: 1.2,
   introStartScale: 0.7,
   nudgeDelay: 1.5,
@@ -112,17 +114,17 @@ export const orbitRings = [
   },
 ] as const satisfies readonly OrbitRingConfig[];
 
-export function ringsWithAccentOutermost(accent: AccentColor): readonly OrbitRingConfig[] {
-  const outermost = orbitRings[orbitRings.length - 1];
-  const lead = orbitRings.find((ring) => disciplineAccent[ring.discipline] === accent);
-  if (outermost === undefined || lead === undefined) {
-    return orbitRings;
-  }
-  return orbitRings.map((ring) => {
-    if (ring === outermost) {
-      return { ...ring, discipline: lead.discipline };
-    }
-    return ring === lead ? { ...ring, discipline: outermost.discipline } : ring;
+const innerToOuterDisciplines = {
+  yellow: ["motion", "design", "frontend"],
+  teal: ["frontend", "motion", "design"],
+  pink: ["design", "frontend", "motion"],
+} as const satisfies Record<AccentColor, readonly ProjectDiscipline[]>;
+
+export function ringsForTint(tint: AccentColor): readonly OrbitRingConfig[] {
+  const order: readonly ProjectDiscipline[] = innerToOuterDisciplines[tint];
+  return disciplineOrder.flatMap((discipline) => {
+    const ring = orbitRings[order.indexOf(discipline)];
+    return ring === undefined ? [] : [{ ...ring, discipline }];
   });
 }
 

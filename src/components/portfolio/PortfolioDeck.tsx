@@ -310,9 +310,9 @@ export default async function PortfolioDeck({
           accentClassName={accentClassName}
           header={{
             indexLabel,
-            projectTitle: project.title,
+            projectTitle: page.heading?.title ?? project.title,
             disciplines: disciplines ?? [project.discipline],
-            year: project.year,
+            year: page.heading?.note ?? project.year,
             links: pageIndex === 0 ? projectLinks(project, caseStudyLinks(caseStudyId)) : [],
           }}
         />,
