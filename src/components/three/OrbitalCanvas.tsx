@@ -24,6 +24,7 @@ export interface OrbitalCanvasProps {
   readonly active: boolean;
   readonly layout: OrbitLayout;
   readonly accent: AccentColor;
+  readonly glowAccent: AccentColor;
   readonly onReady: () => void;
   readonly onFirstInteraction: () => void;
 }
@@ -67,6 +68,7 @@ export default function OrbitalCanvas({
   active,
   layout,
   accent,
+  glowAccent,
   onReady,
   onFirstInteraction,
 }: OrbitalCanvasProps) {
@@ -90,7 +92,7 @@ export default function OrbitalCanvas({
       <Suspense fallback={null}>
         <Starfield animate={animate} glintTint={colors.yellow} />
         <PortraitOccluder />
-        <PortraitShadow colors={colors} accent={accent} animate={animate} />
+        <PortraitShadow glowColor={colors[glowAccent]} animate={animate} />
         <group scale={layoutRingScale(layout)}>
           <IntroGroup animate={animate}>
             {ringsWithAccentOutermost(accent).map((ring) => (

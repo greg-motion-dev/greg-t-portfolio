@@ -84,7 +84,7 @@ export default async function MotionPage() {
           aria-labelledby="motion-title"
           className="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10"
         >
-          <OrbitStateProvider>
+          <OrbitStateProvider tints={["pink", "yellow", "teal"]}>
             <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
               <div className="relative">
                 <HeroOrbit accent="pink" />

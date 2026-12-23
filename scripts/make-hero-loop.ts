@@ -22,12 +22,6 @@ interface LoopSegment {
   readonly brightness?: number;
 }
 
-interface Rgb {
-  readonly r: number;
-  readonly g: number;
-  readonly b: number;
-}
-
 const segments: readonly LoopSegment[] = [
   { source: "08_Drakensang_Online/videoplayback (2).mp4", start: 0.2 },
   { source: "10_Meliore_Polycrisis/polycrisis_logo_intro.mp4", start: 5, crop: { width: 220, height: 220, x: 490, y: 0 }, invert: true },
@@ -49,8 +43,6 @@ const portrait: LoopSegment = {
 const loopSegments = [...segments, portrait];
 const fadeSeconds = 0.3;
 const edge = 720;
-const shadow: Rgb = { r: 7, g: 7, b: 9 };
-const highlight: Rgb = { r: 224, g: 54, b: 143 };
 const maxLoopBytes = 2 * 1024 * 1024;
 
 const projectRoot = resolve(import.meta.dirname, "..");
@@ -84,10 +76,6 @@ function sourcePath({ source, still }: LoopSegment): string {
   return path;
 }
 
-function channelMap(from: number, to: number): string {
-  return `${from}+val*${to - from}/255`;
-}
-
 function frameFilters(crop: CropBox | undefined): readonly string[] {
   if (crop === undefined) {
     return ["crop='min(iw,ih)':'min(iw,ih)'", `scale=${edge}:${edge}`];
@@ -112,14 +100,6 @@ function segmentFilter(segment: LoopSegment, index: number): string {
   return `[${index}:v]${steps.join(",")}[s${index}]`;
 }
 
-function duotoneFilter(): string {
-  return [
-    "format=rgb24",
-    `lutrgb=r='${channelMap(shadow.r, highlight.r)}':g='${channelMap(shadow.g, highlight.g)}':b='${channelMap(shadow.b, highlight.b)}'`,
-    "format=yuv420p",
-  ].join(",");
-}
-
 function sizeLabel(path: string): string {
   const bytes = statSync(path).size;
   if (bytes > maxLoopBytes) {
@@ -137,7 +117,7 @@ const inputs = loopSegments.flatMap((segment) => [
 const labels = loopSegments.map((_, index) => `[s${index}]`).join("");
 const graph = [
   ...loopSegments.map(segmentFilter),
-  `${labels}concat=n=${loopSegments.length}:v=1:a=0,${duotoneFilter()}[loop]`,
+  `${labels}concat=n=${loopSegments.length}:v=1:a=0,format=yuv420p[loop]`,
 ].join(";");
 
 const portraitStart = segments.reduce((total, segment) => total + secondsOf(segment), 0);

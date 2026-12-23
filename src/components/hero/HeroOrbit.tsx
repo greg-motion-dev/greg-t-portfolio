@@ -37,7 +37,7 @@ export default function HeroOrbit({ accent = "yellow" }: HeroOrbitProps) {
   const narrowViewport = !useMediaQuery("(min-width: 24rem)");
   const layout: OrbitLayout = wideViewport ? "wide" : narrowViewport ? "narrow" : "compact";
   const webGLSupported = useWebGLSupport();
-  const { ready, markReady, markInteracted } = useOrbitState();
+  const { ready, tint, markReady, markInteracted } = useOrbitState();
   const interactive = webGLSupported && finePointer;
 
   return (
@@ -58,6 +58,7 @@ export default function HeroOrbit({ accent = "yellow" }: HeroOrbitProps) {
             active={inView}
             layout={layout}
             accent={accent}
+            glowAccent={tint}
             onReady={markReady}
             onFirstInteraction={markInteracted}
           />

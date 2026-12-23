@@ -1,24 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import { useFrame } from "@react-three/fiber";
-import { PlaneGeometry, type Mesh, type ShaderMaterial } from "three";
-import type { AccentColor } from "@/constants";
-import type { BrandColors } from "@/hooks/useBrandColors";
+import { Color, PlaneGeometry, type Mesh, type ShaderMaterial } from "three";
 import { createPortraitShadowMaterial } from "@/shaders/portraitShadow";
 import { orbitScene, portraitEdgeRadius, portraitRadius } from "./orbitConfig";
 
 const shadowRenderOrder = 10;
+const glowTintSeconds = 1.5;
 const restingPulseTime = orbitScene.glowPulsePeriod / 2;
 
 export interface PortraitShadowProps {
-  readonly colors: BrandColors;
-  readonly accent: AccentColor;
+  readonly glowColor: string;
   readonly animate: boolean;
 }
 
-export default function PortraitShadow({ colors, accent, animate }: PortraitShadowProps) {
-  const glowColor = colors[accent];
+export default function PortraitShadow({ glowColor, animate }: PortraitShadowProps) {
+  const [initialGlowColor] = useState(glowColor);
   const meshRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
 
   const resources = useMemo(() => {
@@ -30,14 +30,14 @@ export default function PortraitShadow({ colors, accent, animate }: PortraitShad
         innerRadius,
         outerRadius,
         strength: orbitScene.shadowStrength,
-        glowColor,
+        glowColor: initialGlowColor,
         glowWidth: portraitRadius() * orbitScene.glowWidth,
         glowStrength: orbitScene.glowStrength,
         glowPulseMin: orbitScene.glowPulseMin,
         glowPulsePeriod: orbitScene.glowPulsePeriod,
       }),
     };
-  }, [glowColor]);
+  }, [initialGlowColor]);
 
   useEffect(
     () => () => {
@@ -45,6 +45,18 @@ export default function PortraitShadow({ colors, accent, animate }: PortraitShad
       resources.material.dispose();
     },
     [resources],
+  );
+
+  useGSAP(
+    () => {
+      const glow: unknown = meshRef.current?.material.uniforms.uGlowColor?.value;
+      if (!(glow instanceof Color)) {
+        return;
+      }
+      const { r, g, b } = new Color(glowColor);
+      gsap.to(glow, { r, g, b, duration: animate ? glowTintSeconds : 0, ease: "sine.inOut" });
+    },
+    { dependencies: [glowColor, animate] },
   );
 
   useFrame((state) => {
