@@ -138,12 +138,14 @@ export const uiContentDe = {
   },
   disciplinesAriaLabel: "Disziplinen",
   eraLabels: {
+    travel: "Reisen",
     professional: "Forschung & Politik",
     product: "Produkt & Marke",
     installation: "3D & Projektion",
     engineering: "Code & Motion",
   },
   roleLabels: {
+    "led-with-team": "Geleitet, im Team",
     built: "Entwickelt",
     "designed-and-built": "Gestaltet & entwickelt",
     designed: "Gestaltet",

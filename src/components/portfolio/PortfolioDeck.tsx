@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import {
   disciplineAccent,
+  disciplineOrder,
   portfolioPdfContent,
   portfolioVisuals,
   profile,
@@ -29,10 +30,12 @@ import PdfContents, {
   type PdfContentsEntry,
 } from "@/components/portfolio/PdfContents";
 import PdfCover from "@/components/portfolio/PdfCover";
+import PdfDeckPage from "@/components/portfolio/PdfDeckPage";
 import PdfDesignBoard from "@/components/portfolio/PdfDesignBoard";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import PdfFilm, { type PdfFilmStill } from "@/components/portfolio/PdfFilm";
 import type { PdfLink } from "@/components/portfolio/PdfLinks";
+import PdfMethod from "@/components/portfolio/PdfMethod";
 import PdfMoreWork from "@/components/portfolio/PdfMoreWork";
 import PdfMotion from "@/components/portfolio/PdfMotion";
 import PdfProjectIntro from "@/components/portfolio/PdfProjectIntro";
@@ -115,13 +118,16 @@ type DeckItem =
 
 function deckItemsFor(
   content: PortfolioPdfContent,
+  projects: readonly Project[],
   projectIds: readonly string[] | undefined,
 ): readonly DeckItem[] {
   if (!projectIds) {
     return [
-      ...content.caseStudies.map(
-        (caseStudy) => ({ kind: "case", caseStudy }) as const,
-      ),
+      ...content.caseStudies
+        .filter(({ projectId }) =>
+          projects.some((project) => project.id === projectId && project.roleProfileId === undefined),
+        )
+        .map((caseStudy) => ({ kind: "case", caseStudy }) as const),
       { kind: "film" },
     ];
   }
@@ -146,6 +152,10 @@ export default async function PortfolioDeck({
   const content: PortfolioPdfContent = portfolioPdfContent;
   const projects = projectsFor(locale);
   const footerLabel = `${profile.name} · ${content.coverLabel}`;
+  const websitePath = roleProfile?.deck.websitePath;
+  const website = websitePath
+    ? { label: `${profile.website.label}${websitePath}`, href: siteUrl(locale, websitePath) }
+    : { label: profile.website.label, href: profile.website.href };
   const labels = {
     problem: content.problemLabel,
     role: content.roleLabel,
@@ -153,6 +163,10 @@ export default async function PortfolioDeck({
     result: content.resultLabel,
   };
 
+  const caseStudyLinks = (caseStudyId: string | undefined): readonly PdfLink[] =>
+    caseStudyId
+      ? [{ label: content.caseStudyLinkLabel, href: siteUrl(locale, `/work/${caseStudyId}`), destination: "internal" }]
+      : [];
   const padded = (value: number): string => String(value).padStart(2, "0");
   const projectLabel = (index: number): string =>
     `${content.projectNumberLabel} ${padded(index)}`;
@@ -177,9 +191,10 @@ export default async function PortfolioDeck({
       labelClassName={accentTextClasses[roleProfile?.accent ?? "yellow"]}
       name={profile.name}
       role={roleProfile?.deck.coverRole ?? content.coverRole}
-      proofPoints={roleProfile?.metrics ?? content.proofPoints}
+      disciplines={roleProfile?.disciplineOrder ?? disciplineOrder}
+      proofPoints={roleProfile?.deck.proofPoints ?? roleProfile?.metrics ?? content.proofPoints}
       email={ui.contact.email}
-      website={{ label: profile.website.label, href: profile.website.href }}
+      website={website}
     />,
     false,
   );
@@ -208,7 +223,7 @@ export default async function PortfolioDeck({
       />,
     );
   };
-  for (const item of deckItemsFor(content, roleProfile?.deck.projectIds)) {
+  for (const item of deckItemsFor(content, projects, roleProfile?.deck.projectIds)) {
     if (item.kind === "film") {
       addFilm();
       continue;
@@ -216,18 +231,9 @@ export default async function PortfolioDeck({
     const { caseStudy } = item;
     projectIndex += 1;
     const project = requireProject(projects, caseStudy.projectId);
-    const caseLink: readonly PdfLink[] = caseStudy.caseStudyId
-      ? [
-          {
-            label: content.caseStudyLinkLabel,
-            href: siteUrl(locale, `/work/${caseStudy.caseStudyId}`),
-            destination: "internal",
-          },
-        ]
-      : [];
     const domain = liveDomainOf(project);
     const roleLabel = ui.roleLabels[project.role];
-    const links = projectLinks(project, caseLink);
+    const links = projectLinks(project, caseStudyLinks(caseStudy.caseStudyId));
     addEntry({
       key: project.id,
       title: project.title,
@@ -265,7 +271,8 @@ export default async function PortfolioDeck({
         }
       />,
     );
-    if (caseStudy.board) {
+    const { board } = caseStudy;
+    if (board) {
       const topics = caseStudy.caseStudyId
         ? (
             caseStudyFor(locale, caseStudy.caseStudyId)?.content.sections ?? []
@@ -278,7 +285,7 @@ export default async function PortfolioDeck({
       addSlide(
         `${project.id}-board`,
         <PdfDesignBoard
-          board={caseStudy.board}
+          board={board}
           topics={topics}
           accentClassName={
             accentTextClasses[disciplineAccent[project.discipline]]
@@ -286,6 +293,31 @@ export default async function PortfolioDeck({
         />,
       );
     }
+  }
+
+  for (const { projectId, caseStudyId, disciplines, pages } of roleProfile?.deck.projects ?? []) {
+    projectIndex += 1;
+    const indexLabel = projectLabel(projectIndex);
+    const project = requireProject(projects, projectId);
+    const [leadDiscipline = project.discipline] = disciplines ?? [];
+    const accentClassName = accentTextClasses[disciplineAccent[leadDiscipline]];
+    addEntry({ key: project.id, title: project.title, number: padded(projectIndex), accentClassName });
+    pages.forEach((page, pageIndex) => {
+      addSlide(
+        `${project.id}-${pageIndex}`,
+        <PdfDeckPage
+          page={page}
+          accentClassName={accentClassName}
+          header={{
+            indexLabel,
+            projectTitle: project.title,
+            disciplines: disciplines ?? [project.discipline],
+            year: project.year,
+            links: pageIndex === 0 ? projectLinks(project, caseStudyLinks(caseStudyId)) : [],
+          }}
+        />,
+      );
+    });
   }
 
   if (roleProfile?.deck.includeMotion ?? true) {
@@ -323,7 +355,7 @@ export default async function PortfolioDeck({
     "more-work",
     <PdfMoreWork
       title={content.moreWorkTitle}
-      items={content.moreWork.map(({ projectId, visual, context }) => {
+      items={(roleProfile?.deck.moreWork ?? content.moreWork).map(({ projectId, visual, context, showLinks }) => {
         const project = requireProject(projects, projectId);
         return {
           project,
@@ -332,6 +364,7 @@ export default async function PortfolioDeck({
             : coverImageOf(project),
           roleLabel: ui.roleLabels[project.role],
           context: context ?? project.context,
+          links: showLinks ? projectLinks(project, []) : [],
         };
       })}
     />,
@@ -345,8 +378,25 @@ export default async function PortfolioDeck({
       introLines={ui.contact.introLines}
       availability={ui.contact.availability}
       email={ui.contact.email}
-      website={{ label: profile.website.label, href: profile.website.href }}
+      website={website}
     />,
+  );
+
+  const contents = (
+    <PdfContents
+      title={content.contentsTitle}
+      projectNumberLabel={content.projectNumberLabel}
+      pageNumberLabel={content.pageNumberLabel}
+      entries={contentsEntries}
+    />
+  );
+  const method = roleProfile?.deck.method;
+  const contentsSlide = method ? (
+    <PdfMethod method={method} accentClassName={accentTextClasses[roleProfile?.accent ?? "yellow"]}>
+      {contents}
+    </PdfMethod>
+  ) : (
+    contents
   );
 
   return (
@@ -358,18 +408,10 @@ export default async function PortfolioDeck({
           key={slide.key}
           pageLabel={`${content.pageNumberLabel} ${padded(index + 1)}`}
           footerLabel={footerLabel}
+          footerLink={websitePath ? website : undefined}
           showFooter={slide.showFooter}
         >
-          {index === contentsIndex ? (
-            <PdfContents
-              title={content.contentsTitle}
-              projectNumberLabel={content.projectNumberLabel}
-              pageNumberLabel={content.pageNumberLabel}
-              entries={contentsEntries}
-            />
-          ) : (
-            slide.children
-          )}
+          {index === contentsIndex ? contentsSlide : slide.children}
         </PdfSlide>
       ))}
     </main>

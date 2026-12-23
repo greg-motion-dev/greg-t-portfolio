@@ -87,6 +87,7 @@ export interface PortfolioMoreWorkItem {
   readonly projectId: string;
   readonly visual?: PortfolioVisualKey;
   readonly context?: string;
+  readonly showLinks?: boolean;
 }
 
 export interface PortfolioProofPoint {

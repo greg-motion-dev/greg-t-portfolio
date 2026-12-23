@@ -1,5 +1,6 @@
-import type { PortfolioProofPoint } from "./portfolioPdf";
-import type { AccentColor } from "./projects";
+import { productDesignMethod, productDesignProjects, type DeckMethod, type DeckProject } from "./productDesignDeck";
+import type { PortfolioMoreWorkItem, PortfolioProofPoint } from "./portfolioPdf";
+import type { AccentColor, ProjectDiscipline } from "./projects";
 
 export type RoleProfileId = "product-design" | "energy";
 
@@ -10,6 +11,11 @@ export interface RoleProfileDeck {
   readonly coverRole: string;
   readonly projectIds: readonly string[];
   readonly includeMotion: boolean;
+  readonly websitePath?: string;
+  readonly projects?: readonly DeckProject[];
+  readonly method?: DeckMethod;
+  readonly proofPoints?: readonly PortfolioProofPoint[];
+  readonly moreWork?: readonly PortfolioMoreWorkItem[];
 }
 
 export interface RoleProfile {
@@ -23,6 +29,7 @@ export interface RoleProfile {
   readonly iconHref: string;
   readonly metrics: readonly PortfolioProofPoint[];
   readonly featuredOrder: readonly string[];
+  readonly disciplineOrder?: readonly ProjectDiscipline[];
   readonly workingKnowledgeExtras: readonly string[];
   readonly summaryOverrides: Readonly<Record<string, string>>;
   readonly cvHref: string;
@@ -41,6 +48,7 @@ const metric = {
   backlinks: { value: "No. 1", label: "for backlinks and shares among ECF-backed digital programmes" },
   tracker: { value: "192", label: "projects in the hydrogen tracker whose UI I designed" },
   mentions: { value: "60+", label: "global media mentions of the hydrogen tracker" },
+  handoffs: { value: "20+", label: "design-to-development handoff specs written" },
   publications: { value: "200+", label: "publications released on Zero Carbon Analytics without code" },
 } as const satisfies Record<string, PortfolioProofPoint>;
 
@@ -60,36 +68,41 @@ export const roleProfiles = {
     description:
       "Senior Product Designer with 13 years across design and the web: UX/UI, design systems and product thinking, with code to ship designs as intended.",
     intro:
-      "UX/UI, design systems and product thinking, with 13 years across design and the web. I also code, so designs ship the way they were meant to.",
+      "I turn complicated data and money topics into interfaces people use, then check whether they worked. UX/UI, design systems and research, plus enough React to ship designs the way they were meant.",
     accent: "teal",
     iconHref: "/icons/icon-teal.svg",
     metrics: [metric.years, metric.sites, metric.activation, metric.backlinks, metric.tracker, metric.mentions],
     featuredOrder: [
       "orryana",
+      "hydrogen-science-coalition",
+      "skyscanner-best-time-to-book",
       "steelwatch",
       "zero-carbon-analytics-original",
-      "hydrogen-science-coalition",
       "interactive-calculator",
-      "can-big-tech-stop-flying",
     ],
+    disciplineOrder: ["design", "frontend", "motion"],
     workingKnowledgeExtras: ["After Effects", "Lottie", "Blender"],
     summaryOverrides: {},
-    cvHref: "/Greg-Telakis-CV_Product-Design.pdf",
+    cvHref: "/Greg-Telakis-CV_Product-Design_WEB.pdf",
     portfolioLabel: "portfolio",
     deck: {
       path: "/product-design/portfolio",
       pdfHref: "/greg-telakis-portfolio-product-design.pdf",
       coverLabel: "Product Design Portfolio",
       coverRole: "Senior Product Designer",
-      projectIds: [
-        "orryana",
-        "steelwatch",
-        "zero-carbon-analytics-original",
-        "hydrogen-science-coalition",
-        "interactive-calculator",
-        "can-big-tech-stop-flying",
-      ],
+      projectIds: [],
+      projects: productDesignProjects,
+      method: productDesignMethod,
+      proofPoints: [metric.years, metric.sites, metric.activation, metric.handoffs, metric.tracker, metric.mentions],
       includeMotion: false,
+      websitePath: "/product-design",
+      moreWork: [
+        { projectId: "interactive-calculator", showLinks: true },
+        { projectId: "can-big-tech-stop-flying" },
+        { projectId: "zero-carbon-analytics-rebrand" },
+        { projectId: "action-fc" },
+        { projectId: "zukunft-sichern", context: "ECF · Die Zeit" },
+      ],
     },
   },
   energy: {

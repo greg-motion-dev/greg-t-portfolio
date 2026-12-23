@@ -1,6 +1,8 @@
 import {
   caseStudies,
   caseStudiesDe,
+  englishOnlyCaseStudies,
+  englishOnlyProjects,
   cvAtsContent,
   cvAtsContentDe,
   languageNamesDe,
@@ -93,7 +95,7 @@ function localizeProject(project: Project, text: ProjectText): Project {
 
 export function projectsFor(locale: Locale): readonly Project[] {
   if (locale === "en") {
-    return projects;
+    return [...projects, ...englishOnlyProjects];
   }
   return projects.map((project) => localizeProject(project, projectsDe[project.id]));
 }
@@ -116,14 +118,17 @@ export async function getSkillGroups(): Promise<readonly SkillGroup[]> {
 
 export function caseStudyFor(locale: Locale, id: string): CaseStudy | undefined {
   const caseStudy = caseStudies.find((entry) => entry.id === id);
-  if (caseStudy === undefined || locale === "en") {
-    return caseStudy;
+  if (locale === "en") {
+    return caseStudy ?? englishOnlyCaseStudies.find((entry) => entry.id === id);
+  }
+  if (caseStudy === undefined) {
+    return undefined;
   }
   return { ...caseStudy, content: caseStudiesDe[caseStudy.id] };
 }
 
 export function caseStudyIdFor(projectId: string): string | undefined {
-  return caseStudies.find((entry) => entry.projectId === projectId)?.id;
+  return [...caseStudies, ...englishOnlyCaseStudies].find((entry) => entry.projectId === projectId)?.id;
 }
 
 export function cvAtsFor(locale: Locale): CvAtsContent {

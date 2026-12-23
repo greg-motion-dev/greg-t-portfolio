@@ -1,4 +1,4 @@
-import type { MotionPortfolioContent, MotionProject } from "@/constants";
+import type { MotionPortfolioContent, MotionProject, MotionSoundLabel } from "@/constants";
 import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
 import MotionMediaTile from "@/components/motion/MotionMediaTile";
 import MotionVideoSequence from "@/components/motion/MotionVideoSequence";
@@ -16,7 +16,7 @@ const labelClasses = "font-mono text-xs tracking-widest text-ink-muted uppercase
 
 interface MediaLayoutProps {
   readonly project: MotionProject;
-  readonly soundLabel: string;
+  readonly soundLabel: MotionSoundLabel;
 }
 
 function MediaLayout({ project, soundLabel }: MediaLayoutProps) {

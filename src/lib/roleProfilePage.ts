@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { profile, roleProfiles, type RoleProfileId } from "@/constants";
+import { navContact, navLinks, profile, roleProfiles, type NavLink, type RoleProfileId } from "@/constants";
 import { getLocale } from "@/i18n/getLocale";
 import { uiFor } from "@/i18n/getUi";
 
@@ -8,6 +8,11 @@ export async function requireEnglish(): Promise<void> {
   if ((await getLocale()) !== "en") {
     notFound();
   }
+}
+
+export function roleProfileNavItems(id: RoleProfileId): readonly NavLink[] {
+  const { path } = roleProfiles[id];
+  return [...navLinks, navContact].map(({ name, link }) => ({ name, link: link.replace("/#", `${path}#`) }));
 }
 
 export function roleProfileMetadata(id: RoleProfileId, title?: string): Metadata {

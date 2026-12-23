@@ -1,10 +1,10 @@
-import type { MotionMedia, MotionMediaColumns } from "@/constants";
+import type { MotionMedia, MotionMediaColumns, MotionSoundLabel } from "@/constants";
 import MotionMediaTile from "@/components/motion/MotionMediaTile";
 
 export interface MotionMediaGridProps {
   readonly media: readonly MotionMedia[];
   readonly columns: MotionMediaColumns;
-  readonly soundLabel: string;
+  readonly soundLabel: MotionSoundLabel;
 }
 
 const columnClasses = {

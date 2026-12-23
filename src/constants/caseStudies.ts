@@ -159,6 +159,9 @@ export const caseStudyImages = {
   "gasoutlook-script-ja": { src: `${gasoutlookPath}/script-ja.jpg`, width: 1200, height: 446 },
   "gasoutlook-script-ru": { src: `${gasoutlookPath}/script-ru.jpg`, width: 1200, height: 446 },
   "gasoutlook-mobile-de": { src: `${gasoutlookPath}/mobile-de.jpg`, width: 680, height: 1434 },
+  "skyscanner-weeks": { src: "/images/projects/skyscanner-best-time-to-book/weeks.jpg", width: 1340, height: 1320 },
+  "skyscanner-months": { src: "/images/projects/skyscanner-best-time-to-book/months.jpg", width: 1340, height: 1320 },
+  "skyscanner-destination-card": { src: "/images/projects/skyscanner-best-time-to-book/destination-card.jpg", width: 1200, height: 524 },
 } as const satisfies Record<string, CaseStudyImage>;
 
 export type CaseStudyImageKey = keyof typeof caseStudyImages;
@@ -225,7 +228,7 @@ export interface CaseStudyContent {
   readonly title: string;
   readonly lead: string;
   readonly metaDescription: string;
-  readonly cover: CaseStudyFigure;
+  readonly cover?: CaseStudyFigure;
   readonly facts: readonly CaseStudyFact[];
   readonly sections: readonly CaseStudySection[];
 }
@@ -1394,6 +1397,68 @@ const gasoutlook = {
   ],
 } as const satisfies CaseStudyContent;
 
+const skyscannerBestTimeToBook = {
+  title: "Skyscanner: Best Time To Book",
+  lead: "When should you book a flight? How price and search data became answers inside our articles.",
+  metaDescription:
+    "Case study: how I designed the interface of Skyscanner’s Best Time To Book tool, and designed and coded reusable components for the German-language blog.",
+  facts: [
+    { label: "Client", value: "Skyscanner, German-language blog" },
+    { label: "Role", value: "Web & Content Lead" },
+    { label: "Years", value: "2016–2020" },
+    { label: "Team", value: "Research, interface changes and content" },
+    { label: "Scope", value: "340+ routes from 15 German airports" },
+  ],
+  sections: [
+    {
+      id: "problem",
+      title: "Problem",
+      blocks: [
+        { kind: "paragraphs", paragraphs: ["Google Analytics showed that people found our articles but left quickly."] },
+      ],
+    },
+    {
+      id: "role",
+      title: "My role",
+      blocks: [
+        { kind: "paragraphs", paragraphs: ["I was Web & Content Lead for the German-language blog. I analysed the data, designed and coded numerous reusable components, and decided where and when they appeared.", "For Best Time To Book I designed the interface and helped redesign it from its first version. I didn’t code that tool. I worked with a team on research, interface changes and content."] },
+      ],
+    },
+    {
+      id: "tool",
+      title: "Best Time To Book",
+      blocks: [
+        { kind: "figures", layout: "grid", figures: [{ image: "skyscanner-weeks", alt: "Best Time To Book for Berlin to Bangkok by weeks ahead: booking in the week of departure is the most expensive, in red, and 16 weeks ahead is the cheapest, in green", caption: "How many weeks ahead should I book?" }, { image: "skyscanner-months", alt: "Best Time To Book for Berlin to Bangkok by month: July and December are the most expensive, in red, and May and June are the cheapest, in green", caption: "Which months are cheapest?" }] },
+        { kind: "subheading", text: "Answer the question for the reader’s own route" },
+        { kind: "paragraphs", paragraphs: ["People picked a departure city and a destination, then switched between two questions: how many weeks ahead should I book, and which months are cheapest? The tool covered 340+ routes from 15 German airports, based on two years of data."] },
+        { kind: "subheading", text: "Make the answer readable at a glance" },
+        { kind: "paragraphs", paragraphs: ["Bars above the line are more expensive, bars below are cheaper. The most expensive is red and the cheapest is green."] },
+        { kind: "subheading", text: "Lead straight to the next step" },
+        { kind: "paragraphs", paragraphs: ["The button under the chart repeats the chosen route, for example “Findet die besten Preise Berlin - Bangkok” (find the best prices Berlin - Bangkok)."] },
+      ],
+    },
+    {
+      id: "components",
+      title: "Build once, use often",
+      blocks: [
+        { kind: "paragraphs", paragraphs: ["I designed and coded numerous components that were reused across articles, such as call-to-action buttons, tables and highlight boxes. The destination card is one example: a photo, the city and one clear action. The image scaled up on hover, and a click led to flights to that city."] },
+        { kind: "figures", layout: "single", figures: [{ image: "skyscanner-destination-card", alt: "Destination card with a photo of Barcelona, the city name and the German call to action to search for cheap flights to Barcelona", caption: "Destination card · One of the reusable components I designed and coded" }] },
+        { kind: "subheading", text: "Let the data decide what appears" },
+        { kind: "paragraphs", paragraphs: ["Prices and searches by route, week and month determined which component to show when, and what the button should say."] },
+        { kind: "subheading", text: "Test the changes" },
+        { kind: "paragraphs", paragraphs: ["We tested interface changes with user interviews and A/B tests."] },
+      ],
+    },
+    {
+      id: "result",
+      title: "Result",
+      blocks: [
+        { kind: "stats", stats: [{ value: "81%", label: "higher product activation in total across 45 articles, on near-flat traffic" }, { value: "2nd", label: "of 30+ markets for user activations: the German-language blog" }] },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
 export const caseStudies = [
   {
     id: "zero-carbon-analytics",
@@ -1421,5 +1486,13 @@ export const caseStudies = [
     content: gasoutlook,
   },
 ] as const satisfies readonly CaseStudy[];
+
+export const englishOnlyCaseStudies: readonly CaseStudy[] = [
+  {
+    id: "skyscanner-best-time-to-book",
+    projectId: "skyscanner-best-time-to-book",
+    content: skyscannerBestTimeToBook,
+  },
+];
 
 export type CaseStudyId = (typeof caseStudies)[number]["id"];

@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import type { PdfLink } from "@/components/portfolio/PdfLinks";
 
 export interface PdfSlideProps {
   readonly pageLabel: string;
   readonly footerLabel: string;
+  readonly footerLink?: PdfLink;
   readonly children: ReactNode;
   readonly showFooter?: boolean;
 }
@@ -10,6 +12,7 @@ export interface PdfSlideProps {
 export default function PdfSlide({
   pageLabel,
   footerLabel,
+  footerLink,
   children,
   showFooter = true,
 }: PdfSlideProps) {
@@ -21,7 +24,15 @@ export default function PdfSlide({
       {children}
       {showFooter ? (
         <footer className="absolute inset-x-[14mm] bottom-[6mm] flex items-center justify-between font-mono text-[11px] tracking-widest text-ink-muted uppercase">
-          <span>{footerLabel}</span>
+          <span>
+            {footerLabel}
+            {footerLink ? (
+              <>
+                {" · "}
+                <a href={footerLink.href}>{footerLink.label}</a>
+              </>
+            ) : null}
+          </span>
           <span className="tabular-nums">{pageLabel}</span>
         </footer>
       ) : null}

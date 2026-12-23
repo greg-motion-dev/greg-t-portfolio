@@ -49,7 +49,9 @@ export interface ProjectLineupProps {
 
 export default async function ProjectLineup({ roleProfile }: ProjectLineupProps) {
   const ui = await getUi();
-  const projects = await getProjects();
+  const projects = (await getProjects()).filter(
+    (project) => project.roleProfileId === undefined || project.roleProfileId === roleProfile?.id,
+  );
   const featured = featuredFor(projects, roleProfile);
   const topIds = roleProfile?.featuredOrder ?? topProjectIds;
   const matchesFilter = (project: Project, filter: WorkFilter): boolean =>
@@ -60,12 +62,15 @@ export default async function ProjectLineup({ roleProfile }: ProjectLineupProps)
     return !project.featured && repo ? [{ title: project.title, href: repo.href }] : [];
   });
 
+  const filterOrder: readonly WorkFilter[] = roleProfile?.disciplineOrder
+    ? ["featured", "all", ...roleProfile.disciplineOrder]
+    : workFilterOrder;
   const filterLabels: Readonly<Record<WorkFilter, string>> = {
     featured: ui.lineup.featuredFilterLabel,
     all: ui.lineup.allFilterLabel,
     ...disciplineLabels,
   };
-  const views: readonly WorkFilterView[] = workFilterOrder.map((filter) => ({
+  const views: readonly WorkFilterView[] = filterOrder.map((filter) => ({
     filter,
     label: filterLabels[filter],
     count: featured.filter((project) => matchesFilter(project, filter)).length,

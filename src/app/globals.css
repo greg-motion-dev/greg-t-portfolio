@@ -78,6 +78,18 @@
 
   --animate-marquee: marquee 120s linear infinite;
 
+  --animate-sound-wave: sound-wave 900ms ease-in-out infinite;
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.15;
+    }
+  }
+
   --animate-scroll-hint: scroll-hint 1.6s ease-in-out infinite;
 
   @keyframes scroll-hint {

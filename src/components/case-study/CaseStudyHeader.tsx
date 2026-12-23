@@ -49,15 +49,17 @@ export default function CaseStudyHeader({
           </div>
         ))}
       </dl>
-      <BrowserFrame domain={domain} className="mt-16">
-        <CaseStudyImage
-          image={content.cover.image}
-          alt={content.cover.alt}
-          sizes="(min-width: 1280px) 1100px, 100vw"
-          priority
-          className="h-auto w-full"
-        />
-      </BrowserFrame>
+      {content.cover ? (
+        <BrowserFrame domain={domain} className="mt-16">
+          <CaseStudyImage
+            image={content.cover.image}
+            alt={content.cover.alt}
+            sizes="(min-width: 1280px) 1100px, 100vw"
+            priority
+            className="h-auto w-full"
+          />
+        </BrowserFrame>
+      ) : null}
     </header>
   );
 }

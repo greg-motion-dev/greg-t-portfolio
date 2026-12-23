@@ -95,6 +95,11 @@ export interface MotionSmallPiece {
   readonly columns: MotionMediaColumns;
 }
 
+export interface MotionSoundLabel {
+  readonly turnOn: string;
+  readonly turnOff: string;
+}
+
 export interface MotionPrinciple {
   readonly title: string;
   readonly text: string;
@@ -123,7 +128,7 @@ export interface MotionPortfolioContent {
     readonly production: string;
   };
   readonly toolsLabel: string;
-  readonly soundLabel: string;
+  readonly soundLabel: MotionSoundLabel;
   readonly projects: readonly MotionProject[];
   readonly smallPiecesTitle: string;
   readonly smallPieces: readonly MotionSmallPiece[];
@@ -171,7 +176,7 @@ export const motionPortfolioContent = {
     production: "How it was made",
   },
   toolsLabel: "Tools",
-  soundLabel: "Sound on",
+  soundLabel: { turnOn: "Sound on", turnOff: "Sound off" },
   projects: [
     {
       id: "skyscanner-explainers",

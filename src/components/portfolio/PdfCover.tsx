@@ -1,4 +1,4 @@
-import { disciplineOrder, type PortfolioProofPoint } from "@/constants";
+import type { PortfolioProofPoint, ProjectDiscipline } from "@/constants";
 import DisciplinePill from "@/components/projects/DisciplinePill";
 import PdfOrbit from "@/components/portfolio/PdfOrbit";
 import PdfUiText from "@/components/portfolio/PdfUiText";
@@ -8,12 +8,13 @@ export interface PdfCoverProps {
   readonly labelClassName?: string;
   readonly name: string;
   readonly role: string;
+  readonly disciplines: readonly ProjectDiscipline[];
   readonly proofPoints: readonly PortfolioProofPoint[];
   readonly email: string;
   readonly website: { readonly label: string; readonly href: string };
 }
 
-export default function PdfCover({ label, labelClassName = "text-brand-yellow", name, role, proofPoints, email, website }: PdfCoverProps) {
+export default function PdfCover({ label, labelClassName = "text-brand-yellow", name, role, disciplines, proofPoints, email, website }: PdfCoverProps) {
   return (
     <>
       <div className="pointer-events-none absolute top-[30mm] left-[117mm] h-[150mm] w-[190mm]">
@@ -28,7 +29,7 @@ export default function PdfCover({ label, labelClassName = "text-brand-yellow", 
           <PdfUiText text={role} />
         </p>
         <ul className="mt-5 flex flex-col gap-2.5">
-          {disciplineOrder.map((discipline) => (
+          {disciplines.map((discipline) => (
             <li key={discipline}>
               <DisciplinePill discipline={discipline} />
             </li>

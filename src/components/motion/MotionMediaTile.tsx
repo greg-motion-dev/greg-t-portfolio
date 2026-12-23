@@ -1,10 +1,10 @@
 import Image from "next/image";
-import type { MotionMedia, MotionVideoVariant } from "@/constants";
+import type { MotionMedia, MotionSoundLabel, MotionVideoVariant } from "@/constants";
 import MotionSoundButton from "./MotionSoundButton";
 
 export interface MotionMediaTileProps {
   readonly media: MotionMedia;
-  readonly soundLabel: string;
+  readonly soundLabel: MotionSoundLabel;
 }
 
 interface VideoFrameProps {
@@ -12,7 +12,7 @@ interface VideoFrameProps {
   readonly src?: string;
   readonly poster?: string;
   readonly alt: string;
-  readonly soundLabel: string | undefined;
+  readonly soundLabel: MotionSoundLabel | undefined;
   readonly seconds: number;
   readonly fullscreenOnMobileOnly: boolean;
   readonly className?: string;
