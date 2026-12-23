@@ -30,8 +30,8 @@ export function portraitClipPath({ shape, progress }: PortraitMorph): string {
   const points = Array.from({ length: outlinePoints }, (_, index) => {
     const angle = (index * fullTurn) / outlinePoints;
     const radius = 1 + (polygonRadius(portraitPolygons[shape], angle) - 1) * progress;
-    const x = 50 + 50 * radius * Math.cos(angle);
-    const y = 50 - 50 * radius * Math.sin(angle);
+    const x = 50 + 25 * radius * Math.cos(angle);
+    const y = 50 - 25 * radius * Math.sin(angle);
     return `${x.toFixed(2)}% ${y.toFixed(2)}%`;
   });
   return `polygon(${points.join(",")})`;

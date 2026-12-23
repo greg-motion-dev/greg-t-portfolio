@@ -41,7 +41,7 @@ export default function PortraitTintPicker({ label, disciplines, tintLabels, chi
       return;
     }
     const morph = portraitMorph.current;
-    const radius = portrait.offsetWidth / 2;
+    const radius = portrait.offsetWidth / 4;
     const applyMorph = (): void => {
       portrait.style.clipPath = portraitClipPath(morph);
     };
@@ -83,13 +83,13 @@ export default function PortraitTintPicker({ label, disciplines, tintLabels, chi
 
   return (
     <>
-      <div ref={portraitRef} className="relative isolate -z-20 [clip-path:circle(50%)]">
-        <div className="brightness-135 grayscale">
-          <div aria-hidden="true" className="absolute -inset-1/2" style={{ backgroundColor: heroPortrait.backdrop }} />
-          <div aria-hidden="true" className="absolute inset-x-0 top-[95%] h-1/2 bg-black" />
+      <div ref={portraitRef} className="relative isolate -z-20 -m-16.5 [clip-path:circle(25%)] md:-m-24.75 hero-xl:-m-[8.04375rem]">
+        <div className="relative p-16.5 brightness-135 grayscale md:p-24.75 hero-xl:p-[8.04375rem]">
+          <div aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: heroPortrait.backdrop }} />
+          <div aria-hidden="true" className="absolute inset-x-1/4 top-[72.5%] bottom-0 bg-black" />
           {children}
         </div>
-        <div aria-hidden="true" className={`absolute -inset-1/2 mix-blend-multiply ${transitionClasses} ${accentBgClasses[tint]}`} />
+        <div aria-hidden="true" className={`absolute inset-0 mix-blend-multiply ${transitionClasses} ${accentBgClasses[tint]}`} />
       </div>
       <div ref={burstRef} aria-hidden="true" className={`pointer-events-none absolute top-1/2 left-1/2 ${accentTextClasses[tint]}`}>
         {burstPieces.map((piece) => (
