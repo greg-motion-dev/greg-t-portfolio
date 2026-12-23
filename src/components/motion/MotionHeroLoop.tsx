@@ -1,12 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { AccentColor } from "@/constants";
 import { useOrbitState } from "@/components/hero/OrbitStateProvider";
 import { accentBgClasses } from "@/components/ui/accentClasses";
 import { useInView } from "@/hooks/useInView";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 
 const loopRoot = "/media/motion/hero-loop";
+
+const tintTransitionClasses =
+  "duration-1500 ease-[cubic-bezier(0.37,0,0.63,1)] motion-reduce:transition-none";
+
+const tintOpacityClasses = {
+  yellow: "opacity-85",
+  pink: "opacity-90",
+  teal: "opacity-90",
+} as const satisfies Record<AccentColor, string>;
 
 export default function MotionHeroLoop() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -46,7 +56,7 @@ export default function MotionHeroLoop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 isolate overflow-hidden rounded-full opacity-90"
+      className={`pointer-events-none absolute inset-0 isolate overflow-hidden rounded-full transition-opacity ${tintTransitionClasses} ${tintOpacityClasses[tint]}`}
     >
       <video
         ref={videoRef}
@@ -62,7 +72,7 @@ export default function MotionHeroLoop() {
         <source src={`${loopRoot}.webm`} type="video/webm" />
       </video>
       <div
-        className={`absolute inset-0 mix-blend-multiply transition-colors duration-1500 ease-[cubic-bezier(0.37,0,0.63,1)] motion-reduce:transition-none ${accentBgClasses[tint]}`}
+        className={`absolute inset-0 mix-blend-multiply transition-colors ${tintTransitionClasses} ${accentBgClasses[tint]}`}
       />
     </div>
   );
