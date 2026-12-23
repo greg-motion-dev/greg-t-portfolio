@@ -10,6 +10,7 @@ interface MotionClip {
   readonly start?: number;
   readonly poster: number;
   readonly edge?: number;
+  readonly crf?: number;
 }
 
 interface MotionStill {
@@ -21,6 +22,7 @@ interface MotionStill {
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const maxEdge = 1280;
+const defaultCrf = 26;
 const maxClipBytes = 15 * 1024 * 1024;
 
 const clips = [
@@ -45,6 +47,8 @@ const clips = [
   { id: "nexr-apr28", source: "05_NEXR_Show_Promos_2021/APR_28.mp4", poster: 7.5 },
   { id: "nexr-jun07", source: "05_NEXR_Show_Promos_2021/JUN_07.mp4", poster: 14 },
   { id: "nexr-apr19", source: "05_NEXR_Show_Promos_2021/APR_19.mp4", start: 3.6, poster: 2.5 },
+  { id: "propriopoly-le-jeu", source: "09_Meliore_MONOPOLY/Propriopoly_1_Le_jeu_son.mp4", poster: 6, edge: 1080, crf: 28 },
+  { id: "propriopoly-les-regles", source: "09_Meliore_MONOPOLY/Propriopoly_2_Les_regles_son.mp4", poster: 88, edge: 1080, crf: 31 },
 ] as const satisfies readonly MotionClip[];
 
 const stills = [
@@ -61,7 +65,7 @@ const { values: options } = parseArgs({
   options: {
     source: {
       type: "string",
-      default: join(homedir(), "Desktop", "portfolio-content", "Motion_Portfolio_Greg_Telakis"),
+      default: join(homedir(), "Desktop", "portfolio-content", "Profile Motion Designer"),
     },
     out: { type: "string", default: join(projectRoot, "public", "media", "motion") },
     only: { type: "string" },
@@ -94,7 +98,7 @@ function encodeClip(clip: MotionClip): string {
   run([
     ...trim, "-i", input,
     "-vf", scaleFilter(clip.edge),
-    "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-profile:v", "high", "-pix_fmt", "yuv420p",
+    "-c:v", "libx264", "-preset", "slow", "-crf", String(clip.crf ?? defaultCrf), "-profile:v", "high", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "96k",
     "-movflags", "+faststart",
     video,

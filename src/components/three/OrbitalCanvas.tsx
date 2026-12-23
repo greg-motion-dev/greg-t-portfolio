@@ -3,6 +3,7 @@
 import { Suspense, useRef, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import type { Group } from "three";
+import type { AccentColor } from "@/constants";
 import { useBrandColors } from "@/hooks/useBrandColors";
 import OrbitInteraction from "./OrbitInteraction";
 import OrbitRing from "./OrbitRing";
@@ -10,10 +11,10 @@ import PortraitOccluder from "./PortraitOccluder";
 import PortraitShadow from "./PortraitShadow";
 import Starfield from "./Starfield";
 import {
-  orbitRings,
   orbitScene,
   layoutRingScale,
   ringRadiusScale,
+  ringsWithAccentOutermost,
   type OrbitLayout,
 } from "./orbitConfig";
 
@@ -22,6 +23,7 @@ export interface OrbitalCanvasProps {
   readonly interactive: boolean;
   readonly active: boolean;
   readonly layout: OrbitLayout;
+  readonly accent: AccentColor;
   readonly onReady: () => void;
   readonly onFirstInteraction: () => void;
 }
@@ -64,6 +66,7 @@ export default function OrbitalCanvas({
   interactive,
   active,
   layout,
+  accent,
   onReady,
   onFirstInteraction,
 }: OrbitalCanvasProps) {
@@ -87,10 +90,10 @@ export default function OrbitalCanvas({
       <Suspense fallback={null}>
         <Starfield animate={animate} glintTint={colors.yellow} />
         <PortraitOccluder />
-        <PortraitShadow colors={colors} animate={animate} />
+        <PortraitShadow colors={colors} accent={accent} animate={animate} />
         <group scale={layoutRingScale(layout)}>
           <IntroGroup animate={animate}>
-            {orbitRings.map((ring) => (
+            {ringsWithAccentOutermost(accent).map((ring) => (
               <group key={ring.discipline} scale={ringRadiusScale(ring, layout)}>
                 <OrbitRing ring={ring} colors={colors} animate={animate} />
               </group>

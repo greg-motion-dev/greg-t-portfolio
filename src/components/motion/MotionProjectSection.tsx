@@ -49,6 +49,16 @@ export default function MotionProjectSection({ project, index, content }: Motion
   const { story } = project;
   const category = content.categories.find((item) => item.id === project.category);
   const accent = category ? accentTextClasses[category.accent] : "text-ink";
+  const storyEntries = story
+    ? [
+        { label: content.storyLabels.problem, paragraphs: [story.problem] },
+        { label: content.storyLabels.role, paragraphs: [story.role] },
+        { label: content.storyLabels.decisions, paragraphs: story.decisions },
+        ...(story.result ? [{ label: content.storyLabels.result, paragraphs: [story.result] }] : []),
+        ...(story.production ? [{ label: content.storyLabels.production, paragraphs: [story.production] }] : []),
+      ]
+    : [];
+  const mediaLayout = <MediaLayout project={project} soundLabel={content.soundLabel} />;
   return (
     <section aria-labelledby={titleId} className="border-t border-white/10 py-16 md:py-24">
       <div className="mx-auto max-w-frame px-5 md:px-10">
@@ -62,7 +72,7 @@ export default function MotionProjectSection({ project, index, content }: Motion
             </p>
             <h2
               id={titleId}
-              className="mt-6 text-hero font-black tracking-tight [word-spacing:0.15em] text-balance text-ink uppercase md:text-hero-lg"
+              className="mt-6 scroll-mt-[calc(var(--spacing-nav)+2rem)] text-hero font-black tracking-tight [word-spacing:0.15em] text-balance text-ink uppercase md:text-hero-lg"
             >
               {project.title}
             </h2>
@@ -83,19 +93,12 @@ export default function MotionProjectSection({ project, index, content }: Motion
                 <p className="mt-3 leading-relaxed text-pretty text-ink-muted">{project.result}</p>
               </div>
             ) : null}
-            {story ? (
+            {storyEntries.length > 0 ? (
               <dl className="grid gap-8 sm:grid-cols-2">
-                {(
-                  [
-                    ["01", content.storyLabels.problem, [story.problem]],
-                    ["02", content.storyLabels.role, [story.role]],
-                    ["03", content.storyLabels.decisions, story.decisions],
-                    ["04", content.storyLabels.result, [story.result]],
-                  ] as const
-                ).map(([number, label, paragraphs]) => (
-                  <div key={number}>
+                {storyEntries.map(({ label, paragraphs }, entryIndex) => (
+                  <div key={label}>
                     <dt className={labelClasses}>
-                      <span className={accent}>{number}</span> {label}
+                      <span className={accent}>{String(entryIndex + 1).padStart(2, "0")}</span> {label}
                     </dt>
                     {paragraphs.map((paragraph) => (
                       <dd key={paragraph} className="mt-3 leading-relaxed text-pretty text-ink-muted">
@@ -115,9 +118,17 @@ export default function MotionProjectSection({ project, index, content }: Motion
           </div>
         </div>
 
-        <MotionVideoSequence>
-          <MediaLayout project={project} soundLabel={content.soundLabel} />
-        </MotionVideoSequence>
+        {project.clickToPlay ? mediaLayout : <MotionVideoSequence>{mediaLayout}</MotionVideoSequence>}
+        {project.gallery ? (
+          <div className="mt-12">
+            <h3 className={`mb-6 ${labelClasses}`}>{project.gallery.label}</h3>
+            <MotionMediaGrid
+              media={project.gallery.media}
+              columns={project.gallery.columns}
+              soundLabel={content.soundLabel}
+            />
+          </div>
+        ) : null}
       </div>
     </section>
   );

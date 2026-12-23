@@ -1,4 +1,4 @@
-import type { ProjectDiscipline } from "@/constants";
+import { disciplineAccent, type AccentColor, type ProjectDiscipline } from "@/constants";
 
 export interface OrbitRingConfig {
   readonly discipline: ProjectDiscipline;
@@ -111,6 +111,20 @@ export const orbitRings = [
     bodySize: 0.13,
   },
 ] as const satisfies readonly OrbitRingConfig[];
+
+export function ringsWithAccentOutermost(accent: AccentColor): readonly OrbitRingConfig[] {
+  const outermost = orbitRings[orbitRings.length - 1];
+  const lead = orbitRings.find((ring) => disciplineAccent[ring.discipline] === accent);
+  if (outermost === undefined || lead === undefined) {
+    return orbitRings;
+  }
+  return orbitRings.map((ring) => {
+    if (ring === outermost) {
+      return { ...ring, discipline: lead.discipline };
+    }
+    return ring === lead ? { ...ring, discipline: outermost.discipline } : ring;
+  });
+}
 
 export type OrbitLayout = "wide" | "compact" | "narrow";
 

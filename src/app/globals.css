@@ -23,6 +23,16 @@
     cursor: pointer;
   }
 
+  @media screen {
+    :is(p, li, dt, dd, figcaption) {
+      text-wrap: pretty;
+    }
+
+    :is(h1, h2, h3, h4) {
+      text-wrap: balance;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html,
     body {

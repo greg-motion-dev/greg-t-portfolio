@@ -7,6 +7,7 @@ import {
   motionPortfolioContent,
   type MotionCategory,
   type MotionCategoryId,
+  type MotionPortfolioContent,
 } from "@/constants";
 import { getLocale } from "@/i18n/getLocale";
 import { getUi } from "@/i18n/getUi";
@@ -20,6 +21,7 @@ import NavBar from "@/components/layout/NavBar";
 import MotionHeroLoop from "@/components/motion/MotionHeroLoop";
 import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
 import MotionProjectSection from "@/components/motion/MotionProjectSection";
+import PdfLinks from "@/components/portfolio/PdfLinks";
 import MotionVideoSequence from "@/components/motion/MotionVideoSequence";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import CircleRevealLink from "@/components/ui/CircleRevealLink";
@@ -61,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function MotionPage() {
   await requireEnglish();
-  const content = motionPortfolioContent;
+  const content: MotionPortfolioContent = motionPortfolioContent;
   const ui = await getUi();
   const facts = [
     { id: "formats", title: content.formatsTitle, items: content.formats },
@@ -85,7 +87,7 @@ export default async function MotionPage() {
           <OrbitStateProvider>
             <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
               <div className="relative">
-                <HeroOrbit />
+                <HeroOrbit accent="pink" />
                 <div className="relative -z-20 size-33 shrink-0 rounded-full bg-surface md:size-49.5 hero-xl:size-[16.0875rem]">
                   {content.heroLoop ? <MotionHeroLoop /> : null}
                 </div>
@@ -151,7 +153,12 @@ export default async function MotionPage() {
                       </h3>
                       <p className={`mt-2 ${labelClasses}`}>{piece.meta}</p>
                     </div>
-                    <p className="leading-relaxed text-pretty text-ink-muted">{piece.text}</p>
+                    <div>
+                      <p className="leading-relaxed text-pretty text-ink-muted">{piece.text}</p>
+                      {piece.links ? (
+                        <PdfLinks links={piece.links.map((link) => ({ ...link, destination: "external" }))} />
+                      ) : null}
+                    </div>
                   </div>
                   <MotionVideoSequence>
                     <MotionMediaGrid media={piece.media} columns={piece.columns} soundLabel={content.soundLabel} />

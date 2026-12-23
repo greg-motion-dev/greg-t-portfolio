@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useRef } from "react";
+import type { AccentColor } from "@/constants";
 import { useInView } from "@/hooks/useInView";
 import { useFinePointer, useMediaQuery, useReducedMotion } from "@/hooks/useMediaQuery";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
@@ -23,7 +24,11 @@ const canvasVisibilityClasses = {
   hidden: "opacity-0",
 } as const;
 
-export default function HeroOrbit() {
+export interface HeroOrbitProps {
+  readonly accent?: AccentColor;
+}
+
+export default function HeroOrbit({ accent = "yellow" }: HeroOrbitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef);
   const reducedMotion = useReducedMotion();
@@ -52,6 +57,7 @@ export default function HeroOrbit() {
             interactive={interactive}
             active={inView}
             layout={layout}
+            accent={accent}
             onReady={markReady}
             onFirstInteraction={markInteracted}
           />

@@ -9,6 +9,8 @@ export interface MotionMediaTileProps {
 
 interface VideoFrameProps {
   readonly variant: MotionVideoVariant;
+  readonly src?: string;
+  readonly poster?: string;
   readonly alt: string;
   readonly soundLabel: string | undefined;
   readonly seconds: number;
@@ -21,7 +23,7 @@ const mediaRoot = "/media/motion";
 const fullscreenOnMobileClasses =
   "sm:[&::-webkit-media-controls-fullscreen-button]:hidden";
 
-function VideoFrame({ variant, alt, soundLabel, seconds, fullscreenOnMobileOnly, className }: VideoFrameProps) {
+function VideoFrame({ variant, src, poster, alt, soundLabel, seconds, fullscreenOnMobileOnly, className }: VideoFrameProps) {
   return (
     <div
       data-video-frame
@@ -29,8 +31,8 @@ function VideoFrame({ variant, alt, soundLabel, seconds, fullscreenOnMobileOnly,
       style={{ aspectRatio: `${variant.width} / ${variant.height}` }}
     >
       <video
-        src={`${mediaRoot}/${variant.id}.mp4`}
-        poster={`${mediaRoot}/${variant.id}.jpg`}
+        src={src ?? `${mediaRoot}/${variant.id}.mp4`}
+        poster={poster ?? `${mediaRoot}/${variant.id}.jpg`}
         preload="none"
         controls
         playsInline
@@ -50,6 +52,8 @@ export default function MotionMediaTile({ media, soundLabel }: MotionMediaTilePr
         <>
           <VideoFrame
             variant={media}
+            src={media.src}
+            poster={media.poster}
             alt={media.alt}
             soundLabel={media.withSound ? soundLabel : undefined}
             seconds={media.seconds}
@@ -75,7 +79,8 @@ export default function MotionMediaTile({ media, soundLabel }: MotionMediaTilePr
             width={media.width}
             height={media.height}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="h-auto w-full"
+            className="h-auto w-full object-cover"
+            style={{ aspectRatio: `${media.width} / ${media.height}` }}
           />
         </div>
       )}

@@ -21,6 +21,8 @@ import {
   type HeroCta,
 } from "./hero";
 import { privacyContent, type PrivacyContent } from "./legal";
+import type { PortfolioProofPoint } from "./portfolioPdf";
+import { designEngineerMetrics } from "./profiles";
 import {
   footerContent,
   mobileNavLabels,
@@ -52,6 +54,7 @@ export interface NavContent {
 export interface HeroContent {
   readonly greeting: string;
   readonly intro: string;
+  readonly metrics: readonly PortfolioProofPoint[];
   readonly ctas: readonly HeroCta[];
   readonly orbitHint: string;
   readonly portraitAlt: string;
@@ -119,6 +122,7 @@ export const uiContentEn = {
   hero: {
     greeting: heroGreeting,
     intro: heroIntro,
+    metrics: designEngineerMetrics,
     ctas: heroCtas,
     orbitHint: heroOrbitHint,
     portraitAlt: heroPortrait.alt,

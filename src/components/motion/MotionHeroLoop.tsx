@@ -34,7 +34,7 @@ export default function MotionHeroLoop() {
       preload="metadata"
       aria-hidden="true"
       tabIndex={-1}
-      className="pointer-events-none absolute inset-0 size-full rounded-full object-cover opacity-50"
+      className="pointer-events-none absolute inset-0 size-full rounded-full object-cover opacity-90"
     >
       <source src={`${loopRoot}.mp4`} type="video/mp4" />
       <source src={`${loopRoot}.webm`} type="video/webm" />

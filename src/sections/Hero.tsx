@@ -34,6 +34,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
   const ui = await getUi();
   const lines = roleProfile ? [roleProfile.title] : titleLines;
   const ctas = roleProfile ? roleProfileCtas(roleProfile, ui.hero.ctas) : ui.hero.ctas;
+  const metrics = roleProfile?.metrics ?? ui.hero.metrics;
   const greetingAccent = accentTextClasses[roleProfile?.accent ?? "yellow"];
   return (
     <section
@@ -89,16 +90,14 @@ export default async function Hero({ roleProfile }: HeroProps) {
             ))}
           </div>
 
-          {roleProfile ? (
-            <ul className={`pointer-events-auto mt-10 grid w-full max-w-4xl grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 text-left reveal-on-scroll ${metricColumns[roleProfile.metrics.length] ?? "md:grid-cols-3"}`}>
-              {roleProfile.metrics.map((metric) => (
-                <li key={metric.value}>
-                  <p className="text-xl font-extrabold text-ink md:text-2xl">{metric.value}</p>
-                  <p className="mt-1 text-xs leading-snug text-ink-muted md:text-sm">{metric.label}</p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <ul className={`pointer-events-auto mt-10 grid w-full max-w-4xl grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 text-left reveal-on-scroll ${metricColumns[metrics.length] ?? "md:grid-cols-3"}`}>
+            {metrics.map((metric) => (
+              <li key={metric.value}>
+                <p className="text-xl font-extrabold text-ink md:text-2xl">{metric.value}</p>
+                <p className="mt-1 text-xs leading-snug text-balance text-ink-muted md:text-sm">{metric.label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
         <OrbitHint label={ui.hero.orbitHint} />
       </OrbitStateProvider>

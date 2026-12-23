@@ -27,6 +27,8 @@ export interface MotionVideoVariant {
 export interface MotionVideoMedia extends MotionMediaBase {
   readonly kind: "video";
   readonly seconds: number;
+  readonly src?: string;
+  readonly poster?: string;
   readonly withSound?: boolean;
   readonly fullscreenOnMobileOnly?: boolean;
   readonly mobile?: MotionVideoVariant;
@@ -52,7 +54,14 @@ export interface MotionStory {
   readonly problem: string;
   readonly role: string;
   readonly decisions: readonly string[];
-  readonly result: string;
+  readonly result?: string;
+  readonly production?: string;
+}
+
+export interface MotionGallery {
+  readonly label: string;
+  readonly media: readonly MotionMedia[];
+  readonly columns: MotionMediaColumns;
 }
 
 export interface MotionProject {
@@ -71,6 +80,8 @@ export interface MotionProject {
   readonly media: readonly MotionMedia[];
   readonly layout: MotionMediaLayout;
   readonly columns: MotionMediaColumns;
+  readonly clickToPlay?: boolean;
+  readonly gallery?: MotionGallery;
 }
 
 export interface MotionSmallPiece {
@@ -79,6 +90,7 @@ export interface MotionSmallPiece {
   readonly title: string;
   readonly meta: string;
   readonly text: string;
+  readonly links?: readonly MotionLink[];
   readonly media: readonly MotionMedia[];
   readonly columns: MotionMediaColumns;
 }
@@ -108,6 +120,7 @@ export interface MotionPortfolioContent {
     readonly role: string;
     readonly decisions: string;
     readonly result: string;
+    readonly production: string;
   };
   readonly toolsLabel: string;
   readonly soundLabel: string;
@@ -155,6 +168,7 @@ export const motionPortfolioContent = {
     role: "My role",
     decisions: "Key decisions",
     result: "Result",
+    production: "How it was made",
   },
   toolsLabel: "Tools",
   soundLabel: "Sound on",
@@ -232,7 +246,7 @@ export const motionPortfolioContent = {
           "Delivered 16:9 and 1:1 versions, and a Brazilian Portuguese version of the testimonials.",
         ],
         result:
-          "Videos with narration or speakers worked better than text-only videos. The Guardian and MSN covered the campaign.",
+          "Videos with narration or speakers worked better than text-only videos. The Guardian and MSN covered the\u00a0campaign.",
       },
       tools: ["After Effects", "Premiere Pro", "Illustrator", "Photoshop", "Audacity"],
       links: [],
@@ -257,6 +271,47 @@ export const motionPortfolioContent = {
       ],
       layout: "lead",
       columns: 3,
+    },
+    {
+      id: "propriopoly",
+      category: "ad-creative",
+      title: "Propriopoly",
+      client: "Fact-check group, France",
+      year: "2025, animated 2026",
+      channels: "Social · 4:5 · French",
+      role: "Designed & directed",
+      summary:
+        "A board-game parody explaining how a housing law change lets landlords of badly insulated flats keep renting them out. It began as a carousel I designed in Illustrator; I then directed two narrated films based on it.",
+      story: {
+        problem: "The law is technical, and the carousel had to be read slide by slide.",
+        role: "I designed the carousel and directed both films: the concept, the focus on the landlord and the money, the voice-over and the sound ideas.",
+        decisions: [
+          "Two films: one in colour for the problem, one in grayscale and red for the rules.",
+          "A sound for each consequence: a cash register for every payment, a sneeze for illness, a disgusted crowd for mould.",
+          "A quiet accordion track that stays below the narration.",
+        ],
+        production:
+          "AI-assisted. The Illustrator artwork was animated in code with Claude. The French voice-over is synthetic.",
+      },
+      tools: ["Illustrator", "Claude (animation in code, voice-over, sound)"],
+      links: [],
+      media: [
+        { kind: "video", id: "propriopoly-le-jeu", seconds: 76, width: 864, height: 1080, label: "Le jeu · 1:16", alt: "Propriopoly film in colour, in French: a moustached landlord with folded arms behind the red Propriopoly sign, surrounded by banknotes", withSound: true },
+        { kind: "video", id: "propriopoly-les-regles", seconds: 122, width: 864, height: 1080, label: "Les règles · 2:03", alt: "Propriopoly film in grayscale and red, in French, explaining the new rules of the game", withSound: true },
+      ],
+      layout: "grid",
+      columns: 2,
+      clickToPlay: true,
+      gallery: {
+        label: "Original carousel · 2025",
+        media: [
+          { kind: "image", id: "propriopoly-1", width: 1024, height: 1280, label: "Cover", alt: "Propriopoly title card with a moustached landlord over a pile of banknotes" },
+          { kind: "image", id: "propriopoly-4", width: 1024, height: 1280, label: "Property card", alt: "Avenue de la Passoire property card listing rent, energy costs, mould and bronchitis" },
+          { kind: "image", id: "propriopoly-2", width: 1024, height: 1280, label: "Joker card", alt: "Property card comparing rent, temperature and health in a heat trap and a cold flat" },
+          { kind: "image", id: "propriopoly-3", width: 1024, height: 1280, label: "Rules", alt: "Rules card announcing the new rules of Propriopoly" },
+        ],
+        columns: 4,
+      },
     },
     {
       id: "polycrisis",
@@ -290,7 +345,7 @@ export const motionPortfolioContent = {
         "3D-based social ads, new for the company at the time: I rendered the game’s existing monster and item models, adjusted them to each scene and animated them in After Effects.",
       result:
         "On Facebook, two giveaway teasers drew about 2K and 1.7K comments, and 1.7K and 547 shares. Both posts asked people to share to take part.",
-      tools: ["After Effects", "Photoshop"],
+      tools: ["Blender (models from Maya)", "After Effects", "Photoshop"],
       links: [
         { label: "Teaser on Facebook · 1.7K shares", href: "https://www.facebook.com/drakensangonline/videos/1017054035007997/" },
         { label: "Teaser on Facebook · 547 shares", href: "https://www.facebook.com/drakensangonline/videos/1024220884291312/" },
@@ -346,18 +401,18 @@ export const motionPortfolioContent = {
       columns: 4,
     },
     {
-      id: "propriopoly",
-      category: "ad-creative",
-      title: "Propriopoly",
-      meta: "2025 · Static carousel · 4:5 · Illustrator",
-      text: "Carousel ads for a France-based fact-check group: a board-game parody explaining how a housing law change lets landlords of badly insulated flats keep renting them out.",
+      id: "atmosphere-hellboy",
+      category: "motion-systems",
+      title: "Atmosphere:Hellboy",
+      meta: "2012 · Projection mapping · Edinburgh International Film Festival",
+      text: "21 effects and digital landscapes that changed with the film across 65 scenes. I created the 3D in Blender; Ami Bogin led the 2D.",
+      links: [{ label: "Watch film", href: "https://vimeo.com/55405563" }],
       media: [
-        { kind: "image", id: "propriopoly-1", width: 1024, height: 1280, label: "Cover", alt: "Propriopoly title card with a moustached landlord over a pile of banknotes" },
-        { kind: "image", id: "propriopoly-4", width: 1024, height: 1280, label: "Property card", alt: "Avenue de la Passoire property card listing rent, energy costs, mould and bronchitis" },
-        { kind: "image", id: "propriopoly-2", width: 1024, height: 1280, label: "Joker card", alt: "Property card comparing rent, temperature and health in a heat trap and a cold flat" },
-        { kind: "image", id: "propriopoly-3", width: 1024, height: 1280, label: "Rules", alt: "Rules card announcing the new rules of Propriopoly" },
+        { kind: "video", id: "hellboy-loop", src: "/videos/projects/atmosphere-hellboy/loop.mp4", poster: "/images/projects/atmosphere-hellboy/poster.jpg", seconds: 11, width: 768, height: 480, label: "Effects in the cinema · 11 s", alt: "Cyan fire effect projected across the cinema walls during a Hellboy screening, with a digital preview inset" },
+        { kind: "image", id: "hellboy-still-02", src: "/images/projects/atmosphere-hellboy/still-02.jpg", width: 1600, height: 1000, label: "Light columns", alt: "Hellboy screening with projected light columns along the cinema walls" },
+        { kind: "image", id: "hellboy-still-04", src: "/images/projects/atmosphere-hellboy/still-04.jpg", width: 1600, height: 1000, label: "X-ray film sets", alt: "X-ray film-set projections on the walls beside the screen" },
       ],
-      columns: 4,
+      columns: 3,
     },
   ],
   principlesTitle: "How I work",

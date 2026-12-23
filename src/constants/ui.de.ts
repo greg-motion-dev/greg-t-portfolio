@@ -58,6 +58,12 @@ export const uiContentDe = {
   hero: {
     greeting: "Moin! Ich bin Greg.",
     intro: heroIntroDe,
+    metrics: [
+      { value: "192", label: "Projekte im Wasserstoff-Tracker, dessen UI ich gestaltet habe" },
+      { value: "200+", label: "Publikationen auf Zero Carbon Analytics, ganz ohne Code veröffentlicht" },
+      { value: "81 %", label: "mehr Produktaktivierungen in 45 Skyscanner-Artikeln" },
+      { value: "Platz 1", label: "bei Backlinks & Shares unter ECF-unterstützten Digitalprogrammen" },
+    ],
     ctas: [
       { ...workCta, label: "Projekte ansehen" },
       { ...resumeCta, label: "Lebenslauf", href: "/greg-telakis-cv-de.pdf" },

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { PlaneGeometry, type Mesh, type ShaderMaterial } from "three";
+import type { AccentColor } from "@/constants";
 import type { BrandColors } from "@/hooks/useBrandColors";
 import { createPortraitShadowMaterial } from "@/shaders/portraitShadow";
 import { orbitScene, portraitEdgeRadius, portraitRadius } from "./orbitConfig";
@@ -12,10 +13,12 @@ const restingPulseTime = orbitScene.glowPulsePeriod / 2;
 
 export interface PortraitShadowProps {
   readonly colors: BrandColors;
+  readonly accent: AccentColor;
   readonly animate: boolean;
 }
 
-export default function PortraitShadow({ colors, animate }: PortraitShadowProps) {
+export default function PortraitShadow({ colors, accent, animate }: PortraitShadowProps) {
+  const glowColor = colors[accent];
   const meshRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
 
   const resources = useMemo(() => {
@@ -27,14 +30,14 @@ export default function PortraitShadow({ colors, animate }: PortraitShadowProps)
         innerRadius,
         outerRadius,
         strength: orbitScene.shadowStrength,
-        glowColor: colors.yellow,
+        glowColor,
         glowWidth: portraitRadius() * orbitScene.glowWidth,
         glowStrength: orbitScene.glowStrength,
         glowPulseMin: orbitScene.glowPulseMin,
         glowPulsePeriod: orbitScene.glowPulsePeriod,
       }),
     };
-  }, [colors.yellow]);
+  }, [glowColor]);
 
   useEffect(
     () => () => {

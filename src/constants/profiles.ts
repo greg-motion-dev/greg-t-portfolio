@@ -32,7 +32,7 @@ export interface RoleProfile {
 
 export const designEngineerIconHref = "/icon.svg";
 export const motionIconHref = "/icons/icon-pink.svg";
-export const motionCvHref = "/Greg-Telakis-CV_Motion.pdf";
+export const motionCvHref = "/Greg-Telakis-CV_Motion-Design.pdf";
 
 const metric = {
   years: { value: "13 years", label: "in digital design, UI/UX and the web" },
@@ -43,6 +43,13 @@ const metric = {
   mentions: { value: "60+", label: "global media mentions of the hydrogen tracker" },
   publications: { value: "200+", label: "publications released on Zero Carbon Analytics without code" },
 } as const satisfies Record<string, PortfolioProofPoint>;
+
+export const designEngineerMetrics: readonly PortfolioProofPoint[] = [
+  metric.tracker,
+  metric.publications,
+  metric.activation,
+  metric.backlinks,
+];
 
 export const roleProfiles = {
   "product-design": {
