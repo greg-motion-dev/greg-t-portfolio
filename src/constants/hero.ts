@@ -44,6 +44,14 @@ export const heroCtas = [
     href: "/greg-telakis-cv.pdf",
     opensInNewTab: true,
   },
+  {
+    id: "portfolio",
+    label: "portfolio",
+    variant: "outline",
+    status: "available",
+    href: "/greg-telakis-portfolio.pdf",
+    opensInNewTab: true,
+  },
 ] as const satisfies readonly HeroCta[];
 
 export interface HeroPortrait {

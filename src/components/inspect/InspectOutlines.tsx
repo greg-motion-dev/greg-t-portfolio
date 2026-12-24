@@ -15,6 +15,7 @@ interface Outline {
 
 const colorTokens = ["ink", "ink-muted", "brand-yellow", "brand-teal", "brand-pink"] as const;
 const labelGap = 12;
+const staggerMs = 50;
 
 const pixels = (value: string): string => `${Math.round(Number.parseFloat(value) * 10) / 10}px`;
 
@@ -61,9 +62,10 @@ function measure(hero: HTMLElement, compact: boolean): readonly Outline[] {
 
 export interface InspectOutlinesProps {
   readonly hero: HTMLElement;
+  readonly closing: boolean;
 }
 
-export default function InspectOutlines({ hero }: InspectOutlinesProps) {
+export default function InspectOutlines({ hero, closing }: InspectOutlinesProps) {
   const [outlines, setOutlines] = useState<readonly Outline[]>([]);
   const compact = !useMediaQuery("(min-width: 80rem)");
   const { tint } = useOrbitState();
@@ -83,9 +85,9 @@ export default function InspectOutlines({ hero }: InspectOutlinesProps) {
   }, [hero, compact, tint]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 font-mono text-[0.625rem] leading-3">
-      {outlines.map(({ name, detail, top, left, width, height }) => (
-        <div key={name} className="absolute border border-dashed border-white/40" style={{ top, left, width, height }}>
+    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-20 font-mono text-[0.625rem] leading-3 transition-opacity duration-300 motion-reduce:transition-none ${closing ? "opacity-0" : ""}`}>
+      {outlines.map(({ name, detail, top, left, width, height }, index) => (
+        <div key={name} className="absolute animate-appear border border-dashed border-white/40 motion-reduce:animate-none" style={{ top, left, width, height, animationDelay: `${index * staggerMs}ms` }}>
           <p
             className={`absolute bg-canvas/80 px-1 whitespace-nowrap ${compact ? "bottom-full left-0" : "top-0 text-right"}`}
             style={compact ? undefined : { right: width + labelGap }}

@@ -16,12 +16,13 @@ const actionClasses =
 
 export interface HeroInspectorProps {
   readonly hero: HTMLElement;
+  readonly closing: boolean;
   readonly labels: InspectContent;
   readonly onReset: () => void;
   readonly onClose: (returnFocus: boolean) => void;
 }
 
-export default function HeroInspector({ hero, labels, onReset, onClose }: HeroInspectorProps) {
+export default function HeroInspector({ hero, closing, labels, onReset, onClose }: HeroInspectorProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const { tint, tuning, selectTint, tune } = useOrbitState();
   const { status, copy } = useCopyStatus();
@@ -56,13 +57,14 @@ export default function HeroInspector({ hero, labels, onReset, onClose }: HeroIn
 
   return (
     <>
-      <InspectOutlines hero={hero} />
+      <InspectOutlines hero={hero} closing={closing} />
       <div
         ref={panelRef}
         role="dialog"
         aria-label={labels.title}
         tabIndex={-1}
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-canvas px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] font-mono text-xs text-ink-muted outline-none xl:absolute xl:inset-auto xl:top-[calc(var(--spacing-nav)+1.5rem)] xl:right-6 xl:w-64 xl:border xl:py-4"
+        inert={closing}
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-canvas px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] font-mono text-xs text-ink-muted outline-none transition-[opacity,translate] ease-appear motion-reduce:transition-none starting:translate-y-full xl:absolute xl:inset-auto xl:top-[calc(var(--spacing-nav)+1.5rem)] xl:right-6 xl:w-64 xl:border xl:py-4 xl:starting:translate-x-6 xl:starting:translate-y-0 xl:starting:opacity-0 ${closing ? "duration-300 translate-y-full xl:translate-x-6 xl:translate-y-0 xl:opacity-0" : "duration-600"}`}
       >
         <div className="flex items-center justify-between">
           <p className="text-ink">{labels.title}</p>

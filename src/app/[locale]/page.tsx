@@ -1,3 +1,4 @@
+import { roleProfiles } from "@/constants";
 import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer";
 import NavBar from "@/components/layout/NavBar";
@@ -25,7 +26,7 @@ export default function Home() {
         <TechStack />
         <Contact />
       </main>
-      <Footer currentDiscipline="frontend" />
+      <Footer currentDiscipline="frontend" counterpartHref={roleProfiles.energy.path} />
     </>
   );
 }

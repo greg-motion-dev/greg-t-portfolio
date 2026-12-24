@@ -19,9 +19,10 @@ const linkClasses = "focus-ring text-ink-muted transition-colors hover:text-ink"
 
 export interface FooterProps {
   readonly currentDiscipline?: ProjectDiscipline;
+  readonly counterpartHref?: string;
 }
 
-export default async function Footer({ currentDiscipline }: FooterProps) {
+export default async function Footer({ currentDiscipline, counterpartHref }: FooterProps) {
   const ui = await getUi();
   const locale = await getLocale();
 
@@ -41,10 +42,10 @@ export default async function Footer({ currentDiscipline }: FooterProps) {
                     shape={disciplineShape[discipline]}
                     className={`size-2.5 ${accentTextClasses[disciplineAccent[discipline]]}`}
                   />
-                  {discipline === currentDiscipline ? (
+                  {discipline === currentDiscipline && !counterpartHref ? (
                     <span aria-current="page">{name}</span>
                   ) : (
-                    <Link href={link} className={`underline decoration-white/30 underline-offset-4 ${linkClasses}`}>
+                    <Link href={discipline === currentDiscipline && counterpartHref ? counterpartHref : link} className={`underline decoration-white/30 underline-offset-4 ${linkClasses}`}>
                       {name}
                     </Link>
                   )}

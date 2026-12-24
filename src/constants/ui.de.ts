@@ -6,7 +6,7 @@ import { footerContent, navContact, navLinks } from "./navigation";
 import { notFoundContent } from "./notFound";
 import { previewImageSize, type UiContent } from "./ui";
 
-const [workCta, resumeCta] = heroCtas;
+const [workCta, resumeCta, portfolioCta] = heroCtas;
 
 const heroIntroDe =
   "13 Jahre Erfahrung in Digital Design, UI/UX und Web, darunter die Leitung von Design und Entwicklung für über 25 Klima- und Energie-Websites. Ich gestalte und baue Interfaces mit React, Next.js und TypeScript; Motion und 3D sind meine Stärken.";
@@ -69,6 +69,7 @@ export const uiContentDe = {
     ctas: [
       { ...workCta, label: "Projekte ansehen" },
       { ...resumeCta, label: "Lebenslauf", href: "/greg-telakis-cv-de.pdf" },
+      { ...portfolioCta, label: "Portfolio (EN)" },
     ],
     orbitHint: "zum Drehen ziehen",
     inspect: {

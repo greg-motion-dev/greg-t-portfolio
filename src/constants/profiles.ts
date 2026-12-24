@@ -1,3 +1,4 @@
+import { electricityContent, type ElectricityContent } from "./electricityMix";
 import { energyMethod, energyProjects } from "./energyDeck";
 import { productDesignMethod, productDesignProjects, type DeckMethod, type DeckProject } from "./productDesignDeck";
 import { portfolioPdfContent, type PortfolioMoreWorkItem, type PortfolioProofPoint } from "./portfolioPdf";
@@ -35,15 +36,16 @@ export interface RoleProfile {
   readonly intro: string;
   readonly accent: AccentColor;
   readonly footerDiscipline: ProjectDiscipline;
+  readonly footerCounterpartHref?: string;
   readonly iconHref: string;
   readonly portraitTint?: PortraitTintContent;
+  readonly electricity?: ElectricityContent;
   readonly metrics: readonly PortfolioProofPoint[];
   readonly featuredOrder: readonly string[];
   readonly disciplineOrder?: readonly ProjectDiscipline[];
   readonly summaryOverrides: Readonly<Record<string, string>>;
   readonly leadHighlights?: Readonly<Record<string, string>>;
   readonly cvHref: string;
-  readonly portfolioLabel: string;
   readonly deck: RoleProfileDeck;
 }
 
@@ -100,7 +102,6 @@ export const roleProfiles = {
     disciplineOrder: ["design", "frontend", "motion"],
     summaryOverrides: {},
     cvHref: "/Greg-Telakis-CV_Product-Design_WEB.pdf",
-    portfolioLabel: "portfolio",
     deck: {
       path: "/product-design/portfolio",
       pdfHref: "/greg-telakis-portfolio-product-design.pdf",
@@ -131,7 +132,9 @@ export const roleProfiles = {
       "I design and build interfaces that make energy data usable,\nfrom a hydrogen tracker to research platforms.",
     accent: "yellow",
     footerDiscipline: "frontend",
+    footerCounterpartHref: "/",
     iconHref: designEngineerIconHref,
+    electricity: electricityContent,
     metrics: [metric.tracker, metric.publications, metric.mentions, metric.sites],
     featuredOrder: [
       "hydrogen-science-coalition",
@@ -150,7 +153,6 @@ export const roleProfiles = {
         "Raised product activation 81% across 45 articles on near-flat traffic by designing and coding reusable UI components, such as call-to-action buttons, tables and highlight boxes.",
     },
     cvHref: "/Greg-Telakis-CV_Energy_WEB.pdf",
-    portfolioLabel: "portfolio",
     deck: {
       path: "/energy/portfolio",
       pdfHref: "/greg-telakis-portfolio-energy.pdf",

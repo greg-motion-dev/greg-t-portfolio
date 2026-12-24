@@ -7,6 +7,7 @@ import {
   type RoleProfile,
 } from "@/constants";
 import { getUi } from "@/i18n/getUi";
+import ElectricityPortrait from "@/components/hero/ElectricityPortrait";
 import HeroCtaButton from "@/components/hero/HeroCtaButton";
 import HeroGreeting from "@/components/hero/HeroGreeting";
 import HeroOrbit from "@/components/hero/HeroOrbit";
@@ -17,6 +18,7 @@ import Portrait from "@/components/hero/Portrait";
 import PortraitTintPicker from "@/components/hero/PortraitTintPicker";
 import InspectableOrbit from "@/components/inspect/InspectableOrbit";
 import InspectButton from "@/components/inspect/InspectButton";
+import { getElectricityMix } from "@/lib/electricityMix";
 
 const titleLines = profile.title.split(" | ");
 const titleSwapSeconds = 5;
@@ -28,18 +30,9 @@ export interface HeroProps {
   readonly roleProfile?: RoleProfile;
 }
 
-function roleProfileCtas(roleProfile: RoleProfile, ctas: readonly HeroCta[]): readonly HeroCta[] {
-  return [
-    ...ctas.map((cta) => (cta.id === "resume" && cta.status === "available" ? { ...cta, href: roleProfile.cvHref } : cta)),
-    {
-      id: "portfolio",
-      label: roleProfile.portfolioLabel,
-      variant: "outline",
-      status: "available",
-      href: roleProfile.deck.pdfHref,
-      opensInNewTab: true,
-    },
-  ];
+function roleProfileCtas({ cvHref, deck }: RoleProfile, ctas: readonly HeroCta[]): readonly HeroCta[] {
+  const hrefs: Readonly<Record<string, string>> = { resume: cvHref, portfolio: deck.pdfHref };
+  return ctas.map((cta) => (cta.status === "available" ? { ...cta, href: hrefs[cta.id] ?? cta.href } : cta));
 }
 
 function roleProfileLines({ title, alternateTitle }: RoleProfile): readonly string[] {
@@ -79,7 +72,9 @@ export default async function Hero({ roleProfile }: HeroProps) {
   const ctas = roleProfile ? roleProfileCtas(roleProfile, ui.hero.ctas) : ui.hero.ctas;
   const metrics = roleProfile?.metrics ?? ui.hero.metrics;
   const tintDisciplines = roleProfile ? roleProfile.portraitTint?.disciplines : disciplineOrder;
-  const hasPortraitControl = tintDisciplines !== undefined;
+  const electricity = roleProfile?.electricity;
+  const electricityMix = electricity ? await getElectricityMix() : null;
+  const hasPortraitControl = tintDisciplines !== undefined || electricityMix !== null;
   return (
     <section
       id="about"
@@ -95,6 +90,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
               <InspectableOrbit tintSeconds={portraitTintSeconds} />
             )}
             <HeroPortrait roleProfile={roleProfile} inspect={ui.hero.inspect} />
+            {electricity && electricityMix ? <ElectricityPortrait mix={electricityMix} content={electricity} /> : null}
           </div>
 
           <HeroGreeting
