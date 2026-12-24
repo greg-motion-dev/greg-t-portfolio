@@ -97,6 +97,7 @@ export default async function ProjectLineup({ roleProfile }: ProjectLineupProps)
               key={project.id}
               project={project}
               filterTokens={filterTokensOf(project, topIds).join(" ")}
+              roleProfileId={roleProfile?.id}
             />
           ))}
           {githubLink ? (

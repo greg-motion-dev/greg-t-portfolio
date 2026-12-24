@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { disciplineAccent, type Project } from "@/constants";
+import { disciplineAccent, type Project, type RoleProfileId } from "@/constants";
 import { localizeHref } from "@/i18n/config";
 import { caseStudyIdFor } from "@/i18n/content";
 import { getLocale } from "@/i18n/getLocale";
@@ -13,12 +13,13 @@ import { displayDomain } from "@/lib/displayDomain";
 export interface ProjectCardProps {
   readonly project: Project;
   readonly filterTokens: string;
+  readonly roleProfileId?: RoleProfileId;
 }
 
-export default async function ProjectCard({ project, filterTokens }: ProjectCardProps) {
+export default async function ProjectCard({ project, filterTokens, roleProfileId }: ProjectCardProps) {
   const ui = await getUi();
   const locale = await getLocale();
-  const caseStudyId = caseStudyIdFor(project.id);
+  const caseStudyId = caseStudyIdFor(project.id, roleProfileId);
   const accent = disciplineAccent[project.discipline];
   const titleId = `project-${project.id}`;
   const liveLink = project.links.find((link) => link.kind === "live");

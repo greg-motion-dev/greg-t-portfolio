@@ -1,3 +1,5 @@
+import type { RoleProfileId } from "./profiles";
+
 export interface CaseStudyImage {
   readonly src: string;
   readonly width: number;
@@ -162,6 +164,14 @@ export const caseStudyImages = {
   "skyscanner-weeks": { src: "/images/projects/skyscanner-best-time-to-book/weeks.jpg", width: 1340, height: 1320 },
   "skyscanner-months": { src: "/images/projects/skyscanner-best-time-to-book/months.jpg", width: 1340, height: 1320 },
   "skyscanner-destination-card": { src: "/images/projects/skyscanner-best-time-to-book/destination-card.jpg", width: 1200, height: 524 },
+  "hydrogen-cover": { src: "/images/projects/hydrogen-science-coalition/cover.jpg", width: 2400, height: 1500 },
+  "hydrogen-default": { src: "/images/portfolio/hydrogen-step-default.jpg", width: 1036, height: 1296 },
+  "hydrogen-hidden-column": { src: "/images/portfolio/hydrogen-step-columns.jpg", width: 1104, height: 1380 },
+  "hydrogen-search": { src: "/images/portfolio/hydrogen-step-search.jpg", width: 1104, height: 1380 },
+  "hydrogen-mobile": { src: "/images/portfolio/hydrogen-table-mobile.jpg", width: 780, height: 1220 },
+  "hydrogen-columns": { src: "/images/portfolio/hydrogen-columns.jpg", width: 1408, height: 810 },
+  "core-cover": { src: "/images/projects/core/cover-explorer.jpg", width: 2400, height: 1500 },
+  "core-explorer": { src: "/images/portfolio/core-explorer.jpg", width: 2400, height: 1006 },
 } as const satisfies Record<string, CaseStudyImage>;
 
 export type CaseStudyImageKey = keyof typeof caseStudyImages;
@@ -236,6 +246,7 @@ export interface CaseStudyContent {
 export interface CaseStudy {
   readonly id: string;
   readonly projectId: string;
+  readonly roleProfileId?: RoleProfileId;
   readonly content: CaseStudyContent;
 }
 
@@ -1459,6 +1470,131 @@ const skyscannerBestTimeToBook = {
   ],
 } as const satisfies CaseStudyContent;
 
+const hydrogenScienceCoalition = {
+  title: "Hydrogen Science Coalition",
+  lead: "A tracker of hydrogen projects worldwide, cancelled ones included. I designed the UI for the whole system.",
+  metaDescription:
+    "Case study: how I designed the search, filters and tables of a tracker covering 192 hydrogen projects, cancelled ones included.",
+  cover: {
+    image: "hydrogen-cover",
+    alt: "Hydrogen Science Coalition tracker with search, filters and a data table",
+  },
+  facts: [
+    { label: "Client", value: "Hydrogen Science Coalition" },
+    { label: "Role", value: "UI design" },
+    { label: "Year", value: "2025" },
+    { label: "Scope", value: "The whole tracker system" },
+    { label: "Size", value: "192 projects" },
+  ],
+  sections: [
+    {
+      id: "problem",
+      title: "Problem",
+      blocks: [
+        { kind: "paragraphs", paragraphs: ["Hydrogen’s real role in the energy transition is hard to see without the full picture, cancelled projects included."] },
+      ],
+    },
+    {
+      id: "steps",
+      title: "From 85 projects to the ones you need",
+      blocks: [
+        { kind: "subheading", text: "Hide what you don’t need" },
+        {
+          kind: "figures",
+          layout: "grid",
+          figures: [
+            { image: "hydrogen-default", alt: "Default tracker table with the Products, Capacity and End Use columns", caption: "The default table of production projects. Every column except the project name has an “x”." },
+            { image: "hydrogen-hidden-column", alt: "Tracker without the Capacity column and with an Add Capacity button above the table", caption: "Capacity is hidden with its “x”. It returns as an “Add Capacity +” button above the table." },
+          ],
+        },
+        { kind: "subheading", text: "Search as you type" },
+        {
+          kind: "figures",
+          layout: "grid",
+          figures: [
+            { image: "hydrogen-search", alt: "Tracker filtered to projects in Canada after typing Canada in the search field", caption: "“Canada” in the search field. The table filters as you type, with no submit button." },
+            { image: "hydrogen-mobile", alt: "Hydrogen tracker on mobile with search and a table that scrolls sideways", caption: "The table on mobile" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "table",
+      title: "One table, many questions",
+      blocks: [
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            { image: "hydrogen-columns", alt: "Tracker table with sort arrows, column filters and colour-coded products and priority ratings", caption: "Colour shows the product type and the priority rating at a glance" },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "Two tabs separate production projects from end uses. Each column can be sorted, and most can be filtered in the header.",
+            "Readers choose how much they see: 10 more, 10 fewer, or all entries.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "result",
+      title: "Result",
+      blocks: [
+        { kind: "stats", stats: [{ value: "192", label: "projects in the tracker" }, { value: "60+", label: "global media mentions" }] },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
+const core = {
+  title: "Climate Opinion Research Exchange",
+  lead: "CORE shares opinion research on climate change and the energy transition.",
+  metaDescription:
+    "Case study: how I built CORE, a platform for opinion research on climate change and the energy transition, from a coded first version to the current site.",
+  cover: {
+    image: "core-cover",
+    alt: "CORE Data Explorer with country filters and a stacked bar chart of 20 countries",
+  },
+  facts: [
+    { label: "Client", value: "CORE (Climate Opinion Research Exchange)" },
+    { label: "Role", value: "Built" },
+    { label: "Year", value: "2025" },
+    { label: "Design", value: "First version by me, current site by a UX/UI designer" },
+    { label: "Stack", value: "WordPress, PHP, custom theme, JavaScript" },
+  ],
+  sections: [
+    {
+      id: "role",
+      title: "My role",
+      blocks: [
+        { kind: "paragraphs", paragraphs: ["I designed and coded the first version, then built the current site from a UX/UI designer’s design."] },
+      ],
+    },
+    {
+      id: "explorer",
+      title: "Data explorer",
+      blocks: [
+        {
+          kind: "figures",
+          layout: "single",
+          figures: [
+            { image: "core-explorer", alt: "CORE Data Explorer with filters on the left and a stacked bar chart of 17 countries", caption: "One bar per country, with the values on the bar" },
+          ],
+        },
+        {
+          kind: "paragraphs",
+          paragraphs: [
+            "One panel sets the dataset, country, wave and question. Selected countries appear as tags that can be removed.",
+            "Charts can be copied, embedded or downloaded.",
+          ],
+        },
+      ],
+    },
+  ],
+} as const satisfies CaseStudyContent;
+
 export const caseStudies = [
   {
     id: "zero-carbon-analytics",
@@ -1492,6 +1628,18 @@ export const englishOnlyCaseStudies: readonly CaseStudy[] = [
     id: "skyscanner-best-time-to-book",
     projectId: "skyscanner-best-time-to-book",
     content: skyscannerBestTimeToBook,
+  },
+  {
+    id: "hydrogen-science-coalition",
+    projectId: "hydrogen-science-coalition",
+    roleProfileId: "energy",
+    content: hydrogenScienceCoalition,
+  },
+  {
+    id: "core",
+    projectId: "core",
+    roleProfileId: "energy",
+    content: core,
   },
 ];
 

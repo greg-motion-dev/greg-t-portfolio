@@ -1,5 +1,6 @@
+import { energyMethod, energyProjects } from "./energyDeck";
 import { productDesignMethod, productDesignProjects, type DeckMethod, type DeckProject } from "./productDesignDeck";
-import type { PortfolioMoreWorkItem, PortfolioProofPoint } from "./portfolioPdf";
+import { portfolioPdfContent, type PortfolioMoreWorkItem, type PortfolioProofPoint } from "./portfolioPdf";
 import type { AccentColor, ProjectDiscipline } from "./projects";
 
 export type RoleProfileId = "product-design" | "energy";
@@ -9,11 +10,11 @@ export interface RoleProfileDeck {
   readonly pdfHref: string;
   readonly coverLabel?: string;
   readonly coverRole: string;
-  readonly projectIds: readonly string[];
+  readonly showRoles?: boolean;
   readonly includeMotion: boolean;
-  readonly websitePath?: string;
-  readonly projects?: readonly DeckProject[];
-  readonly method?: DeckMethod;
+  readonly websitePath: string;
+  readonly projects: readonly DeckProject[];
+  readonly method: DeckMethod;
   readonly proofPoints?: readonly PortfolioProofPoint[];
   readonly moreWork?: readonly PortfolioMoreWorkItem[];
 }
@@ -37,8 +38,8 @@ export interface RoleProfile {
   readonly metrics: readonly PortfolioProofPoint[];
   readonly featuredOrder: readonly string[];
   readonly disciplineOrder?: readonly ProjectDiscipline[];
-  readonly workingKnowledgeExtras: readonly string[];
   readonly summaryOverrides: Readonly<Record<string, string>>;
+  readonly leadHighlights?: Readonly<Record<string, string>>;
   readonly cvHref: string;
   readonly portfolioLabel: string;
   readonly deck: RoleProfileDeck;
@@ -93,7 +94,6 @@ export const roleProfiles = {
       "interactive-calculator",
     ],
     disciplineOrder: ["design", "frontend", "motion"],
-    workingKnowledgeExtras: ["After Effects", "Lottie", "Blender"],
     summaryOverrides: {},
     cvHref: "/Greg-Telakis-CV_Product-Design_WEB.pdf",
     portfolioLabel: "portfolio",
@@ -102,7 +102,6 @@ export const roleProfiles = {
       pdfHref: "/greg-telakis-portfolio-product-design.pdf",
       coverLabel: "Product Design Portfolio",
       coverRole: "Senior Product Designer",
-      projectIds: [],
       projects: productDesignProjects,
       method: productDesignMethod,
       proofPoints: [metric.years, metric.sites, metric.activation, metric.handoffs, metric.tracker, metric.mentions],
@@ -125,40 +124,38 @@ export const roleProfiles = {
     description:
       "Design Engineer for energy organisations: interfaces, brands and motion, from data trackers to research platforms, designed and built.",
     intro:
-      "Interfaces, brands and motion for energy organisations, from data trackers to research platforms, designed and built.",
+      "I design and build interfaces that make energy data usable, from a hydrogen tracker to research platforms.",
     accent: "yellow",
     iconHref: designEngineerIconHref,
     metrics: [metric.tracker, metric.publications, metric.mentions, metric.sites],
     featuredOrder: [
-      "steelwatch",
-      "zero-carbon-analytics-original",
       "hydrogen-science-coalition",
       "core",
+      "zero-carbon-analytics-original",
       "gasoutlook",
-      "can-big-tech-stop-flying",
+      "steelwatch",
       "orryana",
     ],
-    workingKnowledgeExtras: [],
     summaryOverrides: {
       "can-big-tech-stop-flying":
         "An animated explainer on business-flight emissions in big tech. I created it from concept to final cut: script, direction, design, edit, motion graphics, voice casting and sound.",
     },
-    cvHref: "/Greg-Telakis-CV_Energy.pdf",
+    leadHighlights: {
+      skyscanner:
+        "Raised product activation 81% across 45 articles on near-flat traffic by designing and coding reusable UI components, such as call-to-action buttons, tables and highlight boxes.",
+    },
+    cvHref: "/Greg-Telakis-CV_Energy_WEB.pdf",
     portfolioLabel: "portfolio",
     deck: {
       path: "/energy/portfolio",
       pdfHref: "/greg-telakis-portfolio-energy.pdf",
       coverRole: "Design Engineer for Energy",
-      projectIds: [
-        "steelwatch",
-        "zero-carbon-analytics-original",
-        "hydrogen-science-coalition",
-        "core",
-        "gasoutlook",
-        "can-big-tech-stop-flying",
-        "orryana",
-      ],
+      projects: energyProjects,
+      method: energyMethod,
+      showRoles: true,
       includeMotion: false,
+      websitePath: "/energy",
+      moreWork: [{ projectId: "can-big-tech-stop-flying" }, ...portfolioPdfContent.moreWork],
     },
   },
 } as const satisfies Record<RoleProfileId, RoleProfile>;
