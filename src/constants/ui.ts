@@ -18,6 +18,8 @@ import {
   heroMetaDescription,
   heroOrbitHint,
   heroPortrait,
+  inspectContent,
+  type InspectContent,
   type HeroCta,
 } from "./hero";
 import { privacyContent, type PrivacyContent } from "./legal";
@@ -57,6 +59,7 @@ export interface HeroContent {
   readonly metrics: readonly PortfolioProofPoint[];
   readonly ctas: readonly HeroCta[];
   readonly orbitHint: string;
+  readonly inspect: InspectContent;
   readonly portraitAlt: string;
 }
 
@@ -125,6 +128,7 @@ export const uiContentEn = {
     metrics: designEngineerMetrics,
     ctas: heroCtas,
     orbitHint: heroOrbitHint,
+    inspect: inspectContent,
     portraitAlt: heroPortrait.alt,
   },
   contact: contactContent,

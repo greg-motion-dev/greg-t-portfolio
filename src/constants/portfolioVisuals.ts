@@ -242,6 +242,30 @@ export const portfolioVisuals = {
     height: 1386,
     alt: "Interest-ing savings goal calculator on mobile",
   },
+  "interesting-comparison": {
+    src: "/images/portfolio/interesting-comparison.jpg",
+    width: 1408,
+    height: 962,
+    alt: "Interest-ing chart comparing the current plan with a saved scenario",
+  },
+  "interesting-goal-inputs": {
+    src: "/images/portfolio/interesting-goal-inputs.jpg",
+    width: 724,
+    height: 1025,
+    alt: "Savings goal inputs: target amount, start capital, duration and interest rate",
+  },
+  "interesting-goal-rate": {
+    src: "/images/portfolio/interesting-goal-rate.jpg",
+    width: 724,
+    height: 1025,
+    alt: "Required monthly rate of 207 euros with three savings tips",
+  },
+  "interesting-goal-chart": {
+    src: "/images/portfolio/interesting-goal-chart.jpg",
+    width: 724,
+    height: 1010,
+    alt: "Savings goal chart with deposits and interest for year 8",
+  },
   "gasoutlook-dropdown": {
     src: "/images/portfolio/gasoutlook-dropdown.jpg",
     width: 1400,

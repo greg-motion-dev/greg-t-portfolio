@@ -31,9 +31,8 @@ function rankOf(order: readonly string[], id: string): number {
 
 function featuredFor(projects: readonly Project[], roleProfile: RoleProfile | undefined): readonly Project[] {
   const featured = projects.filter((project) => project.featured);
-  if (!roleProfile) return featured;
-  const order = roleProfile.featuredOrder;
-  const overrides: Readonly<Record<string, string>> = roleProfile.summaryOverrides;
+  const order = roleProfile?.featuredOrder ?? topProjectIds;
+  const overrides: Readonly<Record<string, string>> = roleProfile?.summaryOverrides ?? {};
   return featured
     .map((project, index) => ({ project, index }))
     .sort((a, b) => rankOf(order, a.project.id) - rankOf(order, b.project.id) || a.index - b.index)

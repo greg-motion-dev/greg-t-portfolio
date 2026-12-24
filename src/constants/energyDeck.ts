@@ -1,10 +1,4 @@
-import { productDesignProjects, type DeckMethod, type DeckProject } from "./productDesignDeck";
-
-function sharedProject(projectId: string): DeckProject {
-  const project = productDesignProjects.find((item) => item.projectId === projectId);
-  if (!project) throw new Error(`No shared deck pages for ${projectId}`);
-  return project;
-}
+import { sharedProject, type DeckMethod, type DeckProject } from "./productDesignDeck";
 
 const gasOutlook = sharedProject("gasoutlook");
 const steelWatch = sharedProject("steelwatch");

@@ -1,12 +1,22 @@
-import { disciplineAccent, profile, type HeroCta, type RoleProfile } from "@/constants";
+import {
+  disciplineAccent,
+  disciplineOrder,
+  profile,
+  type HeroCta,
+  type InspectContent,
+  type RoleProfile,
+} from "@/constants";
 import { getUi } from "@/i18n/getUi";
-import { accentTextClasses } from "@/components/ui/accentClasses";
 import HeroCtaButton from "@/components/hero/HeroCtaButton";
+import HeroGreeting from "@/components/hero/HeroGreeting";
 import HeroOrbit from "@/components/hero/HeroOrbit";
+import MorphPortrait from "@/components/hero/MorphPortrait";
 import OrbitHint from "@/components/hero/OrbitHint";
 import OrbitStateProvider from "@/components/hero/OrbitStateProvider";
 import Portrait from "@/components/hero/Portrait";
 import PortraitTintPicker from "@/components/hero/PortraitTintPicker";
+import InspectableOrbit from "@/components/inspect/InspectableOrbit";
+import InspectButton from "@/components/inspect/InspectButton";
 
 const titleLines = profile.title.split(" | ");
 const titleSwapSeconds = 5;
@@ -36,39 +46,68 @@ function roleProfileLines({ title, alternateTitle }: RoleProfile): readonly stri
   return alternateTitle ? [title, alternateTitle] : [title];
 }
 
+interface HeroPortraitProps {
+  readonly roleProfile: RoleProfile | undefined;
+  readonly inspect: InspectContent;
+}
+
+function HeroPortrait({ roleProfile, inspect }: HeroPortraitProps) {
+  if (roleProfile === undefined) {
+    return (
+      <>
+        <MorphPortrait>
+          <Portrait tintable />
+        </MorphPortrait>
+        <InspectButton labels={inspect} />
+      </>
+    );
+  }
+  if (roleProfile.portraitTint) {
+    return (
+      <PortraitTintPicker {...roleProfile.portraitTint}>
+        <Portrait tintable />
+      </PortraitTintPicker>
+    );
+  }
+  return <Portrait />;
+}
+
 export default async function Hero({ roleProfile }: HeroProps) {
   const ui = await getUi();
   const lines = roleProfile ? roleProfileLines(roleProfile) : titleLines;
   const spokenTitle = roleProfile?.title ?? titleLines.join(", ");
   const ctas = roleProfile ? roleProfileCtas(roleProfile, ui.hero.ctas) : ui.hero.ctas;
   const metrics = roleProfile?.metrics ?? ui.hero.metrics;
-  const greetingAccent = accentTextClasses[roleProfile?.accent ?? "yellow"];
-  const portraitTint = roleProfile?.portraitTint;
+  const tintDisciplines = roleProfile ? roleProfile.portraitTint?.disciplines : disciplineOrder;
+  const hasPortraitControl = tintDisciplines !== undefined;
   return (
     <section
       id="about"
       aria-labelledby="hero-title"
       className="relative flex min-h-dvh tablet:min-h-0 items-center justify-center overflow-clip px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10 md:pt-45"
     >
-      <OrbitStateProvider tints={portraitTint?.disciplines.map((discipline) => disciplineAccent[discipline])}>
+      <OrbitStateProvider tints={tintDisciplines?.map((discipline) => disciplineAccent[discipline])}>
         <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
           <div className="relative">
-            <HeroOrbit tintSeconds={portraitTintSeconds} />
-            {portraitTint ? (
-              <PortraitTintPicker {...portraitTint}>
-                <Portrait tintable />
-              </PortraitTintPicker>
+            {roleProfile ? (
+              <HeroOrbit tintSeconds={portraitTintSeconds} />
             ) : (
-              <Portrait />
+              <InspectableOrbit tintSeconds={portraitTintSeconds} />
             )}
+            <HeroPortrait roleProfile={roleProfile} inspect={ui.hero.inspect} />
           </div>
 
-          <p className={`pointer-events-auto font-mono text-sm ${greetingAccent} md:text-base ${portraitTint ? "mt-20 md:mt-26 hero-xl:mt-30" : "mt-12 md:mt-20 hero-xl:mt-26"} hero-xl:text-xl`}>
-            {ui.hero.greeting}
-          </p>
+          <HeroGreeting
+            text={ui.hero.greeting}
+            accent={roleProfile?.accent}
+            className={hasPortraitControl ? "mt-20 md:mt-26 hero-xl:mt-30" : "mt-12 md:mt-20 hero-xl:mt-26"}
+          />
 
           <h1
             id="hero-title"
+            data-inspect="h1"
+            data-inspect-kind="text"
+            data-inspect-compact
             className="pointer-events-auto mt-4 text-[1.75rem] leading-tight font-extrabold text-ink md:text-[2.875rem] md:leading-[1.15] hero-xl:mt-5 hero-xl:text-[3.25rem]"
           >
             <span className="sr-only">
@@ -94,11 +133,11 @@ export default async function Hero({ roleProfile }: HeroProps) {
             </span>
           </h1>
 
-          <p className="pointer-events-auto mt-4 max-w-2xl text-sm whitespace-pre-line text-ink-muted max-md:text-balance md:mt-6 md:text-base hero-xl:mt-10 hero-xl:max-w-[52.5rem] hero-xl:text-xl">
+          <p data-inspect="p" data-inspect-kind="text" className="pointer-events-auto mt-4 max-w-2xl text-sm whitespace-pre-line text-ink-muted max-md:text-balance md:mt-6 md:text-base hero-xl:mt-10 hero-xl:max-w-[52.5rem] hero-xl:text-xl">
             {roleProfile?.intro ?? ui.hero.intro}
           </p>
 
-          <div className="pointer-events-auto mt-6 flex flex-col gap-4 sm:flex-row md:mt-8 hero-xl:mt-13">
+          <div data-inspect="HeroCtaButton" data-inspect-kind="group" data-inspect-compact className="pointer-events-auto mt-6 flex flex-col gap-4 sm:flex-row md:mt-8 hero-xl:mt-13">
             {ctas.map((cta) => (
               <HeroCtaButton key={cta.id} cta={cta} />
             ))}

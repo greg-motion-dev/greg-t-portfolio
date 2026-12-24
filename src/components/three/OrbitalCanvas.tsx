@@ -25,6 +25,9 @@ export interface OrbitalCanvasProps {
   readonly active: boolean;
   readonly layout: OrbitLayout;
   readonly tint: AccentColor;
+  readonly speed: number;
+  readonly shapeSize: number;
+  readonly stars: number;
   readonly tintSeconds: number;
   readonly portraitMorph: RefObject<PortraitMorph>;
   readonly onReady: () => void;
@@ -70,6 +73,9 @@ export default function OrbitalCanvas({
   active,
   layout,
   tint,
+  speed,
+  shapeSize,
+  stars,
   tintSeconds,
   portraitMorph,
   onReady,
@@ -93,7 +99,7 @@ export default function OrbitalCanvas({
       onCreated={onReady}
     >
       <Suspense fallback={null}>
-        <Starfield animate={animate} glintTint={colors.yellow} />
+        <Starfield count={stars} animate={animate} glintTint={colors.yellow} />
         <PortraitOccluder morph={portraitMorph} />
         <PortraitShadow glowColor={colors[tint]} tintSeconds={tintSeconds} morph={portraitMorph} animate={animate} />
         <group scale={layoutRingScale(layout)}>
@@ -103,6 +109,8 @@ export default function OrbitalCanvas({
                 key={ring.discipline}
                 ring={ring}
                 radiusScale={ringRadiusScale(ring, layout)}
+                speed={speed}
+                shapeSize={shapeSize}
                 colors={colors}
                 animate={animate}
               />

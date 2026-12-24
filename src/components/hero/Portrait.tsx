@@ -10,6 +10,9 @@ export default async function Portrait({ tintable = false }: PortraitProps) {
   const ui = await getUi();
   return (
     <Image
+      data-inspect="Portrait"
+      data-inspect-kind="box"
+      data-inspect-compact
       src={heroPortrait.src}
       alt={ui.hero.portraitAlt}
       width={heroPortrait.width}

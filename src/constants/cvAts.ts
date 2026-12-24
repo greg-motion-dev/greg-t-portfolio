@@ -63,7 +63,7 @@ export const cvAtsContent = {
     },
     {
       projectId: "interactive-calculator",
-      summary: "compound interest app with live charts and saved scenarios",
+      summary: "personal project, a compound interest app with live charts and saved scenarios",
       showStack: true,
     },
     {
@@ -107,7 +107,7 @@ export const cvAtsContentDe = {
     },
     {
       projectId: "interactive-calculator",
-      summary: "Zinseszins-App mit Live-Diagrammen und gespeicherten Szenarien",
+      summary: "eigenes Projekt, eine Zinseszins-App mit Live-Diagrammen und gespeicherten Szenarien",
       showStack: true,
     },
     {

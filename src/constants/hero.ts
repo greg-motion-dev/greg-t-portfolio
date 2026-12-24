@@ -1,3 +1,5 @@
+import type { AccentColor } from "./projects";
+
 export type HeroCtaVariant = "solid" | "outline";
 
 interface HeroCtaBase {
@@ -59,6 +61,38 @@ export const heroPortrait = {
   height: 832,
   backdrop: "#faae06",
 } as const satisfies HeroPortrait;
+
+export interface InspectContent {
+  readonly openLabel: string;
+  readonly closeLabel: string;
+  readonly title: string;
+  readonly speedLabel: string;
+  readonly sizeLabel: string;
+  readonly starsLabel: string;
+  readonly accentLabel: string;
+  readonly accentNames: Readonly<Record<AccentColor, string>>;
+  readonly reducedMotionNote: string;
+  readonly copyLabel: string;
+  readonly copiedLabel: string;
+  readonly failedLabel: string;
+  readonly resetLabel: string;
+}
+
+export const inspectContent = {
+  openLabel: "inspect",
+  closeLabel: "Close inspect",
+  title: "Inspect the hero",
+  speedLabel: "Orbit speed",
+  sizeLabel: "Shape size",
+  starsLabel: "Stars",
+  accentLabel: "Accent colour",
+  accentNames: { yellow: "Yellow", teal: "Teal", pink: "Pink" },
+  reducedMotionNote: "Off: your device reduces motion",
+  copyLabel: "copy",
+  copiedLabel: "copied",
+  failedLabel: "failed",
+  resetLabel: "reset",
+} as const satisfies InspectContent;
 
 export const heroGreeting = "Ahoi! My name is Greg.";
 

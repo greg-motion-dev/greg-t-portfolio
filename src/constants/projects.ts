@@ -121,13 +121,13 @@ export const workFilterOrder = [
 ] as const satisfies readonly WorkFilter[];
 
 export const topProjectIds: readonly string[] = [
-  "zero-carbon-analytics-original",
-  "steelwatch",
   "orryana",
+  "zero-carbon-analytics-original",
+  "interactive-calculator",
+  "steelwatch",
   "can-big-tech-stop-flying",
   "propriopoly",
   "hydrogen-science-coalition",
-  "interactive-calculator",
 ];
 
 export const disciplineLabels = {
@@ -667,6 +667,7 @@ export const projects = [
     title: "Interest-ing",
     role: "designed-and-built",
     year: "2026",
+    context: "Personal project",
     summary:
       "Compound interest you can play with: sliders, real-time charts and saved scenarios to compare. I designed and built Interest-ing to make savings goals and long-term growth tangible.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
