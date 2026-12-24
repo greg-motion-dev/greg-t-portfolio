@@ -43,7 +43,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
     <section
       id="about"
       aria-labelledby="hero-title"
-      className="relative flex min-h-dvh items-center justify-center overflow-clip px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10 md:pt-45"
+      className="relative flex min-h-dvh tablet:min-h-0 items-center justify-center overflow-clip px-5 pt-[calc(var(--spacing-nav)+4rem)] pb-16 md:px-10 md:pt-45"
     >
       <OrbitStateProvider tints={portraitTint?.disciplines.map((discipline) => disciplineAccent[discipline])}>
         <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
@@ -99,7 +99,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
             ))}
           </div>
 
-          <ul className={`pointer-events-auto mt-10 grid w-full max-w-4xl grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 text-left reveal-on-scroll ${metricColumns[metrics.length] ?? "md:grid-cols-3"}`}>
+          <ul className={`pointer-events-auto mt-10 grid w-full max-w-4xl grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 text-left tablet:text-center reveal-on-scroll ${metricColumns[metrics.length] ?? "md:grid-cols-3"}`}>
             {metrics.map((metric) => (
               <li key={metric.value}>
                 <p className="text-xl font-extrabold text-ink md:text-2xl">{metric.value}</p>

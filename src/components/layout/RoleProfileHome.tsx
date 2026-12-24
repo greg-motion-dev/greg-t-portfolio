@@ -23,7 +23,7 @@ export default function RoleProfileHome({ id }: RoleProfileHomeProps) {
         <ClientStrip />
         <ProjectLineup roleProfile={roleProfile} />
         <Experience />
-        <TechStack roleProfile={roleProfile} />
+        <TechStack />
         <Contact />
       </main>
       <Footer />

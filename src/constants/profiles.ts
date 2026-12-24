@@ -37,7 +37,6 @@ export interface RoleProfile {
   readonly metrics: readonly PortfolioProofPoint[];
   readonly featuredOrder: readonly string[];
   readonly disciplineOrder?: readonly ProjectDiscipline[];
-  readonly workingKnowledgeExtras: readonly string[];
   readonly summaryOverrides: Readonly<Record<string, string>>;
   readonly cvHref: string;
   readonly portfolioLabel: string;
@@ -93,7 +92,6 @@ export const roleProfiles = {
       "interactive-calculator",
     ],
     disciplineOrder: ["design", "frontend", "motion"],
-    workingKnowledgeExtras: ["After Effects", "Lottie", "Blender"],
     summaryOverrides: {},
     cvHref: "/Greg-Telakis-CV_Product-Design_WEB.pdf",
     portfolioLabel: "portfolio",
@@ -138,7 +136,6 @@ export const roleProfiles = {
       "can-big-tech-stop-flying",
       "orryana",
     ],
-    workingKnowledgeExtras: [],
     summaryOverrides: {
       "can-big-tech-stop-flying":
         "An animated explainer on business-flight emissions in big tech. I created it from concept to final cut: script, direction, design, edit, motion graphics, voice casting and sound.",
