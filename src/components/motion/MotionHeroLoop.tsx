@@ -56,7 +56,7 @@ export default function MotionHeroLoop() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 isolate overflow-hidden rounded-full transition-opacity ${tintTransitionClasses} ${tintOpacityClasses[tint]}`}
+      className={`pointer-events-none absolute inset-0 isolate [clip-path:circle(50%)] transition-opacity ${tintTransitionClasses} ${tintOpacityClasses[tint]}`}
     >
       <video
         ref={videoRef}
@@ -66,13 +66,13 @@ export default function MotionHeroLoop() {
         playsInline
         preload="metadata"
         tabIndex={-1}
-        className="absolute inset-0 size-full object-cover"
+        className="absolute inset-0 size-full rounded-full object-cover"
       >
         <source src={`${loopRoot}.mp4`} type="video/mp4" />
         <source src={`${loopRoot}.webm`} type="video/webm" />
       </video>
       <div
-        className={`absolute inset-0 mix-blend-multiply transition-colors ${tintTransitionClasses} ${accentBgClasses[tint]}`}
+        className={`absolute inset-0 rounded-full mix-blend-multiply transition-colors ${tintTransitionClasses} ${accentBgClasses[tint]}`}
       />
     </div>
   );
