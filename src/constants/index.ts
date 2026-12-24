@@ -20,3 +20,4 @@ export * from "./portfolioPdf";
 export * from "./portfolioVisuals";
 export * from "./profiles";
 export * from "./productDesignDeck";
+export * from "./previewCards";

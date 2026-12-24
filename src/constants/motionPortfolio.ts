@@ -150,7 +150,7 @@ export const motionPortfolioContent = {
     { name: "method", link: "/motion#method" },
     { name: "contact", link: "/motion#contact" },
   ],
-  documentTitle: "Motion Portfolio | Greg Telakis",
+  documentTitle: "Greg Telakis | Motion Designer & Video Editor",
   description:
     "Ad creative, explainers and motion systems by Greg Telakis, for social and performance channels in multiple languages.",
   label: "Motion portfolio",

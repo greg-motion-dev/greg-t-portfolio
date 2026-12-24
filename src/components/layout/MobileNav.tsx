@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   fillTemplate,
@@ -16,6 +15,7 @@ import CloseIcon from "@/components/icons/CloseIcon";
 import MenuIcon from "@/components/icons/MenuIcon";
 import SocialIcon from "@/components/icons/SocialIcon";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
+import SectionLink from "@/components/layout/SectionLink";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { localizeHref, type Locale } from "@/i18n/config";
@@ -94,13 +94,13 @@ export default function MobileNav({
         <div className="flex h-full flex-col">
           <div className="border-b border-white/10">
             <div className="mx-auto flex h-nav max-w-frame items-center justify-between gap-3 px-5 md:px-10">
-              <Link
+              <SectionLink
                 href={localizeHref(locale, homeHref)}
                 onClick={closeMenu}
                 className="focus-ring font-mono text-sm font-extrabold tracking-widest text-ink uppercase sm:text-base md:text-lg"
               >
                 {profile.name}
-              </Link>
+              </SectionLink>
               <div className="flex items-center gap-4">
                 {languageSwitch ? (
                   <LanguageSwitch locale={locale} label={nav.languageSwitchLabel} />
@@ -125,7 +125,7 @@ export default function MobileNav({
                 const active = sectionIdFromLink(link) === activeId;
                 return (
                   <li key={name} className="border-b border-white/10">
-                    <Link
+                    <SectionLink
                       href={localizeHref(locale, link)}
                       onClick={closeMenu}
                       aria-current={active ? "true" : undefined}
@@ -137,7 +137,7 @@ export default function MobileNav({
                       >
                         {name}
                       </span>
-                    </Link>
+                    </SectionLink>
                   </li>
                 );
               })}

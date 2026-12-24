@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { sectionIdFromLink, trackedSectionIds, type NavLink } from "@/constants";
+import SectionLink from "@/components/layout/SectionLink";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { localizeHref, type Locale } from "@/i18n/config";
 
@@ -24,13 +24,13 @@ export default function NavSectionLinks({
         const active = sectionIdFromLink(link) === activeId;
         return (
           <li key={name}>
-            <Link
+            <SectionLink
               href={localizeHref(locale, link)}
               aria-current={active ? "true" : undefined}
               className={`focus-ring font-mono text-sm transition-colors ${active ? "text-brand-yellow" : "text-ink-muted hover:text-ink"}`}
             >
               {name}
-            </Link>
+            </SectionLink>
           </li>
         );
       })}

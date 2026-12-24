@@ -26,7 +26,7 @@ export default function RoleProfileHome({ id }: RoleProfileHomeProps) {
         <TechStack />
         <Contact />
       </main>
-      <Footer />
+      <Footer currentDiscipline={roleProfile.footerDiscipline} />
     </>
   );
 }

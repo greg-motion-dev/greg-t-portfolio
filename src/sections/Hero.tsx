@@ -32,9 +32,14 @@ function roleProfileCtas(roleProfile: RoleProfile, ctas: readonly HeroCta[]): re
   ];
 }
 
+function roleProfileLines({ title, alternateTitle }: RoleProfile): readonly string[] {
+  return alternateTitle ? [title, alternateTitle] : [title];
+}
+
 export default async function Hero({ roleProfile }: HeroProps) {
   const ui = await getUi();
-  const lines = roleProfile ? [roleProfile.title] : titleLines;
+  const lines = roleProfile ? roleProfileLines(roleProfile) : titleLines;
+  const spokenTitle = roleProfile?.title ?? titleLines.join(", ");
   const ctas = roleProfile ? roleProfileCtas(roleProfile, ui.hero.ctas) : ui.hero.ctas;
   const metrics = roleProfile?.metrics ?? ui.hero.metrics;
   const greetingAccent = accentTextClasses[roleProfile?.accent ?? "yellow"];
@@ -67,7 +72,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
             className="pointer-events-auto mt-4 text-[1.75rem] leading-tight font-extrabold text-ink md:text-[2.875rem] md:leading-[1.15] hero-xl:mt-5 hero-xl:text-[3.25rem]"
           >
             <span className="sr-only">
-              {profile.name}, {lines.join(", ")}
+              {profile.name}, {spokenTitle}
             </span>
             <span aria-hidden="true" className="grid justify-items-center">
               {lines.map((line, index) => (
@@ -89,7 +94,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
             </span>
           </h1>
 
-          <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-ink-muted max-md:text-balance md:mt-6 md:text-base hero-xl:mt-10 hero-xl:max-w-[52.5rem] hero-xl:text-xl">
+          <p className="pointer-events-auto mt-4 max-w-2xl text-sm whitespace-pre-line text-ink-muted max-md:text-balance md:mt-6 md:text-base hero-xl:mt-10 hero-xl:max-w-[52.5rem] hero-xl:text-xl">
             {roleProfile?.intro ?? ui.hero.intro}
           </p>
 

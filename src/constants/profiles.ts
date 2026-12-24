@@ -29,10 +29,12 @@ export interface RoleProfile {
   readonly id: RoleProfileId;
   readonly path: string;
   readonly title: string;
+  readonly alternateTitle?: string;
   readonly documentTitle: string;
   readonly description: string;
   readonly intro: string;
   readonly accent: AccentColor;
+  readonly footerDiscipline: ProjectDiscipline;
   readonly iconHref: string;
   readonly portraitTint?: PortraitTintContent;
   readonly metrics: readonly PortfolioProofPoint[];
@@ -72,12 +74,14 @@ export const roleProfiles = {
     id: "product-design",
     path: "/product-design",
     title: "Senior Product Designer",
+    alternateTitle: "Senior UX/UI Designer",
     documentTitle: "Greg Telakis | Senior Product Designer",
     description:
       "Senior Product Designer with 13 years across design and the web: UX/UI, design systems and product thinking, with code to ship designs as intended.",
     intro:
       "I turn complicated data and money topics into interfaces people use, then check whether they worked. UX/UI, design systems and research, plus enough React to ship designs the way they were meant.",
     accent: "teal",
+    footerDiscipline: "design",
     iconHref: "/icons/icon-teal.svg",
     portraitTint: {
       label: "Portrait colour",
@@ -86,9 +90,9 @@ export const roleProfiles = {
     },
     metrics: [metric.years, metric.sites, metric.activation, metric.backlinks, metric.tracker, metric.mentions],
     featuredOrder: [
-      "orryana",
       "hydrogen-science-coalition",
       "skyscanner-best-time-to-book",
+      "orryana",
       "steelwatch",
       "zero-carbon-analytics-original",
       "interactive-calculator",
@@ -124,8 +128,9 @@ export const roleProfiles = {
     description:
       "Design Engineer for energy organisations: interfaces, brands and motion, from data trackers to research platforms, designed and built.",
     intro:
-      "I design and build interfaces that make energy data usable, from a hydrogen tracker to research platforms.",
+      "I design and build interfaces that make energy data usable,\nfrom a hydrogen tracker to research platforms.",
     accent: "yellow",
+    footerDiscipline: "frontend",
     iconHref: designEngineerIconHref,
     metrics: [metric.tracker, metric.publications, metric.mentions, metric.sites],
     featuredOrder: [

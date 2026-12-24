@@ -47,6 +47,8 @@ export const uiContentDe = {
     copyright: footerContent.copyright,
     backToTopLabel: "Nach oben",
     privacyLink: { name: "Datenschutz", link: footerContent.privacyLink.link },
+    disciplinesLead: "Eine Person, drei Disziplinen:",
+    disciplineLinks: footerContent.disciplineLinks,
   },
   notFound: {
     code: notFoundContent.code,

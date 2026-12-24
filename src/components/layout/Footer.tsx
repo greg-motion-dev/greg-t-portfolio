@@ -1,19 +1,60 @@
 import Link from "next/link";
-import { fillTemplate, profile, profileLinkLabels } from "@/constants";
+import {
+  disciplineAccent,
+  disciplineShape,
+  fillTemplate,
+  profile,
+  profileLinkLabels,
+  type ProjectDiscipline,
+} from "@/constants";
 import { getUi } from "@/i18n/getUi";
 import ArrowDownIcon from "@/components/icons/ArrowDownIcon";
 import SocialIcon from "@/components/icons/SocialIcon";
+import { accentTextClasses } from "@/components/ui/accentClasses";
+import ShapeMarker from "@/components/ui/ShapeMarker";
 import { localizeHref } from "@/i18n/config";
 import { getLocale } from "@/i18n/getLocale";
 
 const linkClasses = "focus-ring text-ink-muted transition-colors hover:text-ink";
 
-export default async function Footer() {
+export interface FooterProps {
+  readonly currentDiscipline?: ProjectDiscipline;
+}
+
+export default async function Footer({ currentDiscipline }: FooterProps) {
   const ui = await getUi();
   const locale = await getLocale();
 
   return (
     <footer className="border-t border-white/10">
+      {currentDiscipline ? (
+        <nav
+          aria-label={ui.footer.disciplinesLead}
+          className="mx-auto flex max-w-frame flex-wrap items-center justify-center gap-x-3 gap-y-3 px-5 pt-8 font-mono text-xs tracking-widest text-ink-muted uppercase md:px-10"
+        >
+          <p className="max-md:w-full max-md:text-center">{ui.footer.disciplinesLead}</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3">
+            {ui.footer.disciplineLinks.map(({ discipline, name, link }, index) => (
+              <li key={discipline} className="flex items-center gap-3 whitespace-nowrap">
+                <span className="flex items-center gap-2">
+                  <ShapeMarker
+                    shape={disciplineShape[discipline]}
+                    className={`size-2.5 ${accentTextClasses[disciplineAccent[discipline]]}`}
+                  />
+                  {discipline === currentDiscipline ? (
+                    <span aria-current="page">{name}</span>
+                  ) : (
+                    <Link href={link} className={`underline decoration-white/30 underline-offset-4 ${linkClasses}`}>
+                      {name}
+                    </Link>
+                  )}
+                </span>
+                {index < ui.footer.disciplineLinks.length - 1 ? <span aria-hidden="true">·</span> : null}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
       <div className="mx-auto flex max-w-frame flex-col items-center gap-6 px-5 py-8 font-mono text-xs tracking-widest uppercase md:flex-row md:justify-between md:px-10">
         <p className="text-ink-muted max-md:order-last">{ui.footer.copyright}</p>
 

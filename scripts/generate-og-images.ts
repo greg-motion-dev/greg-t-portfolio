@@ -18,6 +18,9 @@ const outputDir = join(projectRoot, "public", "og");
 const cardLocales = [
   { path: "/og-card", fileName: "greg-telakis-en.png" },
   { path: "/de/og-card", fileName: "greg-telakis-de.png" },
+  { path: "/og-card?profile=motion", fileName: "greg-telakis-motion.png" },
+  { path: "/og-card?profile=product-design", fileName: "greg-telakis-product-design.png" },
+  { path: "/og-card?profile=energy", fileName: "greg-telakis-energy.png" },
 ] as const;
 const cardWidth = 600;
 const cardHeight = 315;

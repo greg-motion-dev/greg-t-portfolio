@@ -25,7 +25,7 @@ export default function Home() {
         <TechStack />
         <Contact />
       </main>
-      <Footer />
+      <Footer currentDiscipline="frontend" />
     </>
   );
 }

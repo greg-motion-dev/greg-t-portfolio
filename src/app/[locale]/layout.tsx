@@ -6,6 +6,7 @@ import { profile } from "@/constants";
 import { isLocale, locales } from "@/i18n/config";
 import { getLocale } from "@/i18n/getLocale";
 import { uiFor } from "@/i18n/getUi";
+import { sharePreview } from "@/lib/sharePreview";
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -42,21 +43,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title: meta.title,
     description: meta.description,
     robots,
-    openGraph: {
-      type: "website",
-      siteName: profile.name,
+    ...sharePreview({
       title: meta.title,
       description: meta.description,
       locale: meta.openGraphLocale,
       alternateLocale: alternateLocales,
-      images: [meta.previewImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: meta.title,
-      description: meta.description,
-      images: [meta.previewImage],
-    },
+      image: meta.previewImage,
+    }),
   };
 }
 

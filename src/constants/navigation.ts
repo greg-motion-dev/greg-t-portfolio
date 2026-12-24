@@ -1,3 +1,5 @@
+import type { ProjectDiscipline } from "./projects";
+
 export interface NavLink {
   readonly name: string;
   readonly link: string;
@@ -15,16 +17,28 @@ export const navContact = {
   link: "/#contact",
 } as const satisfies NavLink;
 
+export interface FooterDisciplineLink extends NavLink {
+  readonly discipline: ProjectDiscipline;
+}
+
 export interface FooterContent {
   readonly copyright: string;
   readonly backToTopLabel: string;
   readonly privacyLink: NavLink;
+  readonly disciplinesLead: string;
+  readonly disciplineLinks: readonly FooterDisciplineLink[];
 }
 
 export const footerContent = {
   copyright: "© Greg Telakis",
   backToTopLabel: "Back to top",
   privacyLink: { name: "Privacy Policy", link: "/privacy" },
+  disciplinesLead: "One person, three disciplines:",
+  disciplineLinks: [
+    { discipline: "frontend", name: "Front-end", link: "/" },
+    { discipline: "design", name: "Product design", link: "/product-design" },
+    { discipline: "motion", name: "Motion", link: "/motion" },
+  ],
 } as const satisfies FooterContent;
 
 export interface MobileNavLabels {
