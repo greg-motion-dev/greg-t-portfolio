@@ -23,7 +23,15 @@ function PageBody({ page, accentClassName }: Pick<PdfDeckPageProps, "page" | "ac
     case "image":
       return (
         <div className="flex flex-col gap-5">
-          <PdfScreens stage={page.stage} />
+          <div className="flex justify-between">
+            <PdfScreens stage={page.stage} />
+            {page.aside ? (
+              <div className="flex w-[195px] flex-col gap-5">
+                <h3 className="text-[18px] leading-tight font-bold text-ink">{page.aside.title}</h3>
+                <PdfFacts facts={page.aside.facts} accentClassName={accentClassName} direction="column" />
+              </div>
+            ) : null}
+          </div>
           {page.facts ? <PdfFacts facts={page.facts} accentClassName={accentClassName} direction="row" /> : null}
         </div>
       );

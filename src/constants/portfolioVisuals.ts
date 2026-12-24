@@ -98,6 +98,30 @@ export const portfolioVisuals = {
     height: 484,
     alt: "Economics & Finance topic page with a blue banner",
   },
+  "zca-banner-science": {
+    src: "/images/portfolio/zca-banner-science.jpg",
+    width: 800,
+    height: 116,
+    alt: "Climate Science & Impact banner in orange",
+  },
+  "zca-banner-finance": {
+    src: "/images/portfolio/zca-banner-economics.jpg",
+    width: 800,
+    height: 116,
+    alt: "Economics & Finance banner in blue",
+  },
+  "zca-banner-food": {
+    src: "/images/portfolio/zca-banner-food.jpg",
+    width: 800,
+    height: 116,
+    alt: "Food, Nature & Land banner in light green",
+  },
+  "zca-banner-justice": {
+    src: "/images/portfolio/zca-banner-justice.jpg",
+    width: 800,
+    height: 116,
+    alt: "Climate Justice banner in pink",
+  },
   "steelwatch-charts": {
     src: "/images/portfolio/steelwatch-charts.jpg",
     width: 1600,

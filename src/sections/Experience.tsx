@@ -1,4 +1,5 @@
 import {
+  type RoleProfile,
   type TimelineEntry,
   type TimelineItem as TimelineItemData,
   type TimelineMilestone,
@@ -29,12 +30,22 @@ function isCertification(item: TimelineItemData): item is TimelineMilestone {
   return item.kind === "certification";
 }
 
-export default async function Experience() {
+function withLeadHighlight(item: TimelineEntry, highlight: string | undefined): TimelineEntry {
+  return highlight ? { ...item, highlights: [highlight, ...item.highlights.slice(1)] } : item;
+}
+
+export interface ExperienceProps {
+  readonly roleProfile?: RoleProfile;
+}
+
+export default async function Experience({ roleProfile }: ExperienceProps) {
   const ui = await getUi();
   const allItems: readonly TimelineItemData[] = await getTimeline();
   const trainings = allItems.filter(isTraining);
   const certifications = allItems.filter(isCertification);
-  const items = allItems.filter(isWork);
+  const items = allItems
+    .filter(isWork)
+    .map((item) => withLeadHighlight(item, roleProfile?.leadHighlights?.[item.id]));
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="py-16 md:py-20">

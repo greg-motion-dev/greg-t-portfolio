@@ -29,12 +29,13 @@ export async function generateMetadata({
     return {};
   }
   const project = projectsFor(locale).find((entry) => entry.id === caseStudy.projectId);
-  if (project?.roleProfileId) {
+  const roleProfileId = caseStudy.roleProfileId ?? project?.roleProfileId;
+  if (roleProfileId) {
     return {
       title: `${caseStudy.content.title} | Greg Telakis`,
       description: caseStudy.content.metaDescription,
       alternates: { canonical: `/work/${caseStudy.id}`, languages: {} },
-      icons: { icon: [{ url: roleProfiles[project.roleProfileId].iconHref, type: "image/svg+xml" }] },
+      icons: { icon: [{ url: roleProfiles[roleProfileId].iconHref, type: "image/svg+xml" }] },
     };
   }
   return {
@@ -55,7 +56,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
 
   const ui = await getUi();
   const accentClassName = accentTextClasses[disciplineAccent[project.discipline]];
-  const roleProfileId = project.roleProfileId;
+  const roleProfileId = caseStudy.roleProfileId ?? project.roleProfileId;
   const homePath = roleProfileId ? roleProfiles[roleProfileId].path : "/";
   const backHref = localizeHref(locale, `${homePath}#work-${project.id}`);
   const liveLink = project.links.find((link) => link.kind === "live");

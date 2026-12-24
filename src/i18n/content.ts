@@ -21,6 +21,7 @@ import {
   type Project,
   type ProjectMedia,
   type ProjectText,
+  type RoleProfileId,
   type SkillGroup,
   type TimelineItem,
 } from "@/constants";
@@ -127,8 +128,13 @@ export function caseStudyFor(locale: Locale, id: string): CaseStudy | undefined 
   return { ...caseStudy, content: caseStudiesDe[caseStudy.id] };
 }
 
-export function caseStudyIdFor(projectId: string): string | undefined {
-  return [...caseStudies, ...englishOnlyCaseStudies].find((entry) => entry.projectId === projectId)?.id;
+export function caseStudyIdFor(projectId: string, roleProfileId?: RoleProfileId): string | undefined {
+  const available: readonly CaseStudy[] = [...caseStudies, ...englishOnlyCaseStudies];
+  return available.find(
+    (entry) =>
+      entry.projectId === projectId &&
+      (entry.roleProfileId === undefined || entry.roleProfileId === roleProfileId),
+  )?.id;
 }
 
 export function cvAtsFor(locale: Locale): CvAtsContent {

@@ -6,11 +6,12 @@ export interface PdfPageHeaderProps {
   readonly indexLabel: string;
   readonly projectTitle: string;
   readonly disciplines: readonly ProjectDiscipline[];
+  readonly roleLabel?: string;
   readonly year: string;
   readonly links: readonly PdfLink[];
 }
 
-export default function PdfPageHeader({ indexLabel, projectTitle, disciplines, year, links }: PdfPageHeaderProps) {
+export default function PdfPageHeader({ indexLabel, projectTitle, disciplines, roleLabel, year, links }: PdfPageHeaderProps) {
   return (
     <div className="flex items-center gap-x-5 border-b border-white/10 pb-3 font-mono text-[12px] text-ink-muted">
       <span className="font-bold text-ink tabular-nums">{indexLabel}</span>
@@ -18,6 +19,7 @@ export default function PdfPageHeader({ indexLabel, projectTitle, disciplines, y
       {disciplines.map((discipline) => (
         <DisciplinePill key={discipline} discipline={discipline} />
       ))}
+      {roleLabel ? <span className="text-ink">{roleLabel}</span> : null}
       <span className="tabular-nums">{year}</span>
       <PdfLinks links={links} className="ml-auto" />
     </div>

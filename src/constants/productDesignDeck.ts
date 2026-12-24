@@ -50,11 +50,17 @@ interface DeckPageBase {
   readonly text?: string;
 }
 
+export interface DeckAside {
+  readonly title: string;
+  readonly facts: readonly DeckFact[];
+}
+
 export type DeckPage =
   | (DeckPageBase & {
       readonly kind: "image";
       readonly stage: PortfolioStage;
       readonly facts?: readonly DeckFact[];
+      readonly aside?: DeckAside;
     })
   | (DeckPageBase & {
       readonly kind: "column";

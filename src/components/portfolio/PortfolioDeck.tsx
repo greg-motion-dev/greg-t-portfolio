@@ -116,27 +116,15 @@ type DeckItem =
   | { readonly kind: "case"; readonly caseStudy: PortfolioCaseStudy }
   | { readonly kind: "film" };
 
-function deckItemsFor(
-  content: PortfolioPdfContent,
-  projects: readonly Project[],
-  projectIds: readonly string[] | undefined,
-): readonly DeckItem[] {
-  if (!projectIds) {
-    return [
-      ...content.caseStudies
-        .filter(({ projectId }) =>
-          projects.some((project) => project.id === projectId && project.roleProfileId === undefined),
-        )
-        .map((caseStudy) => ({ kind: "case", caseStudy }) as const),
-      { kind: "film" },
-    ];
-  }
-  return projectIds.map((id) => {
-    if (id === content.film.projectId) return { kind: "film" } as const;
-    const caseStudy = content.caseStudies.find((item) => item.projectId === id);
-    if (!caseStudy) throw new Error(`No portfolio case study for ${id}`);
-    return { kind: "case", caseStudy } as const;
-  });
+function deckItemsFor(content: PortfolioPdfContent, projects: readonly Project[]): readonly DeckItem[] {
+  return [
+    ...content.caseStudies
+      .filter(({ projectId }) =>
+        projects.some((project) => project.id === projectId && project.roleProfileId === undefined),
+      )
+      .map((caseStudy) => ({ kind: "case", caseStudy }) as const),
+    { kind: "film" },
+  ];
 }
 
 export interface PortfolioDeckProps {
@@ -223,7 +211,7 @@ export default async function PortfolioDeck({
       />,
     );
   };
-  for (const item of deckItemsFor(content, projects, roleProfile?.deck.projectIds)) {
+  for (const item of roleProfile ? [] : deckItemsFor(content, projects)) {
     if (item.kind === "film") {
       addFilm();
       continue;
@@ -312,6 +300,7 @@ export default async function PortfolioDeck({
             indexLabel,
             projectTitle: page.heading?.title ?? project.title,
             disciplines: disciplines ?? [project.discipline],
+            roleLabel: roleProfile?.deck.showRoles ? ui.roleLabels[project.role] : undefined,
             year: page.heading?.note ?? project.year,
             links: pageIndex === 0 ? projectLinks(project, caseStudyLinks(caseStudyId)) : [],
           }}
