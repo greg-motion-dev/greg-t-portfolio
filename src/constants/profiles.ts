@@ -1,3 +1,4 @@
+import { electricityContent, type ElectricityContent } from "./electricityMix";
 import { energyMethod, energyProjects } from "./energyDeck";
 import { productDesignMethod, productDesignProjects, type DeckMethod, type DeckProject } from "./productDesignDeck";
 import { portfolioPdfContent, type PortfolioMoreWorkItem, type PortfolioProofPoint } from "./portfolioPdf";
@@ -29,19 +30,22 @@ export interface RoleProfile {
   readonly id: RoleProfileId;
   readonly path: string;
   readonly title: string;
+  readonly alternateTitle?: string;
   readonly documentTitle: string;
   readonly description: string;
   readonly intro: string;
   readonly accent: AccentColor;
+  readonly footerDiscipline: ProjectDiscipline;
+  readonly footerCounterpartHref?: string;
   readonly iconHref: string;
   readonly portraitTint?: PortraitTintContent;
+  readonly electricity?: ElectricityContent;
   readonly metrics: readonly PortfolioProofPoint[];
   readonly featuredOrder: readonly string[];
   readonly disciplineOrder?: readonly ProjectDiscipline[];
   readonly summaryOverrides: Readonly<Record<string, string>>;
   readonly leadHighlights?: Readonly<Record<string, string>>;
   readonly cvHref: string;
-  readonly portfolioLabel: string;
   readonly deck: RoleProfileDeck;
 }
 
@@ -72,12 +76,14 @@ export const roleProfiles = {
     id: "product-design",
     path: "/product-design",
     title: "Senior Product Designer",
+    alternateTitle: "Senior UX/UI Designer",
     documentTitle: "Greg Telakis | Senior Product Designer",
     description:
       "Senior Product Designer with 13 years across design and the web: UX/UI, design systems and product thinking, with code to ship designs as intended.",
     intro:
       "I turn complicated data and money topics into interfaces people use, then check whether they worked. UX/UI, design systems and research, plus enough React to ship designs the way they were meant.",
     accent: "teal",
+    footerDiscipline: "design",
     iconHref: "/icons/icon-teal.svg",
     portraitTint: {
       label: "Portrait colour",
@@ -86,9 +92,9 @@ export const roleProfiles = {
     },
     metrics: [metric.years, metric.sites, metric.activation, metric.backlinks, metric.tracker, metric.mentions],
     featuredOrder: [
-      "orryana",
       "hydrogen-science-coalition",
       "skyscanner-best-time-to-book",
+      "orryana",
       "steelwatch",
       "zero-carbon-analytics-original",
       "interactive-calculator",
@@ -96,7 +102,6 @@ export const roleProfiles = {
     disciplineOrder: ["design", "frontend", "motion"],
     summaryOverrides: {},
     cvHref: "/Greg-Telakis-CV_Product-Design_WEB.pdf",
-    portfolioLabel: "portfolio",
     deck: {
       path: "/product-design/portfolio",
       pdfHref: "/greg-telakis-portfolio-product-design.pdf",
@@ -124,9 +129,12 @@ export const roleProfiles = {
     description:
       "Design Engineer for energy organisations: interfaces, brands and motion, from data trackers to research platforms, designed and built.",
     intro:
-      "I design and build interfaces that make energy data usable, from a hydrogen tracker to research platforms.",
+      "I design and build interfaces that make energy data usable,\nfrom a hydrogen tracker to research platforms.",
     accent: "yellow",
+    footerDiscipline: "frontend",
+    footerCounterpartHref: "/",
     iconHref: designEngineerIconHref,
+    electricity: electricityContent,
     metrics: [metric.tracker, metric.publications, metric.mentions, metric.sites],
     featuredOrder: [
       "hydrogen-science-coalition",
@@ -145,7 +153,6 @@ export const roleProfiles = {
         "Raised product activation 81% across 45 articles on near-flat traffic by designing and coding reusable UI components, such as call-to-action buttons, tables and highlight boxes.",
     },
     cvHref: "/Greg-Telakis-CV_Energy_WEB.pdf",
-    portfolioLabel: "portfolio",
     deck: {
       path: "/energy/portfolio",
       pdfHref: "/greg-telakis-portfolio-energy.pdf",

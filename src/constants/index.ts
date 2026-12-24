@@ -20,3 +20,6 @@ export * from "./portfolioPdf";
 export * from "./portfolioVisuals";
 export * from "./profiles";
 export * from "./productDesignDeck";
+export * from "./generalDeck";
+export * from "./electricityMix";
+export * from "./previewCards";

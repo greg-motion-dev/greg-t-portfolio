@@ -9,6 +9,7 @@ import StarGlint from "./StarGlint";
 import { starfield } from "./orbitConfig";
 
 export interface StarfieldProps {
+  readonly count: number;
   readonly animate: boolean;
   readonly glintTint: string;
 }
@@ -18,17 +19,17 @@ interface StarfieldGeometry {
   readonly glintCandidates: readonly Vector3[];
 }
 
-function createStarGeometry(): StarfieldGeometry {
+function createStarGeometry(count: number): StarfieldGeometry {
   const random = createSeededRandom(starfield.seed);
-  const positions = new Float32Array(starfield.count * 3);
-  const brightness = new Float32Array(starfield.count);
-  const sizes = new Float32Array(starfield.count);
-  const twinkles = new Float32Array(starfield.count);
-  const phases = new Float32Array(starfield.count);
-  const periods = new Float32Array(starfield.count);
+  const positions = new Float32Array(count * 3);
+  const brightness = new Float32Array(count);
+  const sizes = new Float32Array(count);
+  const twinkles = new Float32Array(count);
+  const phases = new Float32Array(count);
+  const periods = new Float32Array(count);
   const glintCandidates: Vector3[] = [];
 
-  for (let index = 0; index < starfield.count; index++) {
+  for (let index = 0; index < count; index++) {
     const cosPolar = randomBetween(random, -1, 1);
     const sinPolar = Math.sqrt(1 - cosPolar ** 2);
     const azimuth = randomBetween(random, 0, Math.PI * 2);
@@ -63,27 +64,21 @@ function createStarGeometry(): StarfieldGeometry {
   return { geometry, glintCandidates };
 }
 
-export default function Starfield({ animate, glintTint }: StarfieldProps) {
+export default function Starfield({ count, animate, glintTint }: StarfieldProps) {
   const pointsRef = useRef<Points<BufferGeometry, ShaderMaterial>>(null);
 
-  const resources = useMemo(
-    () => ({
-      ...createStarGeometry(),
-      material: createStarfieldMaterial({
+  const { geometry, glintCandidates } = useMemo(() => createStarGeometry(count), [count]);
+  const material = useMemo(
+    () =>
+      createStarfieldMaterial({
         twinklePeak: starfield.twinklePeak,
         edgeFadeStart: starfield.edgeFadeStart,
       }),
-    }),
     [],
   );
 
-  useEffect(
-    () => () => {
-      resources.geometry.dispose();
-      resources.material.dispose();
-    },
-    [resources],
-  );
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  useEffect(() => () => material.dispose(), [material]);
 
   useFrame((state) => {
     const uniforms = pointsRef.current?.material.uniforms;
@@ -102,8 +97,8 @@ export default function Starfield({ animate, glintTint }: StarfieldProps) {
 
   return (
     <>
-      <points ref={pointsRef} geometry={resources.geometry} material={resources.material} />
-      <StarGlint candidates={resources.glintCandidates} animate={animate} tintColor={glintTint} />
+      <points ref={pointsRef} geometry={geometry} material={material} />
+      <StarGlint candidates={glintCandidates} animate={animate} tintColor={glintTint} />
     </>
   );
 }

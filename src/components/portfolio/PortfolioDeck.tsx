@@ -3,42 +3,38 @@ import type { ReactNode } from "react";
 import {
   disciplineAccent,
   disciplineOrder,
+  generalProjects,
   portfolioPdfContent,
   portfolioVisuals,
   profile,
   roleProfiles,
   type PortfolioPdfContent,
-  type PortfolioCaseStudy,
   type RoleProfile,
   type RoleProfileId,
   type PortfolioScreen,
   type Project,
 } from "@/constants";
 import { localizeHref, type Locale } from "@/i18n/config";
-import { caseStudyFor, projectsFor } from "@/i18n/content";
+import { projectsFor } from "@/i18n/content";
 import { getLocale } from "@/i18n/getLocale";
 import { getUi } from "@/i18n/getUi";
-import { displayDomain } from "@/lib/displayDomain";
 import {
   coverImageOf,
   requireProject,
   resolvePortfolioImage,
 } from "@/lib/portfolioImage";
-import PdfCaseStudy from "@/components/portfolio/PdfCaseStudy";
 import PdfContact from "@/components/portfolio/PdfContact";
 import PdfContents, {
   type PdfContentsEntry,
 } from "@/components/portfolio/PdfContents";
 import PdfCover from "@/components/portfolio/PdfCover";
 import PdfDeckPage from "@/components/portfolio/PdfDeckPage";
-import PdfDesignBoard from "@/components/portfolio/PdfDesignBoard";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import PdfFilm, { type PdfFilmStill } from "@/components/portfolio/PdfFilm";
 import type { PdfLink } from "@/components/portfolio/PdfLinks";
 import PdfMethod from "@/components/portfolio/PdfMethod";
 import PdfMoreWork from "@/components/portfolio/PdfMoreWork";
 import PdfMotion from "@/components/portfolio/PdfMotion";
-import PdfProjectIntro from "@/components/portfolio/PdfProjectIntro";
 import PdfSlide from "@/components/portfolio/PdfSlide";
 
 const pdfSans = localFont({
@@ -92,11 +88,6 @@ function projectLinks(
   ];
 }
 
-function liveDomainOf(project: Project): string | undefined {
-  const live = project.links.find((link) => link.kind === "live");
-  return live ? displayDomain(live.href) : undefined;
-}
-
 function resolveScreens(
   screens: readonly PortfolioScreen[],
   projects: readonly Project[],
@@ -110,21 +101,6 @@ function resolveScreens(
     ),
     caption: screen.caption,
   }));
-}
-
-type DeckItem =
-  | { readonly kind: "case"; readonly caseStudy: PortfolioCaseStudy }
-  | { readonly kind: "film" };
-
-function deckItemsFor(content: PortfolioPdfContent, projects: readonly Project[]): readonly DeckItem[] {
-  return [
-    ...content.caseStudies
-      .filter(({ projectId }) =>
-        projects.some((project) => project.id === projectId && project.roleProfileId === undefined),
-      )
-      .map((caseStudy) => ({ kind: "case", caseStudy }) as const),
-    { kind: "film" },
-  ];
 }
 
 export interface PortfolioDeckProps {
@@ -144,13 +120,6 @@ export default async function PortfolioDeck({
   const website = websitePath
     ? { label: `${profile.website.label}${websitePath}`, href: siteUrl(locale, websitePath) }
     : { label: profile.website.label, href: profile.website.href };
-  const labels = {
-    problem: content.problemLabel,
-    role: content.roleLabel,
-    decisions: content.decisionsLabel,
-    result: content.resultLabel,
-  };
-
   const caseStudyLinks = (caseStudyId: string | undefined): readonly PdfLink[] =>
     caseStudyId
       ? [{ label: content.caseStudyLinkLabel, href: siteUrl(locale, `/work/${caseStudyId}`), destination: "internal" }]
@@ -190,100 +159,7 @@ export default async function PortfolioDeck({
   addSlide("contents", null);
 
   let projectIndex = 0;
-  const filmProject = requireProject(projects, content.film.projectId);
-  const addFilm = (): void => {
-    projectIndex += 1;
-    addEntry({
-      key: filmProject.id,
-      title: filmProject.title,
-      number: padded(projectIndex),
-      accentClassName:
-        accentTextClasses[disciplineAccent[filmProject.discipline]],
-    });
-    addSlide(
-      "film",
-      <PdfFilm
-        project={filmProject}
-        indexLabel={projectLabel(projectIndex)}
-        roleLabel={ui.roleLabels[filmProject.role]}
-        stills={resolveScreens(content.film.stills, projects)}
-        links={projectLinks(filmProject, [])}
-      />,
-    );
-  };
-  for (const item of roleProfile ? [] : deckItemsFor(content, projects)) {
-    if (item.kind === "film") {
-      addFilm();
-      continue;
-    }
-    const { caseStudy } = item;
-    projectIndex += 1;
-    const project = requireProject(projects, caseStudy.projectId);
-    const domain = liveDomainOf(project);
-    const roleLabel = ui.roleLabels[project.role];
-    const links = projectLinks(project, caseStudyLinks(caseStudy.caseStudyId));
-    addEntry({
-      key: project.id,
-      title: project.title,
-      number: padded(projectIndex),
-      accentClassName: accentTextClasses[disciplineAccent[project.discipline]],
-    });
-    if (caseStudy.layout === "spread") {
-      addSlide(
-        `${project.id}-intro`,
-        <PdfProjectIntro
-          project={project}
-          indexLabel={projectLabel(projectIndex)}
-          eraLabel={ui.eraLabels[project.era]}
-          roleLabel={roleLabel}
-          links={links}
-          stage={caseStudy.intro}
-          domain={domain}
-        />,
-      );
-    }
-    addSlide(
-      `${project.id}-story`,
-      <PdfCaseStudy
-        project={project}
-        indexLabel={projectLabel(projectIndex)}
-        caseStudy={caseStudy}
-        labels={labels}
-        stage={
-          caseStudy.layout === "spread" ? caseStudy.detail : caseStudy.intro
-        }
-        compact={
-          caseStudy.layout === "spread"
-            ? undefined
-            : { roleLabel, links, domain }
-        }
-      />,
-    );
-    const { board } = caseStudy;
-    if (board) {
-      const topics = caseStudy.caseStudyId
-        ? (
-            caseStudyFor(locale, caseStudy.caseStudyId)?.content.sections ?? []
-          ).flatMap((section) =>
-            section.blocks.flatMap((block) =>
-              block.kind === "topics" ? block.topics : [],
-            ),
-          )
-        : [];
-      addSlide(
-        `${project.id}-board`,
-        <PdfDesignBoard
-          board={board}
-          topics={topics}
-          accentClassName={
-            accentTextClasses[disciplineAccent[project.discipline]]
-          }
-        />,
-      );
-    }
-  }
-
-  for (const { projectId, caseStudyId, disciplines, pages } of roleProfile?.deck.projects ?? []) {
+  for (const { projectId, caseStudyId, disciplines, pages } of roleProfile?.deck.projects ?? generalProjects) {
     projectIndex += 1;
     const indexLabel = projectLabel(projectIndex);
     const project = requireProject(projects, projectId);
@@ -300,13 +176,35 @@ export default async function PortfolioDeck({
             indexLabel,
             projectTitle: page.heading?.title ?? project.title,
             disciplines: disciplines ?? [project.discipline],
-            roleLabel: roleProfile?.deck.showRoles ? ui.roleLabels[project.role] : undefined,
+            roleLabel: !roleProfile || roleProfile.deck.showRoles ? ui.roleLabels[project.role] : undefined,
             year: page.heading?.note ?? project.year,
+            context: project.context,
             links: pageIndex === 0 ? projectLinks(project, caseStudyLinks(caseStudyId)) : [],
           }}
         />,
       );
     });
+  }
+
+  if (!roleProfile) {
+    const filmProject = requireProject(projects, content.film.projectId);
+    projectIndex += 1;
+    addEntry({
+      key: filmProject.id,
+      title: filmProject.title,
+      number: padded(projectIndex),
+      accentClassName: accentTextClasses[disciplineAccent[filmProject.discipline]],
+    });
+    addSlide(
+      "film",
+      <PdfFilm
+        project={filmProject}
+        indexLabel={projectLabel(projectIndex)}
+        roleLabel={ui.roleLabels[filmProject.role]}
+        stills={resolveScreens(content.film.stills, projects)}
+        links={projectLinks(filmProject, [])}
+      />,
+    );
   }
 
   if (roleProfile?.deck.includeMotion ?? true) {

@@ -5,7 +5,8 @@ import { useRef } from "react";
 import { useInView } from "@/hooks/useInView";
 import { useFinePointer, useMediaQuery, useReducedMotion } from "@/hooks/useMediaQuery";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
-import type { OrbitLayout } from "@/components/three/orbitConfig";
+import { starfield, type OrbitLayout } from "@/components/three/orbitConfig";
+import type { AccentColor } from "@/constants";
 import OrbitFallback from "./OrbitFallback";
 import { useOrbitState } from "./OrbitStateProvider";
 
@@ -24,10 +25,14 @@ const canvasVisibilityClasses = {
 } as const;
 
 export interface HeroOrbitProps {
+  readonly speed?: number;
+  readonly shapeSize?: number;
+  readonly stars?: number;
+  readonly accent?: AccentColor;
   readonly tintSeconds?: number;
 }
 
-export default function HeroOrbit({ tintSeconds = 1.5 }: HeroOrbitProps) {
+export default function HeroOrbit({ speed = 1, shapeSize = 1, stars = starfield.count, accent, tintSeconds = 1.5 }: HeroOrbitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef);
   const reducedMotion = useReducedMotion();
@@ -56,7 +61,10 @@ export default function HeroOrbit({ tintSeconds = 1.5 }: HeroOrbitProps) {
             interactive={interactive}
             active={inView}
             layout={layout}
-            tint={tint}
+            tint={accent ?? tint}
+            speed={speed}
+            shapeSize={shapeSize}
+            stars={stars}
             tintSeconds={tintSeconds}
             portraitMorph={portraitMorph}
             onReady={markReady}

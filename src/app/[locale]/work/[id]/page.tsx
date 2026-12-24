@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { caseStudies, disciplineAccent, englishOnlyCaseStudies, roleProfiles } from "@/constants";
+import { caseStudies, disciplineAccent, englishOnlyCaseStudies, previewCards, roleProfiles } from "@/constants";
 import { localizeHref } from "@/i18n/config";
 import { caseStudyFor, projectsFor } from "@/i18n/content";
 import { getLocale } from "@/i18n/getLocale";
@@ -14,6 +14,7 @@ import NavBar from "@/components/layout/NavBar";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import { displayDomain } from "@/lib/displayDomain";
 import { roleProfileNavItems } from "@/lib/roleProfilePage";
+import { sharePreview } from "@/lib/sharePreview";
 
 export function generateStaticParams(): { id: string }[] {
   return [...caseStudies, ...englishOnlyCaseStudies].map((caseStudy) => ({ id: caseStudy.id }));
@@ -30,17 +31,28 @@ export async function generateMetadata({
   }
   const project = projectsFor(locale).find((entry) => entry.id === caseStudy.projectId);
   const roleProfileId = caseStudy.roleProfileId ?? project?.roleProfileId;
+  const title = `${caseStudy.content.title} | Greg Telakis`;
+  const description = caseStudy.content.metaDescription;
+  const { meta } = await getUi();
+  const page = {
+    title,
+    description,
+    ...sharePreview({
+      title,
+      description,
+      locale: meta.openGraphLocale,
+      image: roleProfileId ? previewCards[roleProfileId].image : meta.previewImage,
+    }),
+  };
   if (roleProfileId) {
     return {
-      title: `${caseStudy.content.title} | Greg Telakis`,
-      description: caseStudy.content.metaDescription,
+      ...page,
       alternates: { canonical: `/work/${caseStudy.id}`, languages: {} },
       icons: { icon: [{ url: roleProfiles[roleProfileId].iconHref, type: "image/svg+xml" }] },
     };
   }
   return {
-    title: `${caseStudy.content.title} | Greg Telakis`,
-    description: caseStudy.content.metaDescription,
+    ...page,
     alternates: await getAlternates(`/work/${caseStudy.id}`),
   };
 }

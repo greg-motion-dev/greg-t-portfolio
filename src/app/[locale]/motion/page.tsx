@@ -5,6 +5,7 @@ import {
   motionCvHref,
   motionIconHref,
   motionPortfolioContent,
+  previewCards,
   type MotionCategory,
   type MotionCategoryId,
   type MotionPortfolioContent,
@@ -26,6 +27,7 @@ import MotionVideoSequence from "@/components/motion/MotionVideoSequence";
 import { accentTextClasses } from "@/components/ui/accentClasses";
 import CircleRevealLink from "@/components/ui/CircleRevealLink";
 import ShapeMarker from "@/components/ui/ShapeMarker";
+import { sharePreview } from "@/lib/sharePreview";
 import Contact from "@/sections/Contact";
 
 const motionTrackedSectionIds = ["work", "formats", "method", "contact"];
@@ -54,10 +56,18 @@ async function requireEnglish(): Promise<void> {
 
 export async function generateMetadata(): Promise<Metadata> {
   await requireEnglish();
+  const { meta } = await getUi();
   return {
     title: motionPortfolioContent.documentTitle,
     description: motionPortfolioContent.description,
+    alternates: { canonical: previewCards.motion.path, languages: {} },
     icons: { icon: [{ url: motionIconHref, type: "image/svg+xml" }] },
+    ...sharePreview({
+      title: motionPortfolioContent.documentTitle,
+      description: motionPortfolioContent.description,
+      locale: meta.openGraphLocale,
+      image: previewCards.motion.image,
+    }),
   };
 }
 
@@ -75,7 +85,7 @@ export default async function MotionPage() {
       <NavBar
         items={content.nav}
         trackedIds={motionTrackedSectionIds}
-        homeHref="/"
+        homeHref="/motion#top"
         languageSwitch={false}
       />
 
@@ -213,7 +223,7 @@ export default async function MotionPage() {
 
         <Contact />
       </main>
-      <Footer />
+      <Footer currentDiscipline="motion" />
     </>
   );
 }

@@ -23,6 +23,8 @@ import { orbitScene, type OrbitRingConfig } from "./orbitConfig";
 export interface OrbitRingProps {
   readonly ring: OrbitRingConfig;
   readonly radiusScale: number;
+  readonly speed: number;
+  readonly shapeSize: number;
   readonly colors: BrandColors;
   readonly animate: boolean;
 }
@@ -58,7 +60,7 @@ function placementOf(ring: OrbitRingConfig, radiusScale: number): OrbitPlacement
   };
 }
 
-export default function OrbitRing({ ring, radiusScale, colors, animate }: OrbitRingProps) {
+export default function OrbitRing({ ring, radiusScale, speed, shapeSize, colors, animate }: OrbitRingProps) {
   const [initialPlacement] = useState(() => placementOf(ring, radiusScale));
   const placementRef = useRef<OrbitPlacement>({ ...initialPlacement });
   const travelRef = useRef(0);
@@ -99,6 +101,8 @@ export default function OrbitRing({ ring, radiusScale, colors, animate }: OrbitR
     [resources],
   );
 
+  useEffect(() => invalidate(), [shapeSize, invalidate]);
+
   useGSAP(
     () => {
       gsap.to(placementRef.current, {
@@ -116,14 +120,14 @@ export default function OrbitRing({ ring, radiusScale, colors, animate }: OrbitR
     const placement = placementRef.current;
     const time = animate ? state.clock.elapsedTime : 0;
     if (animate) {
-      travelRef.current += delta * placement.speed;
+      travelRef.current += delta * placement.speed * speed;
     }
     const leadAngle = placement.phase + travelRef.current;
     groupRef.current?.rotation.set(placement.tilt, 0, placement.roll);
     const uniforms = ringRef.current?.material.uniforms;
     if (uniforms?.uPhase && uniforms.uSpeed && uniforms.uBodyCount && uniforms.uRadius) {
       uniforms.uPhase.value = leadAngle;
-      uniforms.uSpeed.value = placement.speed;
+      uniforms.uSpeed.value = placement.speed * speed;
       uniforms.uBodyCount.value = placement.bodyCount;
       uniforms.uRadius.value = placement.radius;
     }
@@ -134,7 +138,7 @@ export default function OrbitRing({ ring, radiusScale, colors, animate }: OrbitR
       const presence = Math.min(Math.max(placement.bodyCount - index, 0), 1);
       const angle = leadAngle + (index * fullTurn) / placement.bodyCount;
       body.visible = presence > 0;
-      body.scale.setScalar(Math.max(placement.bodySize * presence, 0.0001));
+      body.scale.setScalar(Math.max(placement.bodySize * shapeSize * presence, 0.0001));
       body.position.set(Math.cos(angle) * placement.radius, Math.sin(angle) * placement.radius, 0);
       body.rotation.set(
         index + time * orbitScene.bodySpin,

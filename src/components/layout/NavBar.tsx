@@ -1,10 +1,10 @@
 import { profile, type NavLink } from "@/constants";
 import { getUi } from "@/i18n/getUi";
-import Link from "next/link";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
 import MobileNav from "@/components/layout/MobileNav";
 import NavSectionLinks from "@/components/layout/NavSectionLinks";
 import NavShell from "@/components/layout/NavShell";
+import SectionLink from "@/components/layout/SectionLink";
 import { localizeHref } from "@/i18n/config";
 import { getLocale } from "@/i18n/getLocale";
 
@@ -35,12 +35,12 @@ export default async function NavBar({
       </a>
       <NavShell>
         <div className="mx-auto flex h-nav max-w-frame items-center justify-between gap-3 px-5 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
-          <Link
+          <SectionLink
             href={localizeHref(locale, homeHref)}
             className="focus-ring justify-self-start font-mono text-sm font-extrabold tracking-widest text-ink uppercase sm:text-base md:text-lg"
           >
             {profile.name}
-          </Link>
+          </SectionLink>
 
           <nav aria-label={ui.nav.ariaLabel} className="hidden lg:block">
             <NavSectionLinks locale={locale} items={navItems} trackedIds={trackedIds} />

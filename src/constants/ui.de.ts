@@ -6,7 +6,7 @@ import { footerContent, navContact, navLinks } from "./navigation";
 import { notFoundContent } from "./notFound";
 import { previewImageSize, type UiContent } from "./ui";
 
-const [workCta, resumeCta] = heroCtas;
+const [workCta, resumeCta, portfolioCta] = heroCtas;
 
 const heroIntroDe =
   "13 Jahre Erfahrung in Digital Design, UI/UX und Web, darunter die Leitung von Design und Entwicklung für über 25 Klima- und Energie-Websites. Ich gestalte und baue Interfaces mit React, Next.js und TypeScript; Motion und 3D sind meine Stärken.";
@@ -47,6 +47,8 @@ export const uiContentDe = {
     copyright: footerContent.copyright,
     backToTopLabel: "Nach oben",
     privacyLink: { name: "Datenschutz", link: footerContent.privacyLink.link },
+    disciplinesLead: "Eine Person, drei Disziplinen:",
+    disciplineLinks: footerContent.disciplineLinks,
   },
   notFound: {
     code: notFoundContent.code,
@@ -67,8 +69,24 @@ export const uiContentDe = {
     ctas: [
       { ...workCta, label: "Projekte ansehen" },
       { ...resumeCta, label: "Lebenslauf", href: "/greg-telakis-cv-de.pdf" },
+      { ...portfolioCta, label: "Portfolio (EN)" },
     ],
     orbitHint: "zum Drehen ziehen",
+    inspect: {
+      openLabel: "inspect",
+      closeLabel: "Inspect schließen",
+      title: "Hero untersuchen",
+      speedLabel: "Tempo",
+      sizeLabel: "Formgröße",
+      starsLabel: "Sterne",
+      accentLabel: "Akzentfarbe",
+      accentNames: { yellow: "Gelb", teal: "Türkis", pink: "Pink" },
+      reducedMotionNote: "Aus: Dein Gerät reduziert Bewegung",
+      copyLabel: "kopieren",
+      copiedLabel: "kopiert",
+      failedLabel: "Fehler",
+      resetLabel: "reset",
+    },
     portraitAlt: "Porträt von Greg Telakis",
   },
   contact: {

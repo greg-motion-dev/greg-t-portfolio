@@ -88,13 +88,14 @@ This portfolio merges my background as a Senior UI/UX Strategist (10+ years) wit
   - ◆ diamond / octahedron → **UX/UI & Brand** → `brand-teal`
   - ▲ triangle / tetrahedron → **Motion & 3D** → `brand-pink`
   - The single source of truth is `disciplineShape` + `disciplineAccent` in `src/constants/projects.ts`. Never add a 4th accent colour without a matching 4th discipline.
+  - One exception: inside a hero, the brand colours may carry another meaning when a visible label explains it. On `/energy`, the electricity ring uses teal for renewable, pink for fossil, and yellow for nuclear and other, each with its own icon.
 
 ---
 
 ## 2.6 Privacy & Hosting Rules (NON-NEGOTIABLE)
 
 - **No tracking:** no analytics, no third-party embeds, no cookies, no `localStorage`/`sessionStorage`.
-- **No external requests at runtime:** no CDNs, no externally hosted fonts, scripts, images, or 3D assets. Everything ships from our own domain.
+- **No external requests at runtime:** no CDNs, no externally hosted fonts, scripts, images, or 3D assets. Everything ships from our own domain. One exception: our server fetches monthly electricity generation by fuel from Eurostat (`nrg_cb_pem`, reuse allowed with the source named) for the ring on `/energy` and caches it for a day (`src/lib/electricityMix.ts`). The visitor's browser never contacts Eurostat, and `/energy` falls back to the normal hero when the data is missing.
 - **3D assets:** never use drei `Environment` presets or any loader that fetches from a CDN. Lighting is done with custom shaders or local assets.
 - **Indexing:** the site stays unindexed permanently (it is only shared with employers when applying): `robots` noindex metadata on every page (root layout) plus an `X-Robots-Tag: noindex, nofollow` header on every file, PDFs and images included (`next.config.ts`). `src/app/robots.ts` must not disallow everything, or crawlers can't see the noindex and link previews break; it only blocks AI training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, etc.). AI fetchers acting for a user (ChatGPT-User, Claude-User, Perplexity-User) and link preview bots stay allowed.
 - **Personal data:** no phone number anywhere, including the CV and its PDFs (there is no private/phone variant). The only published contact is `gtelakis@duck.com`.

@@ -459,3 +459,9 @@ export const productDesignProjects: readonly DeckProject[] = [
     ],
   },
 ];
+
+export function sharedProject(projectId: string): DeckProject {
+  const project = productDesignProjects.find((item) => item.projectId === projectId);
+  if (!project) throw new Error(`No shared deck pages for ${projectId}`);
+  return project;
+}

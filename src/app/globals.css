@@ -77,6 +77,33 @@
 
   --spacing-nav: 4rem;
 
+  --ease-appear: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --animate-appear: appear 600ms var(--ease-appear) both;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(0.375rem);
+    }
+  }
+
+  --animate-ring-draw: ring-draw 1600ms var(--ease-appear) backwards;
+
+  @keyframes ring-draw {
+    from {
+      stroke-dasharray: 0 100;
+    }
+  }
+
+  --animate-ring-pulse: ring-pulse 1400ms ease-in-out infinite;
+
+  @keyframes ring-pulse {
+    50% {
+      stroke-width: 4;
+    }
+  }
+
   --animate-marquee: marquee 120s linear infinite;
 
   --animate-sound-wave: sound-wave 900ms ease-in-out infinite;

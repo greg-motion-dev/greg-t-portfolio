@@ -171,6 +171,7 @@ export const projectsDe = {
     note: designedIn2025,
   },
   "interactive-calculator": {
+    context: "Eigenes Projekt",
     summary:
       "Zinseszins zum Ausprobieren: Schieberegler, Diagramme in Echtzeit und gespeicherte Szenarien zum Vergleichen. Ich habe Interest-ing gestaltet und gebaut, um Sparziele und langfristiges Wachstum greifbar zu machen.",
     links: [liveSite, github],
