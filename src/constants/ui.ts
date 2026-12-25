@@ -16,7 +16,6 @@ import {
   heroGreeting,
   heroIntro,
   heroMetaDescription,
-  heroOrbitHint,
   heroPortrait,
   inspectContent,
   type InspectContent,
@@ -58,7 +57,6 @@ export interface HeroContent {
   readonly intro: string;
   readonly metrics: readonly PortfolioProofPoint[];
   readonly ctas: readonly HeroCta[];
-  readonly orbitHint: string;
   readonly inspect: InspectContent;
   readonly portraitAlt: string;
 }
@@ -127,7 +125,6 @@ export const uiContentEn = {
     intro: heroIntro,
     metrics: designEngineerMetrics,
     ctas: heroCtas,
-    orbitHint: heroOrbitHint,
     inspect: inspectContent,
     portraitAlt: heroPortrait.alt,
   },

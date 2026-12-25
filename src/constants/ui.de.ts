@@ -71,7 +71,6 @@ export const uiContentDe = {
       { ...resumeCta, label: "Lebenslauf", href: "/greg-telakis-cv-de.pdf" },
       { ...portfolioCta, label: "Portfolio (EN)" },
     ],
-    orbitHint: "zum Drehen ziehen",
     inspect: {
       openLabel: "inspect",
       closeLabel: "Inspect schließen",

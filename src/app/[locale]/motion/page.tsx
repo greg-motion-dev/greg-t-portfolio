@@ -96,8 +96,9 @@ export default async function MotionPage() {
         >
           <OrbitStateProvider tints={["pink", "yellow", "teal"]}>
             <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
-              <div className="relative">
+              <div className="group/portrait relative">
                 <HeroOrbit />
+                <OrbitHint />
                 <div className="relative -z-20 size-33 shrink-0 rounded-full bg-surface md:size-49.5 hero-xl:size-[16.0875rem]">
                   {content.heroLoop ? <MotionHeroLoop /> : null}
                 </div>
@@ -135,7 +136,6 @@ export default async function MotionPage() {
                 )}
               </div>
             </div>
-            <OrbitHint label={ui.hero.orbitHint} />
           </OrbitStateProvider>
         </section>
 

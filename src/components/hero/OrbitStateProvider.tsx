@@ -20,6 +20,7 @@ export interface OrbitState {
   readonly tintSelections: number;
   readonly tuning: OrbitTuning;
   readonly portraitMorph: RefObject<PortraitMorph>;
+  readonly hintRef: RefObject<HTMLSpanElement | null>;
   readonly markReady: () => void;
   readonly markInteracted: () => void;
   readonly advanceTint: () => void;
@@ -43,6 +44,7 @@ export default function OrbitStateProvider({ children, tints = defaultTints }: O
   const [tintSelections, setTintSelections] = useState(0);
   const [tuning, setTuning] = useState<OrbitTuning>(defaultOrbitTuning);
   const portraitMorph = useRef<PortraitMorph>({ shape: "diamond", progress: 0 });
+  const hintRef = useRef<HTMLSpanElement>(null);
   const tint = tints[tintIndex % tints.length] ?? defaultTints[0];
 
   const markReady = useCallback((): void => setReady(true), []);
@@ -62,7 +64,7 @@ export default function OrbitStateProvider({ children, tints = defaultTints }: O
   );
 
   const value = useMemo(
-    (): OrbitState => ({ ready, hasInteracted, tint, tintSelections, tuning, portraitMorph, markReady, markInteracted, advanceTint, selectTint, tune }),
+    (): OrbitState => ({ ready, hasInteracted, tint, tintSelections, tuning, portraitMorph, hintRef, markReady, markInteracted, advanceTint, selectTint, tune }),
     [ready, hasInteracted, tint, tintSelections, tuning, markReady, markInteracted, advanceTint, selectTint, tune],
   );
 

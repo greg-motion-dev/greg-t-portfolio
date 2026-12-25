@@ -103,5 +103,3 @@ export const inspectContent = {
 } as const satisfies InspectContent;
 
 export const heroGreeting = "Ahoi! My name is Greg.";
-
-export const heroOrbitHint = "drag to orbit";

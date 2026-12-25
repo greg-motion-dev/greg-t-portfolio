@@ -1,6 +1,7 @@
 "use client";
 
-import RotateIcon from "@/components/icons/RotateIcon";
+import ChevronDownIcon from "@/components/icons/ChevronDownIcon";
+import HandIcon from "@/components/icons/HandIcon";
 import { useFinePointer } from "@/hooks/useMediaQuery";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
 import { useOrbitState } from "./OrbitStateProvider";
@@ -10,23 +11,26 @@ const hintVisibilityClasses = {
   hidden: "opacity-0",
 } as const;
 
-export interface OrbitHintProps {
-  readonly label: string;
-}
-
-export default function OrbitHint({ label }: OrbitHintProps) {
-  const { ready, hasInteracted } = useOrbitState();
+export default function OrbitHint() {
+  const { ready, hasInteracted, hintRef } = useOrbitState();
   const finePointer = useFinePointer();
   const webGLSupported = useWebGLSupport();
   const visible = webGLSupported && finePointer && ready && !hasInteracted;
 
   return (
-    <p
+    <div
       aria-hidden="true"
-      className={`pointer-events-none absolute right-5 bottom-6 z-10 flex items-center gap-2 font-mono text-xs whitespace-nowrap text-ink-muted transition-opacity duration-700 motion-reduce:transition-none md:right-10 md:bottom-8 ${hintVisibilityClasses[visible ? "visible" : "hidden"]}`}
+      className={`pointer-events-none absolute bottom-full left-1/2 z-10 mb-5 -translate-x-1/2 transition-opacity duration-500 group-has-aria-expanded/portrait:opacity-0 motion-reduce:transition-none lg:top-1/2 lg:bottom-auto lg:left-[218%] lg:mb-0 lg:-translate-y-1/2 ${hintVisibilityClasses[visible ? "visible" : "hidden"]}`}
     >
-      <RotateIcon className="size-3.5" />
-      {label}
-    </p>
+      <span
+        ref={hintRef}
+        className="group/hint flex items-center gap-1.5 text-ink-muted drop-shadow-[0_0_6px_var(--color-canvas)]"
+      >
+        <ChevronDownIcon className="size-4 rotate-90" />
+        <HandIcon pose="open" className="size-9 group-data-[grabbing=true]/hint:hidden" />
+        <HandIcon pose="closed" className="hidden size-9 group-data-[grabbing=true]/hint:block" />
+        <ChevronDownIcon className="size-4 -rotate-90" />
+      </span>
+    </div>
   );
 }

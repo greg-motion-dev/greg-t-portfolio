@@ -83,7 +83,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
     >
       <OrbitStateProvider tints={tintDisciplines?.map((discipline) => disciplineAccent[discipline])}>
         <div className="pointer-events-none relative z-10 flex max-w-4xl flex-col items-center text-center">
-          <div className="relative">
+          <div className="group/portrait relative">
             {roleProfile ? (
               <HeroOrbit tintSeconds={portraitTintSeconds} />
             ) : (
@@ -91,6 +91,7 @@ export default async function Hero({ roleProfile }: HeroProps) {
             )}
             <HeroPortrait roleProfile={roleProfile} inspect={ui.hero.inspect} />
             {electricity && electricityMix ? <ElectricityPortrait mix={electricityMix} content={electricity} /> : null}
+            <OrbitHint />
           </div>
 
           <HeroGreeting
@@ -148,7 +149,6 @@ export default async function Hero({ roleProfile }: HeroProps) {
             ))}
           </ul>
         </div>
-        <OrbitHint label={ui.hero.orbitHint} />
       </OrbitStateProvider>
     </section>
   );

@@ -30,28 +30,39 @@ export interface OrbitalCanvasProps {
   readonly stars: number;
   readonly tintSeconds: number;
   readonly portraitMorph: RefObject<PortraitMorph>;
+  readonly hinting: boolean;
+  readonly onNudge: (amount: number) => void;
   readonly onReady: () => void;
   readonly onFirstInteraction: () => void;
 }
 
 interface IntroGroupProps {
   readonly animate: boolean;
+  readonly hinting: boolean;
+  readonly onNudge: (amount: number) => void;
   readonly children: ReactNode;
 }
 
 const nudgeAmplitude = (orbitScene.nudgeAngleDeg * Math.PI) / 180;
 
-function nudgeAngle(elapsed: number): number {
-  const progress = (elapsed - orbitScene.nudgeDelay) / orbitScene.nudgeDuration;
-  if (progress <= 0 || progress >= 1) {
+function nudgeAmount(elapsed: number, hintedUntil: number): number {
+  const start = orbitScene.nudgeStarts.find(
+    (candidate, index) =>
+      elapsed > candidate &&
+      elapsed < candidate + orbitScene.nudgeDuration &&
+      (index === 0 || candidate <= hintedUntil),
+  );
+  if (start === undefined) {
     return 0;
   }
+  const progress = (elapsed - start) / orbitScene.nudgeDuration;
   const eased = 0.5 - 0.5 * Math.cos(Math.PI * progress);
-  return nudgeAmplitude * Math.sin(Math.PI * eased);
+  return Math.sin(Math.PI * eased);
 }
 
-function IntroGroup({ animate, children }: IntroGroupProps) {
+function IntroGroup({ animate, hinting, onNudge, children }: IntroGroupProps) {
   const groupRef = useRef<Group>(null);
+  const hintedUntilRef = useRef(0);
 
   useFrame((state) => {
     const group = groupRef.current;
@@ -61,7 +72,12 @@ function IntroGroup({ animate, children }: IntroGroupProps) {
     const progress = animate ? Math.min(state.clock.elapsedTime / orbitScene.introDuration, 1) : 1;
     const eased = 1 - (1 - progress) ** 3;
     group.scale.setScalar(orbitScene.introStartScale + (1 - orbitScene.introStartScale) * eased);
-    group.rotation.y = animate ? nudgeAngle(state.clock.elapsedTime) : 0;
+    if (hinting) {
+      hintedUntilRef.current = state.clock.elapsedTime;
+    }
+    const nudge = animate ? nudgeAmount(state.clock.elapsedTime, hintedUntilRef.current) : 0;
+    group.rotation.y = nudgeAmplitude * nudge;
+    onNudge(nudge);
   });
 
   return <group ref={groupRef}>{children}</group>;
@@ -78,6 +94,8 @@ export default function OrbitalCanvas({
   stars,
   tintSeconds,
   portraitMorph,
+  hinting,
+  onNudge,
   onReady,
   onFirstInteraction,
 }: OrbitalCanvasProps) {
@@ -103,7 +121,7 @@ export default function OrbitalCanvas({
         <PortraitOccluder morph={portraitMorph} />
         <PortraitShadow glowColor={colors[tint]} tintSeconds={tintSeconds} morph={portraitMorph} animate={animate} />
         <group scale={layoutRingScale(layout)}>
-          <IntroGroup animate={animate}>
+          <IntroGroup animate={animate} hinting={hinting} onNudge={onNudge}>
             {ringsForTint(tint).map((ring) => (
               <OrbitRing
                 key={ring.discipline}
