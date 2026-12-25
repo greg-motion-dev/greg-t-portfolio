@@ -21,7 +21,7 @@ export default function LanguageSwitch({ locale, label }: LanguageSwitchProps) {
       {locales.map((target, index) => (
         <li key={target} className="flex items-center gap-1.5">
           {index > 0 ? (
-            <span aria-hidden="true" className="text-white/20">
+            <span aria-hidden="true" className="text-ink-muted">
               /
             </span>
           ) : null}

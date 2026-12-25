@@ -79,6 +79,7 @@ This portfolio merges my background as a Senior UI/UX Strategist (10+ years) wit
   - `--color-ink-muted: oklch(71.37% 0.0192 261.32)` (`#9ca3af`, secondary/metadata text → `text-ink-muted`)
   - `--color-brand-yellow: oklch(80.32% 0.1672 77.03)` (`#faae06`, primary focus, portrait backdrop, highlight states → `text-brand-yellow`, `bg-brand-yellow`)
   - `--color-brand-pink: oklch(61.81% 0.2176 353.76)` (`#e0368f`, 3D/motion accents, secondary highlights → `text-brand-pink`, `bg-brand-pink`)
+  - `--color-paper-pink: oklch(68% 0.2176 353.76)` (`#f64da2`, CV only: replaces `brand-pink` there so the dark section numbers pass WCAG AA; never use it on the website)
   - `--color-brand-teal: oklch(75.34% 0.1341 183.05)` (`#00cab7`, UI/UX & architecture accents, orbital paths → `text-brand-teal`, `bg-brand-teal`)
   - Website colours are defined in `oklch` in `globals.css`. Client and project colours, `icon.svg`, the fluid animation and the 3D meshes stay hex; `useBrandColors` converts the brand tokens to hex for WebGL.
 - **Typography:** `Plus Jakarta Sans` for headings and body copy paired with `JetBrains Mono` for the hero greeting, section indices (`01`, `02`), and technical tags. Both are loaded via `next/font/google`, which self-hosts them at build time (no requests to Google at runtime).
