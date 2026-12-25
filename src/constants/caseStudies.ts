@@ -1516,6 +1516,8 @@ const hydrogenScienceCoalition = {
             { image: "hydrogen-mobile", alt: "Hydrogen tracker on mobile with search and a table that scrolls sideways", caption: "The table on mobile" },
           ],
         },
+        { kind: "subheading", text: "Keep the table on mobile" },
+        { kind: "paragraphs", paragraphs: ["Cards are the usual mobile pattern. In our tests, coalition members and target users struggled with them. The classic table worked, so we kept it."] },
       ],
     },
     {

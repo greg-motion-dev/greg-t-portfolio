@@ -39,7 +39,7 @@ export default async function CvPage() {
   return (
     <main className="flex-1 bg-canvas py-10 print:bg-paper print:py-0">
       <article
-        className={`${cvSans.variable} ${cvMono.variable} mx-auto font-sans text-pretty flex [font-variant-ligatures:none] h-[297mm] w-[210mm] max-w-full flex-col overflow-hidden bg-paper text-paper-ink shadow-2xl ring-1 ring-white/10 [print-color-adjust:exact] print:shadow-none print:ring-0`}
+        className={`${cvSans.variable} ${cvMono.variable} mx-auto font-sans text-pretty flex [--color-brand-pink:var(--color-paper-pink)] [font-variant-ligatures:none] h-[297mm] w-[210mm] max-w-full flex-col overflow-hidden bg-paper text-paper-ink shadow-2xl ring-1 ring-white/10 [print-color-adjust:exact] print:shadow-none print:ring-0`}
       >
         <CvHeader />
 

@@ -15,6 +15,7 @@ interface LoopSegment {
   readonly source: string;
   readonly start: number;
   readonly seconds?: number;
+  readonly holdSeconds?: number;
   readonly still?: boolean;
   readonly crop?: CropBox;
   readonly invert?: boolean;
@@ -23,12 +24,13 @@ interface LoopSegment {
 }
 
 const segments: readonly LoopSegment[] = [
-  { source: "08_Drakensang_Online/videoplayback (2).mp4", start: 0.2 },
-  { source: "10_Meliore_Polycrisis/polycrisis_logo_intro.mp4", start: 5, crop: { width: 220, height: 220, x: 490, y: 0 }, invert: true },
-  { source: "03_GSCC_Stop_Pointless_Business_Flights_2021/SPBF_Can_Big_Tech_Stop_Flying_Explainer_1x1.mp4", start: 54.5, crop: { width: 680, height: 680, x: 200, y: 50 }, contrast: 1.8, brightness: -0.1 },
+  { source: "03_GSCC_Stop_Pointless_Business_Flights_2021/SPBF_Can_Big_Tech_Stop_Flying_Explainer_1x1.mp4", start: 55.1, holdSeconds: 1.5, crop: { width: 680, height: 680, x: 200, y: 50 }, contrast: 1.8, brightness: -0.1 },
+  { source: "09_Meliore_MONOPOLY/Propriopoly_2_Les_regles_son_v2.mp4", start: 109, crop: { width: 360, height: 360, x: 355, y: 775 } },
+  { source: "08_Drakensang_Online/videoplayback (2).mp4", start: 0.2, crop: { width: 306, height: 306, x: 95, y: 0 } },
   { source: "04_GSCC_Lancet_Countdown_2020_CHECK_ROLE/GENERICS_OAKLAND.mp4", start: 62 },
-  { source: "08_Drakensang_Online/videoplayback (2).mp4", start: 14, crop: { width: 560, height: 306, x: 40, y: 0 } },
   { source: "05_NEXR_Show_Promos_2021/NEXR_Show_Promo_APR27_1x1.mp4", start: 7.2 },
+  { source: "10_Meliore_Polycrisis/polycrisis_logo_intro.mp4", start: 5, crop: { width: 220, height: 220, x: 490, y: 0 }, invert: true },
+  { source: "08_Drakensang_Online/videoplayback (2).mp4", start: 14, crop: { width: 560, height: 306, x: 40, y: 0 } },
 ];
 
 const segmentSeconds = 2.4;
@@ -90,6 +92,7 @@ function segmentFilter(segment: LoopSegment, index: number): string {
   const steps = [
     ...frameFilters(segment.crop),
     "fps=30",
+    ...(segment.holdSeconds ? [`tpad=stop_mode=clone:stop_duration=${segment.holdSeconds}`] : []),
     "format=gray",
     ...(segment.invert ? ["negate"] : []),
     `eq=contrast=${segment.contrast ?? 1.15}:brightness=${segment.brightness ?? 0}`,
@@ -112,7 +115,7 @@ mkdirSync(options.out, { recursive: true });
 
 const inputs = loopSegments.flatMap((segment) => [
   ...(segment.still ? ["-loop", "1", "-framerate", "30"] : ["-ss", String(segment.start)]),
-  "-t", String(secondsOf(segment)), "-i", sourcePath(segment),
+  "-t", String(secondsOf(segment) - (segment.holdSeconds ?? 0)), "-i", sourcePath(segment),
 ]);
 const labels = loopSegments.map((_, index) => `[s${index}]`).join("");
 const graph = [

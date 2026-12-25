@@ -35,7 +35,7 @@ export interface OrbitSceneConfig {
   readonly ringSwapDuration: number;
   readonly introDuration: number;
   readonly introStartScale: number;
-  readonly nudgeDelay: number;
+  readonly nudgeStarts: readonly number[];
   readonly nudgeDuration: number;
   readonly nudgeAngleDeg: number;
   readonly returnDelay: number;
@@ -66,7 +66,7 @@ export const orbitScene = {
   ringSwapDuration: 1.5,
   introDuration: 1.2,
   introStartScale: 0.7,
-  nudgeDelay: 1.5,
+  nudgeStarts: [2, 13],
   nudgeDuration: 2.4,
   nudgeAngleDeg: 12,
   returnDelay: 1.5,

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useInView } from "@/hooks/useInView";
 import { useFinePointer, useMediaQuery, useReducedMotion } from "@/hooks/useMediaQuery";
 import { useWebGLSupport } from "@/hooks/useWebGLSupport";
@@ -13,6 +13,8 @@ import { useOrbitState } from "./OrbitStateProvider";
 const OrbitalCanvas = dynamic(() => import("@/components/three/OrbitalCanvas"), {
   ssr: false,
 });
+
+const hintSlidePx = 40;
 
 const pointerClasses = {
   interactive: "cursor-grab active:cursor-grabbing",
@@ -41,8 +43,19 @@ export default function HeroOrbit({ speed = 1, shapeSize = 1, stars = starfield.
   const narrowViewport = !useMediaQuery("(min-width: 24rem)");
   const layout: OrbitLayout = wideViewport ? "wide" : narrowViewport ? "narrow" : "compact";
   const webGLSupported = useWebGLSupport();
-  const { ready, tint, portraitMorph, markReady, markInteracted } = useOrbitState();
+  const { ready, tint, portraitMorph, hintRef, hasInteracted, markReady, markInteracted } = useOrbitState();
   const interactive = webGLSupported && finePointer;
+  const slideHint = useCallback(
+    (amount: number): void => {
+      const hint = hintRef.current;
+      if (hint === null) {
+        return;
+      }
+      hint.style.setProperty("translate", `${amount * hintSlidePx}px`);
+      hint.dataset.grabbing = String(amount > 0);
+    },
+    [hintRef],
+  );
 
   return (
     <div
@@ -67,6 +80,8 @@ export default function HeroOrbit({ speed = 1, shapeSize = 1, stars = starfield.
             stars={stars}
             tintSeconds={tintSeconds}
             portraitMorph={portraitMorph}
+            hinting={interactive && !hasInteracted}
+            onNudge={slideHint}
             onReady={markReady}
             onFirstInteraction={markInteracted}
           />
