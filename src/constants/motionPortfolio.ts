@@ -156,7 +156,7 @@ export const motionPortfolioContent = {
   label: "Motion portfolio",
   role: "Motion Designer & Video Editor",
   intro:
-    "I make ad video and explainers for social channels in multiple languages, and build templates so one idea can be tested in many variants.",
+    "I make ad video and explainers for social channels in multiple languages,\nand build templates so one idea can be tested in many variants.",
   designEngineerLink: {
     lead: "Also a Design Engineer,",
     homeLabel: "see my front-end and UI work",

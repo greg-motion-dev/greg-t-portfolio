@@ -111,8 +111,12 @@ export default async function MotionPage() {
               >
                 {content.role}
               </h1>
-              <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-pretty text-ink-muted md:mt-6 md:text-base">
-                {content.intro}
+              <p className="pointer-events-auto mt-4 max-w-2xl text-sm text-ink-muted md:mt-6 md:text-base">
+                {content.intro.split("\n").map((line) => (
+                  <span key={line} className="block text-balance">
+                    {line}{" "}
+                  </span>
+                ))}
               </p>
               <ul className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 {content.categories.map((category) => (

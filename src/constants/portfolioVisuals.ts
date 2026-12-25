@@ -346,8 +346,8 @@ export const portfolioVisuals = {
   },
   "hydrogen-tab-bar": {
     src: "/images/portfolio/hydrogen-tab-bar.jpg",
-    width: 1420,
-    height: 102,
+    width: 1914,
+    height: 162,
     alt: "Two tabs: Hydrogen Production Projects and Hydrogen End Uses",
   },
   "hydrogen-columns": {
