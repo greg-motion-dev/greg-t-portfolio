@@ -5,7 +5,7 @@ import { abbreviate } from "@/lib/abbreviate";
 import { formatDateRange } from "@/lib/formatDates";
 import { getLocale } from "@/i18n/getLocale";
 
-const groupTitleClasses = "font-mono text-cv-xs tracking-wide text-paper-muted uppercase";
+const groupTitleClasses = "font-bold text-paper-ink";
 
 export default async function CvAlso() {
   const ui = await getUi();
@@ -16,10 +16,10 @@ export default async function CvAlso() {
   );
 
   return (
-    <div className="space-y-2 text-cv-sm">
+    <div className="space-y-3 text-cv-sm">
       <div className="break-inside-avoid">
         <h3 className={groupTitleClasses}>{ui.cvPage.teachingTitle}</h3>
-        <ul className="mt-0.5 space-y-0.5 text-paper-ink">
+        <ul className="space-y-0.5 text-paper-muted">
           {ui.cvPage.teachingLines.map((line) => (
             <li key={line}>{line}</li>
           ))}
@@ -29,8 +29,8 @@ export default async function CvAlso() {
         <div className="break-inside-avoid">
           <h3 className={groupTitleClasses}>{ui.cvPage.freelanceTitle}</h3>
           {cvFreelance.map((entry) => (
-            <p key={entry.id} className="mt-0.5 text-paper-ink">
-              <span className="font-bold">{entry.client}</span> · {entry.role}
+            <p key={entry.id} className="text-paper-muted">
+              <span className="font-bold text-paper-ink">{entry.client}</span> · {entry.role}
               <span className="block font-mono text-cv-xs tracking-wide text-paper-muted uppercase">
                 {formatDateRange(entry.start, entry.end, ui.cvPage.presentLabel, locale)}
               </span>
@@ -43,7 +43,7 @@ export default async function CvAlso() {
           {ui.cvPage.earlyWorkTitle}
           {earlyYear === undefined ? null : ` · ${earlyYear}`}
         </h3>
-        <p className="mt-0.5 text-paper-ink">
+        <p className="text-paper-muted">
           <CvInlineList items={earlyWork.map((entry) => abbreviate(entry.client))} />
         </p>
       </div>

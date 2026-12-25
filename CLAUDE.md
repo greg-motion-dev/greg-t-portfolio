@@ -77,7 +77,7 @@ This portfolio merges my background as a Senior UI/UX Strategist (10+ years) wit
   - `--color-surface: oklch(16.57% 0.0083 285.46)` (`#0e0e12`, card/row fill → `bg-surface` with `border-white/10` hairlines)
   - `--color-ink: oklch(96.77% 0.0027 286.35)` (`#f4f4f6`, primary text → `text-ink`)
   - `--color-ink-muted: oklch(71.37% 0.0192 261.32)` (`#9ca3af`, secondary/metadata text → `text-ink-muted`)
-  - `--color-brand-yellow: oklch(80.9% 0.1467 78.91)` (`#f3b43f`, primary focus, portrait backdrop, highlight states → `text-brand-yellow`, `bg-brand-yellow`)
+  - `--color-brand-yellow: oklch(80.32% 0.1672 77.03)` (`#faae06`, primary focus, portrait backdrop, highlight states → `text-brand-yellow`, `bg-brand-yellow`)
   - `--color-brand-pink: oklch(61.81% 0.2176 353.76)` (`#e0368f`, 3D/motion accents, secondary highlights → `text-brand-pink`, `bg-brand-pink`)
   - `--color-brand-teal: oklch(75.34% 0.1341 183.05)` (`#00cab7`, UI/UX & architecture accents, orbital paths → `text-brand-teal`, `bg-brand-teal`)
   - Website colours are defined in `oklch` in `globals.css`. Client and project colours, `icon.svg`, the fluid animation and the 3D meshes stay hex; `useBrandColors` converts the brand tokens to hex for WebGL.
