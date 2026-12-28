@@ -1,4 +1,6 @@
+import type { AiWorkflowLinkId } from "@/constants";
 import { getUi } from "@/i18n/getUi";
+import AiWorkflowLink from "@/components/layout/AiWorkflowLink";
 import ShapeMarker from "@/components/ui/ShapeMarker";
 import ProjectLinkArrow from "@/components/projects/ProjectLinkArrow";
 
@@ -11,9 +13,15 @@ export interface GitHubCtaCardProps {
   readonly href: string;
   readonly spanClassName: string;
   readonly extras: readonly GitHubExtraProject[];
+  readonly aiWorkflowLinkId: AiWorkflowLinkId;
 }
 
-export default async function GitHubCtaCard({ href, spanClassName, extras }: GitHubCtaCardProps) {
+export default async function GitHubCtaCard({
+  href,
+  spanClassName,
+  extras,
+  aiWorkflowLinkId,
+}: GitHubCtaCardProps) {
   const ui = await getUi();
   return (
     <li
@@ -53,6 +61,7 @@ export default async function GitHubCtaCard({ href, spanClassName, extras }: Git
           </ul>
         </div>
       ) : null}
+      <AiWorkflowLink id={aiWorkflowLinkId} />
     </li>
   );
 }

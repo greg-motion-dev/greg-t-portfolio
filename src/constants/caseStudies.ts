@@ -194,6 +194,11 @@ export interface CaseStudyTopic {
   readonly banner: CaseStudyImageKey;
 }
 
+export interface CaseStudyPoint {
+  readonly label: string;
+  readonly text: string;
+}
+
 export interface CaseStudyStat {
   readonly value: string;
   readonly label: string;
@@ -212,6 +217,7 @@ export interface CaseStudyCodeExcerpt {
 
 export type CaseStudyBlock =
   | { readonly kind: "paragraphs"; readonly paragraphs: readonly string[] }
+  | { readonly kind: "points"; readonly points: readonly CaseStudyPoint[] }
   | { readonly kind: "palette"; readonly swatches: readonly CaseStudySwatch[] }
   | { readonly kind: "code"; readonly excerpt: CaseStudyCodeExcerpt }
   | { readonly kind: "subheading"; readonly text: string }

@@ -140,7 +140,6 @@ export const uiContentDe = {
     linkPendingLabel: "Link folgt",
     githubCtaLabel: "Mehr auf GitHub",
     githubAlsoLabel: "Auch auf GitHub",
-    motionLinkLabel: "Motion- & Kampagnenarbeit",
     galleryImagesLabel: "Bilder",
     galleryOpenLabel: "Galerie öffnen",
     galleryCloseLabel: "Galerie schließen",
