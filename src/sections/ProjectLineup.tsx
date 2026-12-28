@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   disciplineLabels,
   profile,
@@ -12,7 +11,6 @@ import { getProjects } from "@/i18n/content";
 import { getUi } from "@/i18n/getUi";
 import GitHubCtaCard from "@/components/projects/GitHubCtaCard";
 import ProjectCard from "@/components/projects/ProjectCard";
-import ProjectLinkArrow from "@/components/projects/ProjectLinkArrow";
 import WorkLineup, { type WorkFilterView } from "@/components/projects/WorkLineup";
 import HairlineGrid from "@/components/ui/HairlineGrid";
 
@@ -104,18 +102,10 @@ export default async function ProjectLineup({ roleProfile }: ProjectLineupProps)
               href={githubLink.href}
               spanClassName={ctaSpanClasses}
               extras={githubExtras}
+              aiWorkflowLinkId={roleProfile?.id ?? "home"}
             />
           ) : null}
         </HairlineGrid>
-        <div className="mx-auto mt-8 flex max-w-frame justify-end px-5 md:px-10">
-          <Link
-            href="/motion"
-            className="group/link focus-ring inline-flex items-center gap-3 font-mono text-sm tracking-widest text-ink-muted uppercase transition-colors hover:text-ink motion-reduce:transition-none"
-          >
-            {ui.lineup.motionLinkLabel}
-            <ProjectLinkArrow trigger="card" destination="internal" />
-          </Link>
-        </div>
       </WorkLineup>
     </section>
   );

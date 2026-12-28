@@ -64,6 +64,11 @@ export interface MotionGallery {
   readonly columns: MotionMediaColumns;
 }
 
+export interface MotionProcessNote {
+  readonly title: string;
+  readonly paragraphs: readonly string[];
+}
+
 export interface MotionProject {
   readonly id: string;
   readonly category: MotionCategoryId;
@@ -81,6 +86,7 @@ export interface MotionProject {
   readonly layout: MotionMediaLayout;
   readonly columns: MotionMediaColumns;
   readonly clickToPlay?: boolean;
+  readonly processNote?: MotionProcessNote;
   readonly gallery?: MotionGallery;
 }
 
@@ -307,6 +313,15 @@ export const motionPortfolioContent = {
       layout: "grid",
       columns: 2,
       clickToPlay: true,
+      processNote: {
+        title: "Propriopoly: directing an AI animation",
+        paragraphs: [
+          "Propriopoly began as a still carousel, a parody about a housing law. I had drawn all the illustrations myself in Illustrator, so I animated my own artwork instead of generating new images.",
+          "I briefed the AI like a motion director: who the protagonist is, who the audience is, which illustrations move and how. I directed the sound too: a synthetic French voice-over, an evil laugh for the landlords, a sneeze where the copy mentions illness, and a cash register for every payment.",
+          "In the first renders, numbers got stuck and text froze mid-transition. I pinpointed the moments and had those sections rendered again. The landlord’s eyes sometimes looked the wrong way, so I set a limit they must never cross.",
+          "It took three rounds. The animation and sound were done in Claude, without Premiere Pro or After Effects. The AI rendered. I directed.",
+        ],
+      },
       gallery: {
         label: "Original carousel · 2025",
         media: [

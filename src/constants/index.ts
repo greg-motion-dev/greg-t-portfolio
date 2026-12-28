@@ -23,3 +23,4 @@ export * from "./productDesignDeck";
 export * from "./generalDeck";
 export * from "./electricityMix";
 export * from "./previewCards";
+export * from "./aiWorkflow";

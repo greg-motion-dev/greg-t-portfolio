@@ -1,6 +1,7 @@
 import type { MotionPortfolioContent, MotionProject, MotionSoundLabel } from "@/constants";
 import MotionMediaGrid from "@/components/motion/MotionMediaGrid";
 import MotionMediaTile from "@/components/motion/MotionMediaTile";
+import MotionProcessNote from "@/components/motion/MotionProcessNote";
 import MotionVideoSequence from "@/components/motion/MotionVideoSequence";
 import PdfLinks from "@/components/portfolio/PdfLinks";
 import { accentTextClasses } from "@/components/ui/accentClasses";
@@ -119,6 +120,7 @@ export default function MotionProjectSection({ project, index, content }: Motion
         </div>
 
         {project.clickToPlay ? mediaLayout : <MotionVideoSequence>{mediaLayout}</MotionVideoSequence>}
+        {project.processNote ? <MotionProcessNote note={project.processNote} /> : null}
         {project.gallery ? (
           <div className="mt-12">
             <h3 className={`mb-6 ${labelClasses}`}>{project.gallery.label}</h3>

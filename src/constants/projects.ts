@@ -141,7 +141,6 @@ export interface LineupContent {
   readonly linkPendingLabel: string;
   readonly githubCtaLabel: string;
   readonly githubAlsoLabel: string;
-  readonly motionLinkLabel: string;
   readonly galleryImagesLabel: string;
   readonly galleryOpenLabel: string;
   readonly galleryCloseLabel: string;
@@ -160,7 +159,6 @@ export const lineupContent = {
   linkPendingLabel: "Link soon",
   githubCtaLabel: "More on GitHub",
   githubAlsoLabel: "Also on GitHub",
-  motionLinkLabel: "Motion & campaign work",
   galleryImagesLabel: "images",
   galleryOpenLabel: "Open gallery",
   galleryCloseLabel: "Close gallery",
